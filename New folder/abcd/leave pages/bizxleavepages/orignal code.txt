@@ -1,0 +1,4941 @@
+
+registrastion page 
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Registration</title>
+
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+	<style>
+		body {
+			font-family: Arial, sans-serif;
+			margin: 0;
+			padding: 0;
+			background: #f0f2f5;
+		}
+
+		form {
+			max-width: 400px;
+			margin: 80px auto;
+			background: #fff;
+			padding: 30px;
+			border-radius: 20px;
+			box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+		}
+
+		label {
+			margin-top: 10px;
+			font-weight: 600;
+		}
+
+		button {
+			margin-top: 20px;
+		}
+	</style>
+</head>
+
+<body>
+
+	
+	<form>
+
+		<h3 class="text-center mb-3">Registration</h3>
+
+		<label>First Name</label>
+		<input type="text" name="firstname" class="form-control mb-2" required>
+
+		<label>Last Name</label>
+		<input type="text" name="lastname" class="form-control mb-2" required>
+
+		<label>User Name</label>
+		<input type="text" name="username" placeholder="Enter username" class="form-control mb-2" required>
+
+		<label>Password</label>
+		<input type="password" name="password" placeholder="Enter Password" class="form-control mb-2" required>
+
+		<label>Phone Number</label>
+		<input type="tel" name="phone" id="contactNumber" class="form-control mb-2" maxlength="10"
+			placeholder="Enter Contact Number" pattern="[0-9]{10}" required>
+
+		<label>Email</label>
+		<input type="email" name="email" class="form-control mb-3" placeholder="Enter Email"
+			pattern="^[^\s@]+@[^\s@]+\.[^\s@]+$" required>
+
+		<button type="submit" class="btn btn-primary w-100">
+			Registration
+		</button>
+
+		<a href="loginpage.html" class="btn btn-primary w-100 mt-2">
+			Login
+		</a>
+
+	</form>
+	
+
+
+
+	<script>
+		document.querySelector("form").addEventListener("submit", async (e) => {
+			e.preventDefault();
+
+			const data = {
+				firstname: document.querySelector("[name='firstname']").value,
+				lastname: document.querySelector("[name='lastname']").value,
+				username: document.querySelector("[name='username']").value,
+				password: document.querySelector("[name='password']").value,
+				phone: document.querySelector("[name='phone']").value,
+				email: document.querySelector("[name='email']").value
+			};
+
+			try {
+				const response = await fetch("http://localhost:2525/users/register", {
+					method: "POST",
+					headers: { "Content-Type": "application/json" },
+					body: JSON.stringify(data)
+				});
+
+				const result = await response.text();
+
+				alert(result);
+
+				if (response.status === 201) {
+					window.location.href = "loginpage.html";
+				}
+
+			} catch (err) {
+				console.error(err);
+				alert("Server error");
+			}
+		});
+	</script>
+
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
+
+
+
+
+
+
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+
+
+
+login page 
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Login</title>
+
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+	<style>
+		body {
+			height: 100vh;
+			background: #f0f2f5;
+			font-family: Arial, sans-serif;
+		}
+
+		.page-wrapper {
+			height: 100vh;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+		}
+
+		.login-container {
+			width: 100%;
+			max-width: 400px;
+		}
+
+		.login-form {
+			background: #fff;
+			padding: 30px;
+			border-radius: 20px;
+			box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+		}
+
+		.back-btn {
+			position: absolute;
+			top: 20px;
+			left: 20px;
+		}
+	</style>
+</head>
+
+<body>
+
+	<a href="registrationpage.html">
+		<button type="button" class="btn btn-outline-primary back-btn">
+			Registration
+		</button>
+	</a>
+
+	<div class="page-wrapper">
+
+		<div class="login-container">
+
+			<form class="login-form" autocomplete="off">
+
+				<h3 class="text-center mb-4">Login</h3>
+
+				<div class="mb-3">
+					<label class="form-label">User Name</label>
+
+					<input type="text" name="username" class="form-control" placeholder="Enter username" required>
+				</div>
+
+				<div class="mb-3">
+					<label class="form-label">Password</label>
+
+					<input type="password" name="password" class="form-control" placeholder="Enter password" required>
+				</div>
+
+				<button type="submit" class="btn btn-primary w-100 mb-3">
+
+					Login
+				</button>
+
+				<div class="text-center">
+
+					<a href="forgotpage.html" class="btn btn-link">
+
+						Forgot Password?
+					</a>
+
+				</div>
+
+			</form>
+
+		</div>
+
+	</div>
+
+	
+
+
+
+
+	<script>
+		document.querySelector("form").addEventListener("submit", async (e) => {
+			e.preventDefault();
+
+			const username = document.querySelector("[name='username']").value;
+			const password = document.querySelector("[name='password']").value;
+
+			try {
+				const response = await fetch("http://localhost:2525/users/login", {
+					method: "POST",
+					headers: { "Content-Type": "application/json" },
+					body: JSON.stringify({ username, password })
+				});
+
+				const result = await response.text();
+
+				if (response.ok) {
+					localStorage.setItem("username", username);
+					window.location.href = "home.html";
+				} else {
+					alert(result); // show backend message
+				}
+
+			} catch (err) {
+				console.error(err);
+				alert("Server Error");
+			}
+		});
+	</script>
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
+
+
+
+
+
+
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+
+forgot password page 
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Reset Password</title>
+
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+	<style>
+		body {
+			height: 100vh;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			background: #f0f2f5;
+			font-family: Arial, sans-serif;
+		}
+
+		.reset-container {
+			width: 100%;
+			max-width: 400px;
+		}
+
+		.reset-form {
+			background: #fff;
+			padding: 30px;
+			border-radius: 20px;
+			box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+		}
+
+		label {
+			margin-top: 10px;
+			font-weight: 600;
+		}
+	</style>
+</head>
+
+<body>
+
+	<div class="reset-container">
+
+		<form class="reset-form">
+
+			<h3 class="text-center mb-4">Reset Password</h3>
+
+			<label>User Name</label>
+			<input type="text" name="username" class="form-control" required>
+
+			<label>New Password</label>
+			<input type="password" name="newPassword" class="form-control" required>
+
+			<label>Confirm Password</label>
+			<input type="password" name="confirmPassword" class="form-control" required>
+
+			<button type="submit" class="btn btn-primary w-100 mt-3">
+
+				Reset Password
+			</button>
+
+			<a href="loginpage.html" class="btn btn-primary w-100 mt-2">
+
+				Login
+			</a>
+
+		</form>
+
+	</div>
+	
+
+
+
+	<script>
+		document.querySelector("form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const username = document.querySelector("[name='username']").value.trim();
+    const newPassword = document.querySelector("[name='newPassword']").value;
+    const confirmPassword = document.querySelector("[name='confirmPassword']").value;
+
+    if (!username) {
+        alert("Username required");
+        return;
+    }
+
+    if (newPassword !== confirmPassword) {
+        alert("Passwords do not match");
+        return;
+    }
+
+    try {
+        const response = await fetch("http://localhost:2525/users/resetpassword", {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                username: username,
+                password: newPassword
+            })
+        });
+
+        const result = await response.text();
+
+        if (response.ok) {
+            alert(result);
+            window.location.href = "loginpage.html";
+        } else {
+            alert(result);   // SHOW REAL BACKEND ERROR
+        }
+
+    } catch (err) {
+        console.error(err);
+        alert("Backend not reachable (Spring Boot down?)");
+    }
+});
+	</script>
+
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
+
+
+
+
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+home page 
+
+
+
+<!DOCTYPE html>
+<html lang="en" data-theme="aqua">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.5/font/bootstrap-icons.min.css" rel="stylesheet">
+  
+</head>
+
+<body>
+
+  <style>
+
+    :root {
+
+      --bg: linear-gradient(180deg, #264653, #4f7c82);
+
+      --card: rgba(255, 255, 255, 0.14);
+
+      --nav: #1d3557;
+
+      --text: #ffffff;
+
+      --panel: rgba(255, 255, 255, 0.14);
+
+      --option: rgba(255, 255, 255, 0.18);
+
+
+
+      --btn: #ffffff;
+
+      --btn-hover: #e7ecef;
+
+      --btn-text: #000000;
+
+
+
+      --border: rgba(255, 255, 255, 0.2);
+
+      --shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+
+    }
+
+
+
+    /* =========================================
+
+       AQUA THEME
+
+    ========================================= */
+
+
+
+    [data-theme="light"] {
+
+      --bg: linear-gradient(180deg, #f5f7fb, #e9edf5);
+
+      --card: #ffffff;
+
+      --nav: #6a5acd;
+
+      --text: #111827;
+
+      --panel: #ffffff;
+
+      --option: #f3f4f6;
+
+
+
+      --btn: #6a5acd;
+
+      --btn-hover: #5848c2;
+
+      --btn-text: #ffffff;
+
+
+
+      --border: #dbe2ea;
+
+      --shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+
+    }
+
+
+
+    /* =========================================
+
+       MISTY THEME
+
+    ========================================= */
+
+
+
+    [data-theme="misty"] {
+
+      --bg: linear-gradient(180deg, #2e1f47, #5a4b81);
+
+      --card: #7e8190;
+
+      --nav: #2e1f47;
+
+      --text: #ffffff;
+
+      --panel: #9498a6;
+
+      --option: #c9ccd4;
+
+
+
+      --btn: #2e1f47;
+
+      --btn-hover: #211532;
+
+      --btn-text: #ffffff;
+
+
+
+      --border: #737782;
+
+    }
+
+
+
+    /* =========================================
+
+       MUSTANG THEME
+
+    ========================================= */
+
+
+
+    [data-theme="mustang"] {
+
+      --bg: linear-gradient(180deg, #f5f7fb, #e9edf5);
+
+      --card: #ffffff;
+
+      --nav: #6a5acd;
+
+      --text: #111827;
+
+      --panel: #ffffff;
+
+      --option: #eef1f7;
+
+
+
+      --btn: #6a5acd;
+
+      --btn-hover: #5647c2;
+
+      --btn-text: #ffffff;
+
+
+
+      --border: #dbe2ea;
+
+    }
+
+
+
+    /* =========================================
+
+       GLOBAL
+
+    ========================================= */
+
+
+
+    * {
+
+      margin: 0;
+
+      padding: 0;
+
+      box-sizing: border-box;
+
+    }
+
+
+
+    body {
+
+      min-height: 100vh;
+
+      background: var(--bg);
+
+      color: var(--text);
+
+      font-family: Arial, sans-serif;
+
+      transition: 0.3s ease;
+
+    }
+
+
+
+    /* =========================================
+
+       NAVBAR
+
+    ========================================= */
+
+
+
+    .navbar {
+
+      background: var(--nav) !important;
+
+      padding: 10px 10px;
+
+      box-shadow: var(--shadow);
+
+    }
+
+
+
+    .navbar .nav-link,
+
+    .navbar .dropdown-toggle,
+
+    .navbar span {
+
+      color: var(--text) !important;
+
+      font-weight: 600;
+
+    }
+
+
+
+    /* ACTIVE UNDERLINE */
+
+
+
+    .navbar .nav-link {
+
+      position: relative;
+
+    }
+
+
+
+    .navbar .nav-link.active::after {
+
+      content: "";
+
+      position: absolute;
+
+      left: 0;
+
+      bottom: -8px;
+
+      width: 100%;
+
+      height: 3px;
+
+      border-radius: 10px;
+
+      /* background: var(--btn); */
+
+    }
+
+
+    .navbar .nav-link {
+  position: relative;
+  padding-bottom: 6px;
+}
+
+    /* =========================================
+
+       SEARCH BAR
+
+    ========================================= */
+
+
+
+    form.d-flex {
+
+      align-items: center;
+
+    }
+
+
+
+    .form-control {
+
+      border-radius: 8px;
+
+      border: 1px solid var(--border);
+
+      padding: 8px 12px;
+
+      min-width: 220px;
+
+      transition: 0.3s;
+
+    }
+
+
+
+    .form-control:focus {
+
+      border-color: var(--btn);
+
+      box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.2);
+
+    }
+
+
+
+    .btn-search {
+
+      border: 2px solid var(--btn);
+
+      background: transparent;
+
+      color: var(--btn);
+
+      border-radius: 8px;
+
+      padding: 7px 16px;
+
+      font-weight: 600;
+
+      transition: 0.3s;
+
+    }
+
+
+
+    .btn-search:hover {
+
+      background: var(--btn);
+
+      color: var(--btn-text);
+
+    }
+
+
+
+    /* DARK THEME SEARCH FIX */
+
+
+
+    [data-theme="aqua"] .form-control,
+
+    [data-theme="misty"] .form-control {
+
+      background: rgba(255, 255, 255, 0.95);
+
+      color: #000;
+
+    }
+
+
+
+    /* =========================================
+
+       DROPDOWN
+
+    ========================================= */
+
+
+
+    .dropdown-menu {
+
+      border: none;
+
+      border-radius: 12px;
+
+      overflow: hidden;
+
+      box-shadow: var(--shadow);
+
+    }
+
+
+
+    .dropdown-item {
+
+      padding: 10px 16px;
+
+      transition: 0.3s;
+
+    }
+
+
+
+    .dropdown-item:hover {
+
+      background: var(--btn);
+
+      color: var(--btn-text);
+
+    }
+
+
+
+    .active-theme {
+
+      background: var(--btn) !important;
+
+      color: var(--btn-text) !important;
+
+    }
+
+
+
+    /* =========================================
+
+       MAIN LAYOUT
+
+    ========================================= */
+
+
+
+    .main-container {
+
+      display: flex;
+
+      justify-content: center;
+
+      align-items: center;
+
+      padding: 40px 20px;
+
+      min-height: calc(100vh - 90px);
+
+    }
+
+
+
+    .dashboard {
+
+      width: 100%;
+
+      max-width: 1100px;
+
+      display: flex;
+
+      gap: 20px;
+
+      flex-wrap: wrap;
+
+    }
+
+
+
+    /* =========================================
+
+       LEFT PANEL
+
+    ========================================= */
+
+
+
+    .left-panel {
+
+      width: 280px;
+
+      display: flex;
+
+      flex-direction: column;
+
+      gap: 20px;
+
+    }
+
+
+
+    /* =========================================
+
+       CENTER PANEL
+
+    ========================================= */
+
+
+
+    .center-panel {
+
+      flex: 1;
+
+      min-width: 300px;
+
+    }
+
+
+
+    /* =========================================
+
+       RIGHT PANEL
+
+    ========================================= */
+
+
+
+    .right-panel {
+
+      width: 280px;
+
+      display: none;
+
+    }
+
+
+
+    /* =========================================
+
+       CARDS
+
+    ========================================= */
+
+
+
+    .card-box,
+
+    .center-panel,
+
+    .right-panel {
+
+      background: var(--card);
+
+      border: 1px solid var(--border);
+
+      border-radius: 16px;
+
+      padding: 20px;
+
+      box-shadow: var(--shadow);
+
+      transition: 0.3s;
+
+    }
+
+
+
+    /* =========================================
+
+       PROFILE
+
+    ========================================= */
+
+
+
+    .profile-box h4,
+
+    .profile-box p {
+
+      color: var(--text);
+
+    }
+
+
+
+    /* =========================================
+
+       POPULAR LINKS
+
+    ========================================= */
+
+
+
+    .card-box h5 {
+
+      color: var(--text);
+
+      margin-bottom: 16px;
+
+      font-weight: 700;
+
+    }
+
+
+
+    .link-item {
+
+      background: var(--option);
+
+      color: var(--text);
+
+      padding: 12px 14px;
+
+      border-radius: 10px;
+
+      margin-bottom: 12px;
+
+      cursor: pointer;
+
+      transition: 0.3s;
+
+      font-weight: 600;
+
+    }
+
+
+
+    .link-item:hover {
+
+      background: var(--btn);
+
+      color: var(--btn-text);
+
+      transform: translateX(4px);
+
+    }
+
+
+
+    /* MUSTANG FIX */
+
+
+
+    [data-theme="mustang"] .link-item {
+
+      color: #111827;
+
+      background: #eef1f7;
+
+    }
+
+
+
+    [data-theme="mustang"] .link-item:hover {
+
+      color: #ffffff;
+
+      background: #6a5acd;
+
+    }
+
+
+
+    /* =========================================
+
+       LEAVE BUTTON
+
+    ========================================= */
+
+
+
+    .leave-btn {
+
+      margin-top: 25px;
+
+      border: 2px solid var(--btn);
+
+      color: var(--btn);
+
+      background: transparent;
+
+      padding: 12px 25px;
+
+      border-radius: 10px;
+
+      font-weight: 700;
+
+      transition: 0.3s;
+
+    }
+
+
+
+    .leave-btn:hover {
+
+      background: var(--btn);
+
+      color: var(--btn-text);
+
+    }
+
+
+
+    /* MUSTANG BUTTON FIX */
+
+
+
+    [data-theme="mustang"] .leave-btn {
+
+      color: #6a5acd;
+
+      border-color: #6a5acd;
+
+      background: #ffffff;
+
+    }
+
+
+
+    [data-theme="mustang"] .leave-btn:hover {
+
+      background: #6a5acd;
+
+      color: #ffffff;
+
+    }
+
+
+
+    /* =========================================
+
+       RIGHT PANEL LINKS
+
+    ========================================= */
+
+
+
+    .option-link {
+
+      display: block;
+
+      text-decoration: none;
+
+      background: var(--option);
+
+      color: var(--text);
+
+      padding: 14px;
+
+      border-radius: 10px;
+
+      margin-bottom: 12px;
+
+      transition: 0.3s;
+
+      font-weight: 600;
+
+    }
+
+
+
+    .option-link:hover {
+
+      background: var(--btn);
+
+      color: var(--btn-text);
+
+    }
+
+
+
+    /* =========================================
+
+       FOOTER
+
+    ========================================= */
+
+
+
+    footer {
+
+      width: 100%;
+
+      background: #111827;
+
+      color: #ffffff;
+
+      text-align: center;
+
+      padding: 10px;
+
+      margin-top: 30px;
+
+    }
+
+
+
+    /* =========================================
+
+       RESPONSIVE
+
+    ========================================= */
+
+
+
+    @media(max-width:992px) {
+
+
+
+      .dashboard {
+
+        flex-direction: column;
+
+      }
+
+
+
+      .left-panel,
+
+      .right-panel,
+
+      .center-panel {
+
+        width: 100%;
+
+      }
+
+    }
+
+
+
+    @media(max-width:576px) {
+
+
+
+      .form-control {
+
+        min-width: 140px;
+
+      }
+
+
+
+      .main-container {
+
+        padding: 20px 10px;
+
+      }
+
+    }
+
+    .dropdown-item.active-theme {
+  background: var(--btn) !important;
+  color: var(--btn-text) !important;
+}
+
+  </style>
+ 
+
+  <nav class="navbar navbar-expand-lg bg-body-tertiary">
+    <div class="container-fluid">
+
+      <ul class="nav nav-underline w-100 align-items-center">
+
+        <li class="nav-item">
+          <a class="nav-link active" href="home.html">Infinite</a>
+        </li>
+
+        <li class="nav-item ms-auto me-3">
+          <form class="d-flex" role="search">
+            <input class="form-control form-control-sm me-2" type="search" placeholder="Search">
+            <button class="btn btn-outline-success btn-sm" type="submit">Search</button>
+          </form>
+        </li>
+
+      </ul>
+
+      <div class="dropdown ms-3">
+       <button id="themeButton" class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+  Themes
+</button>
+
+        <ul class="dropdown-menu">
+
+          <li>
+            <button id="theme-aqua"
+              class="dropdown-item active-theme"
+              onclick="setTheme('aqua')">
+              Aqua Theme
+            </button>
+          </li>
+
+          <li>
+            <button id="theme-misty"
+              class="dropdown-item"
+              onclick="setTheme('misty')">
+              Misty Theme
+            </button>
+          </li>
+
+          <li>
+            <button id="theme-mustang"
+              class="dropdown-item"
+              onclick="setTheme('mustang')">
+              Mustang Theme 
+            </button>
+          </li>
+
+        </ul>
+
+      </div>
+
+      <ul class="nav">
+
+        <li class="nav-item dropdown">
+
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+
+            <svg xmlns="http://www.w3.org/2000/svg" width="25" height="18" fill="currentColor"
+              class="bi bi-person-square" viewBox="0 0 16 16">
+              <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0" />
+              <path
+                d="M2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2zm12 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1v-1c0-1-1-4-6-4s-6 3-6 4v1a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" />
+            </svg>
+            <span id="usernameDisplay">Account</span>
+
+          </a>
+
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li>
+              <a class="dropdown-item" href="profile.html">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                  class="bi bi-person me-2" viewBox="0 0 16 16">
+                  <path d="M8 8a3 3 0 1 0-3-3 3 3 0 0 0 3 3" />
+                  <path d="M14 14s-1-4-6-4-6 4-6 4h12" />
+                </svg>
+                Profile
+              </a>
+            </li>
+
+            <li>
+              <a class="dropdown-item" href="loginpage.html">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                  class="bi bi-box-arrow-right me-2" viewBox="0 0 16 16">
+                  <path fill-rule="evenodd"
+                    d="M6 3a1 1 0 0 0-1 1v2h1V4h8v8H6v-2H5v2a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1z" />
+                  <path fill-rule="evenodd"
+                    d="M.146 8.354a.5.5 0 0 1 0-.708L3.293 4.5l.707.707L1.707 7.5H10v1H1.707l2.293 2.293-.707.707z" />
+                </svg>
+                Logout
+              </a>
+            </li>
+          </ul>
+
+    </div>
+  </nav>
+
+
+
+
+
+
+  <!--main pages -->
+
+
+
+  <div class="main-container">
+
+    <div class="dashboard">
+
+      <!-- LEFT -->
+      <div class="left-panel">
+
+        <div class="card-box profile-box">
+          <h4>HR Manager</h4>
+          <p>Priya Sharma</p>
+        </div>
+
+        <div class="card-box">
+          <h5>Popular Links</h5>
+
+          <div class="link-item"><i class="bi bi-calendar-event"></i> Holiday List</div>
+          <div class="link-item"><i class="bi bi-diagram-3"></i> Rootz</div>
+          <div class="link-item"><i class="bi bi-people"></i> Employee Directory</div>
+          <div class="link-item"><i class="bi bi-file-earmark-text"></i> HR Policies</div>
+
+        </div>
+
+      </div>
+
+      <!-- CENTER -->
+      <div class="center-panel">
+
+        <h2>Employee Dashboard</h2>
+
+        <button class="btn btn-outline-primary leave-btn" onclick="toggleRightPanel()">
+
+          <i class="bi bi-calendar-check"></i>
+          Leave
+
+        </button>
+
+      </div>
+
+      <!-- RIGHT PANEL -->
+      <div id="rightPanel" class="right-panel">
+
+        <h4>Leave Options</h4>
+
+        <a class="option-link" href="leavepage.html">Apply Leave</a>
+        <a class="option-link" href="leavebalance.html">Leave Balance</a>
+        <a class="option-link" href="myteamleave.html">My Team Leave</a>
+
+      </div>
+
+    </div>
+
+  </div>
+  
+
+
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    // =====================
+    // LOGIN CHECK
+    // =====================
+    const username = localStorage.getItem("username");
+
+    if (!username) {
+        window.location.href = "loginpage.html";
+        return;
+    }
+
+    const userDisplay = document.getElementById("usernameDisplay");
+    if (userDisplay) {
+        userDisplay.innerText = username;
+    }
+
+    // =====================
+    // THEME DATA
+    // =====================
+    const themes = {
+        aqua: "Aqua Theme",
+        misty: "Misty Theme",
+        mustang: "Mustang Theme"
+    };
+
+    function applyTheme(theme) {
+        // normalize the key (trim, lowercase) so any saved value works
+        const key = (theme || "aqua").trim().toLowerCase();
+
+        // validate — fall back to aqua if the key is not recognised
+        const validKey = Object.prototype.hasOwnProperty.call(themes, key) ? key : "aqua";
+
+        // apply to DOM
+        document.documentElement.setAttribute("data-theme", validKey);
+        localStorage.setItem("theme", validKey);
+
+        // update the dropdown button text to show the current theme name
+        const btn = document.getElementById("themeButton");
+        if (btn) btn.textContent = themes[validKey];
+
+        // active highlight on the matching dropdown item
+        document.querySelectorAll(".dropdown-item").forEach(el => {
+            el.classList.remove("active-theme");
+        });
+        const activeBtn = document.getElementById("theme-" + validKey);
+        if (activeBtn) activeBtn.classList.add("active-theme");
+    }
+
+    // expose function globally (for onclick in HTML)
+    window.setTheme = applyTheme;
+
+    // =====================
+    // LOAD THEME (DEFAULT = AQUA)
+    // =====================
+    let savedTheme = localStorage.getItem("theme");
+
+    if (!savedTheme) {
+        savedTheme = "aqua";
+        localStorage.setItem("theme", savedTheme);
+    }
+
+    applyTheme(savedTheme);
+
+    // =====================
+    // RIGHT PANEL TOGGLE
+    // =====================
+    window.toggleRightPanel = function () {
+        const panel = document.getElementById("rightPanel");
+        if (!panel) return;
+
+        panel.style.display =
+            panel.style.display === "block" ? "none" : "block";
+    };
+
+    // =====================
+    // LOGOUT
+    // =====================
+    window.logout = function () {
+        localStorage.removeItem("username");
+        window.location.href = "loginpage.html";
+    };
+
+});
+</script>
+  <footer>
+    <!-- <div>Infinite Computer</div> -->
+      <div class="footer">
+        <div>Version 1.0.7</div>
+        <div>Copyright © 2026 | All Rights Reserved | Infinite Computer Solutions</div>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
+
+
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+leave page 
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Leave Management System</title>
+
+    <!-- Bootstrap -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+</head>
+
+<body>
+   
+
+
+<style>
+
+/* =========================================
+   ROOT THEME VARIABLES
+========================================= */
+
+:root{
+
+    --bg: linear-gradient(180deg,#264653,#4f7c82);
+
+    --card: rgba(255,255,255,0.14);
+
+    --nav: #1d3557;
+
+    --text: #ffffff;
+
+    --panel: rgba(255,255,255,0.14);
+
+    --option: rgba(255,255,255,0.18);
+
+    --btn: #ffffff;
+
+    --btn-hover: #e7ecef;
+
+    --btn-text: #000000;
+
+    --border: rgba(255,255,255,0.2);
+
+    --shadow: 0 4px 14px rgba(0,0,0,0.08);
+
+    --input-bg: rgba(255,255,255,0.10);
+
+    --input-border: rgba(255,255,255,0.25);
+
+    --input-text: #ffffff;
+
+    --placeholder: rgba(255,255,255,0.7);
+
+    --table-head: #3f4f67;
+
+    --table-row: rgba(255,255,255,0.08);
+}
+
+/* =========================================
+   AQUA THEME
+========================================= */
+
+[data-theme="aqua"]{
+
+    --bg: linear-gradient(180deg,#264653,#4f7c82);
+
+    --card: rgba(255,255,255,0.14);
+
+    --nav: #1d3557;
+
+    --text: #ffffff;
+
+    --panel: rgba(255,255,255,0.14);
+
+    --option: rgba(255,255,255,0.18);
+
+    --btn: #ffffff;
+
+    --btn-hover: #e7ecef;
+
+    --btn-text: #000000;
+
+    --border: rgba(255,255,255,0.2);
+
+    --input-bg: rgba(255,255,255,0.10);
+
+    --input-border: rgba(255,255,255,0.25);
+
+    --input-text: #ffffff;
+
+    --placeholder: rgba(255,255,255,0.7);
+
+    --table-head: #3f4f67;
+
+    --table-row: rgba(255,255,255,0.08);
+}
+
+/* =========================================
+   MISTY THEME
+========================================= */
+
+[data-theme="misty"]{
+
+    --bg: linear-gradient(180deg,#2e1f47,#5a4b81);
+
+    --card: #7e8190;
+
+    --nav: #2e1f47;
+
+    --text: #ffffff;
+
+    --panel: #9498a6;
+
+    --option: #c9ccd4;
+
+    --btn: #2e1f47;
+
+    --btn-hover: #211532;
+
+    --btn-text: #ffffff;
+
+    --border: #737782;
+
+    --input-bg: rgba(255,255,255,0.12);
+
+    --input-border: rgba(255,255,255,0.28);
+
+    --input-text: #ffffff;
+
+    --placeholder: rgba(255,255,255,0.75);
+
+    --table-head: #2e1f47;
+
+    --table-row: rgba(255,255,255,0.06);
+}
+
+/* =========================================
+   MUSTANG THEME
+========================================= */
+
+[data-theme="mustang"]{
+
+    --bg: linear-gradient(180deg,#f5f7fb,#e9edf5);
+
+    --card: #ffffff;
+
+    --nav: #6a5acd;
+
+    --text: #111827;
+
+    --panel: #ffffff;
+
+    --option: #eef1f7;
+
+    --btn: #6a5acd;
+
+    --btn-hover: #5647c2;
+
+    --btn-text: #ffffff;
+
+    --border: #dbe2ea;
+
+    --input-bg: #ffffff;
+
+    --input-border: #cfd6e4;
+
+    --input-text: #111827;
+
+    --placeholder: #6b7280;
+
+    --table-head: #6a5acd;
+
+    --table-row: #ffffff;
+}
+
+/* =========================================
+   GLOBAL
+========================================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    min-height:100vh;
+
+    background:var(--bg);
+
+    color:var(--text);
+
+    font-family:Arial,sans-serif;
+
+    transition:0.3s ease;
+}
+
+/* =========================================
+   NAVBAR
+========================================= */
+
+.navbar{
+
+    background:var(--nav)!important;
+
+    padding:10px 16px;
+
+    box-shadow:var(--shadow);
+}
+
+.navbar .nav-link,
+.navbar .dropdown-toggle,
+.navbar span{
+
+    color:white!important;
+
+    font-weight:600;
+}
+
+[data-theme="mustang"] .navbar .nav-link,
+[data-theme="mustang"] .navbar span{
+
+    color:white!important;
+}
+
+/* =========================================
+   CARD
+========================================= */
+
+.mat-card,
+.card-box,
+.center-panel{
+
+    background:var(--card);
+
+    border:1px solid var(--border);
+
+    border-radius:16px;
+
+    padding:24px;
+
+    margin:25px;
+
+    box-shadow:var(--shadow);
+
+    backdrop-filter:blur(10px);
+}
+
+/* =========================================
+   PAGE HEADER
+========================================= */
+
+.SubHead{
+
+    font-size:22px;
+
+    font-weight:600;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:25px;
+
+    padding-bottom:15px;
+
+    border-bottom:1px solid var(--border);
+
+    color:var(--text);
+}
+
+.spgeBack{
+
+    font-size:14px;
+
+    color:var(--text);
+
+    text-decoration:none;
+}
+
+/* =========================================
+   LABELS
+========================================= */
+
+label,
+mat-label{
+
+    font-size:13px;
+
+    font-weight:600;
+
+    margin-bottom:8px;
+
+    display:block;
+
+    color:var(--text);
+}
+
+.required-marker{
+    color:#ff4d6d;
+}
+
+/* =========================================
+   INPUTS
+========================================= */
+
+.form-control,
+.form-select,
+input,
+select,
+textarea{
+
+    width:100%;
+
+    padding:10px 12px;
+
+    border-radius:8px;
+
+    border:2px solid var(--input-border)!important;
+
+    background:var(--input-bg)!important;
+
+    color:var(--input-text)!important;
+
+    font-size:14px;
+
+    transition:0.3s;
+}
+
+.form-control::placeholder,
+textarea::placeholder{
+
+    color:var(--placeholder)!important;
+}
+
+.form-control:focus,
+.form-select:focus,
+input:focus,
+select:focus,
+textarea:focus{
+
+    outline:none;
+
+    border-color:var(--btn)!important;
+
+    box-shadow:0 0 0 0.2rem rgba(106,90,205,0.15)!important;
+
+    background:var(--input-bg)!important;
+
+    color:var(--input-text)!important;
+}
+
+/* =========================================
+   SELECT
+========================================= */
+
+.form-select,
+select{
+
+    appearance:none;
+
+    -webkit-appearance:none;
+
+    -moz-appearance:none;
+
+    background-image:url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%236a5acd' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+
+    background-repeat:no-repeat;
+
+    background-position:right 12px center;
+
+    background-size:18px;
+
+    padding-right:40px;
+}
+
+select option{
+
+    background:#ffffff;
+
+    color:#111827;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.calculate-btn,
+.leave-btn,
+.btn-primary{
+
+    background:var(--btn)!important;
+
+    color:var(--btn-text)!important;
+
+    border:none!important;
+
+    border-radius:8px;
+
+    padding:10px 24px;
+
+    font-weight:600;
+
+    transition:0.3s;
+}
+
+.calculate-btn:hover,
+.leave-btn:hover,
+.btn-primary:hover{
+
+    background:var(--btn-hover)!important;
+
+    transform:translateY(-2px);
+}
+
+.reject-button{
+
+    background:#6b7280!important;
+
+    color:#fff!important;
+
+    border:none!important;
+
+    border-radius:8px;
+
+    padding:10px 24px;
+}
+
+/* =========================================
+   TABLE
+========================================= */
+
+.table{
+
+    width:100%;
+
+    margin-top:20px;
+
+    border-radius:12px;
+
+    overflow:hidden;
+
+    --bs-table-bg: transparent!important;
+
+    --bs-table-color: var(--text)!important;
+}
+
+.table thead th{
+
+    background:var(--table-head);
+
+    color:#fff;
+
+    text-align:center;
+
+    padding:14px;
+}
+
+.table tbody tr{
+
+    background:var(--table-row);
+
+    transition:0.3s;
+}
+
+.table tbody tr:hover{
+
+    background:var(--option);
+}
+
+.table tbody td{
+
+    padding:12px;
+
+    text-align:center;
+
+    border-bottom:1px solid var(--border);
+
+    color:var(--text);
+}
+
+/* =========================================
+   DROPDOWN
+========================================= */
+
+.dropdown-menu{
+
+    border:none;
+
+    border-radius:12px;
+
+    overflow:hidden;
+
+    box-shadow:var(--shadow);
+
+    background:var(--card);
+}
+
+.dropdown-item{
+
+    padding:10px 16px;
+
+    transition:0.3s;
+
+    color:var(--text);
+}
+
+.dropdown-item:hover{
+
+    background:var(--btn);
+
+    color:var(--btn-text);
+}
+
+.dropdown-item.active-theme{
+
+    background:var(--btn)!important;
+
+    color:var(--btn-text)!important;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer{
+
+    width:100%;
+
+    background:#111827;
+
+    color:#fff;
+
+    text-align:center;
+
+    padding:12px;
+
+    margin-top:30px;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media(max-width:768px){
+
+    .SubHead{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+        gap:10px;
+    }
+
+    .mat-card{
+
+        margin:15px;
+
+        padding:18px;
+    }
+
+    .calculate-btn,
+    .reject-button{
+
+        width:100%;
+
+        margin-top:10px;
+    }
+}
+
+</style>
+
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <div class="container-fluid">
+
+            <ul class="nav nav-underline w-100 align-items-center">
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="home.html">Infinite</a>
+                </li>
+
+                <li class="nav-item ms-auto me-3">
+                    <form class="d-flex" role="search">
+                        <input class="form-control form-control-sm me-2" type="search" placeholder="Search">
+                        <button class="btn btn-outline-success btn-sm" type="submit">Search</button>
+                    </form>
+                </li>
+
+            </ul>
+
+            <div class="dropdown ms-3">
+                 <button id="themeButton" class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+  Themes
+</button>
+
+
+                <ul class="dropdown-menu">
+
+          <li>
+            <button id="theme-aqua"
+              class="dropdown-item active-theme"
+              onclick="setTheme('aqua')">
+              Aqua Theme
+            </button>
+          </li>
+
+          <li>
+            <button id="theme-misty"
+              class="dropdown-item"
+              onclick="setTheme('misty')">
+              Misty Theme
+            </button> 
+          </li>
+
+          <li>
+            <button id="theme-mustang"
+              class="dropdown-item"
+              onclick="setTheme('mustang')">
+              Mustang Theme 
+            </button>
+          </li>
+
+        </ul>
+
+            </div>
+
+            <ul class="nav">
+
+                <li class="nav-item dropdown">
+
+                     <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+
+            <svg xmlns="http://www.w3.org/2000/svg" width="25" height="18" fill="currentColor"
+              class="bi bi-person-square" viewBox="0 0 16 16">
+              <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0" />
+              <path
+                d="M2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2zm12 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1v-1c0-1-1-4-6-4s-6 3-6 4v1a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" />
+            </svg>
+            <span id="usernameDisplay">Account</span>
+
+          </a>
+
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li>
+                            <a class="dropdown-item" href="profile.html">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                    class="bi bi-person me-2" viewBox="0 0 16 16">
+                                    <path d="M8 8a3 3 0 1 0-3-3 3 3 0 0 0 3 3" />
+                                    <path d="M14 14s-1-4-6-4-6 4-6 4h12" />
+                                </svg>
+                                Profile
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item" href="loginpage.html">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                    class="bi bi-box-arrow-right me-2" viewBox="0 0 16 16">
+                                    <path fill-rule="evenodd"
+                                        d="M6 3a1 1 0 0 0-1 1v2h1V4h8v8H6v-2H5v2a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1z" />
+                                    <path fill-rule="evenodd"
+                                        d="M.146 8.354a.5.5 0 0 1 0-.708L3.293 4.5l.707.707L1.707 7.5H10v1H1.707l2.293 2.293-.707.707z" />
+                                </svg>
+                                Logout
+                            </a>
+                        </li>
+                    </ul>
+
+        </div>
+    </nav>
+
+
+    <div class="mat-card">
+
+        <h4 class="SubHead">
+
+            Apply Leave
+
+            <a href="home.html">
+                <span class="spgeBack" onclick="history.back()">
+
+                    <i class="fa-solid fa-angles-left pe-1"></i>
+
+                    Back
+
+                </span>
+            </a>
+
+        </h4>
+
+        <form id="leaveEntryForm">
+
+            <div class="row g-3">
+
+                <!-- Employee -->
+
+                <div class="col-md-3">
+
+                    <mat-label>
+
+                        Employee Name
+                        <span class="required-marker">*</span>
+
+                    </mat-label>
+
+                    <input type="text" id="fullName" readonly>
+
+                </div>
+
+                <!-- Leave Type -->
+
+                <div class="col-md-3">
+
+                    <mat-label>
+
+                        Leave Type
+                        <span class="required-marker">*</span>
+
+                    </mat-label>
+
+                    <select id="leaveType" onchange="updateLeaveBalance()" required>
+
+                        <option value="">
+                            Select Leave Type
+                        </option>
+
+                        <option value="Privilege">
+                            Privilege Leave
+                        </option>
+
+                        <option value="Sick">
+                            Sick Leave
+                        </option>
+
+                        <option value="Comp-Off Leave">
+                            Comp-Off Leave
+                        </option>
+
+                        <option value="LOP">
+                            LOP
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <!-- Leave Balance -->
+
+                <div class="col-md-3">
+
+                    <mat-label>
+                        Leave Balance
+                    </mat-label>
+
+                    <input type="text" id="leaveBalance" value="0" readonly>
+
+                </div>
+
+                <!-- From Date -->
+
+                <div class="col-md-3">
+
+                    <mat-label>
+
+                        From Date
+                        <span class="required-marker">*</span>
+
+                    </mat-label>
+
+                    <input type="date" id="startDate" onchange="calcDays()" required>
+
+                </div>
+
+                <!-- To Date -->
+
+                <div class="col-md-3">
+
+                    <mat-label>
+
+                        To Date
+                        <span class="required-marker">*</span>
+
+                    </mat-label>
+
+                    <input type="date" id="endDate" onchange="calcDays()" required>
+
+                </div>
+
+                <!-- Session -->
+
+                <div class="col-md-3">
+
+                    <mat-label>
+                        Session
+                    </mat-label>
+
+                    <select id="session" onchange="calcDays()" disabled>
+
+                        <option value="full">
+                            Full Day
+                        </option>
+
+                        <option value="firstHalf">
+                            First Half
+                        </option>
+
+                        <option value="secondHalf">
+                            Second Half
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <!-- Days -->
+
+                <div class="col-md-3">
+
+                    <mat-label>
+                        Days of Leave
+                    </mat-label>
+
+                    <input type="text" id="noOfDays" readonly>
+
+                </div>
+
+                <!-- Approver -->
+
+                <div class="col-md-3">
+
+                    <mat-label>
+                        Approver
+                    </mat-label>
+
+                    <input type="text" value="Sunil Thampy" readonly>
+
+                </div>
+
+                <!-- Contact -->
+
+                <div class="col-md-3">
+
+                    <mat-label>
+                        Contact Number
+                    </mat-label>
+
+                    <input type="tel" id="contactNumber" maxlength="10" placeholder="Enter Contact Number" required>
+
+                </div>
+
+                <!-- CC -->
+
+                <div class="col-md-3" style="position: relative;">
+
+                    <mat-label>
+                        CC To
+                    </mat-label>
+
+                    <input type="text" id="ccSearch" placeholder="Type minimum 3 characters"
+                        onkeyup="searchEmployees(this.value)">
+
+                    <div id="autocompleteList"></div>
+
+                    <div class="selected-employees" id="chipContainer"></div>
+
+                </div>
+
+                <!-- Reason -->
+
+                <div class="col-md-3">
+
+                    <mat-label>
+                        Reason
+                    </mat-label>
+
+                    <textarea id="reasonArea" rows="1" maxlength="250" placeholder="Type reason..." required></textarea>
+
+                    <div class="text-end" id="charCount" style="font-size:11px;color:#999;">
+
+                        0/250
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Buttons -->
+
+            <div class="mt-4 text-end">
+
+                <button type="button" class="reject-button" onclick="resetForm()">
+
+                    <i class="fa-solid fa-rotate-left pe-1"></i>
+
+                    Reset
+
+                </button>
+
+                <button type="submit" class="calculate-btn">
+
+                    <i class="fa-solid fa-check pe-1"></i>
+
+                    Apply Leave
+
+                </button>
+
+            </div>
+
+        </form>
+
+        <!-- Leave History -->
+
+        <div class="login-heading">
+
+            <i class="fa-solid fa-calendar-days pe-2"></i>
+
+            Leave History
+
+        </div>
+
+       <table class="table leave-history-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Employee</th>
+                    <th>Leave Type</th>
+                    <th>From Date</th>
+                    <th>To Date</th>
+                    <th>Session</th>
+                    <th>Days</th>
+                    <th>Reason</th>
+                    <th>Status</th>
+                    <th>Action</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="historyBody"></tbody>
+
+        </table>
+
+    </div>
+
+
+<script>
+
+const defaultBalances = {
+    privilege: 10,
+    sick: 5,
+    compOff: 4
+};
+
+let balances = {};
+let currentUser = null;
+let selectedCC = [];
+
+/* ======================
+   STORAGE KEYS
+====================== */
+
+function balanceKey(user) {
+    return `leave_balances_${user}`;
+}
+
+function historyKey(user) {
+    return `leave_history_${user}`;
+}
+
+/* ======================
+   LOAD USER
+====================== */
+
+async function loadUser() {
+
+    const username = localStorage.getItem("username");
+
+    if (!username) {
+
+        alert("Login required");
+        window.location.href = "loginpage.html";
+        return;
+    }
+
+    try {
+
+        const res = await fetch(
+            `http://localhost:2525/users/username/${username}`
+        );
+
+        const user = await res.json();
+
+        console.log(user);
+
+        currentUser = user;
+
+        // NAVBAR USERNAME
+        document.getElementById("usernameDisplay").innerText =
+            user.username || "Account";
+
+        // EMPLOYEE NAME
+        document.getElementById("fullName").value =
+            `${user.firstname || ""} ${user.lastname || ""}`;
+
+        // CONTACT NUMBER AUTO FILL
+        document.getElementById("contactNumber").value =
+            user.phone || "";
+
+        loadBalances();
+        renderHistory();
+
+    } catch (err) {
+
+        console.error(err);
+        alert("Failed to load user");
+
+    }
+}
+
+/* ======================
+   BALANCES
+====================== */
+
+function loadBalances() {
+
+    const key = balanceKey(currentUser.username);
+
+    const stored = localStorage.getItem(key);
+
+    balances = stored
+        ? JSON.parse(stored)
+        : structuredClone(defaultBalances);
+
+    saveBalances();
+    updateLeaveBalance();
+}
+
+function saveBalances() {
+
+    localStorage.setItem(
+        balanceKey(currentUser.username),
+        JSON.stringify(balances)
+    );
+}
+
+/* ======================
+   HISTORY
+====================== */
+
+function loadHistory() {
+
+    return JSON.parse(
+        localStorage.getItem(
+            historyKey(currentUser.username)
+        )
+    ) || [];
+}
+
+function saveHistory(data) {
+
+    localStorage.setItem(
+        historyKey(currentUser.username),
+        JSON.stringify(data)
+    );
+}
+
+/* ======================
+   LEAVE BALANCE
+====================== */
+
+function updateLeaveBalance() {
+
+    const type = document.getElementById("leaveType").value;
+
+    const out = document.getElementById("leaveBalance");
+
+    if (type === "Privilege")
+        out.value = balances.privilege;
+
+    else if (type === "Sick")
+        out.value = balances.sick;
+
+    else if (type === "Comp-Off Leave")
+        out.value = balances.compOff;
+
+    else if (type === "LOP")
+        out.value = "Unlimited";
+
+    else
+        out.value = "0";
+}
+
+/* ======================
+   CALCULATE DAYS
+====================== */
+
+function calcDays() {
+
+    const s = document.getElementById("startDate").value;
+    const e = document.getElementById("endDate").value;
+
+    const session = document.getElementById("session");
+
+    const out = document.getElementById("noOfDays");
+
+    if (!s || !e) return;
+
+    let start = new Date(s);
+    let end = new Date(e);
+
+    if (start > end) {
+
+        alert("Invalid date range");
+        return;
+    }
+
+    let days = 0;
+
+    let cur = new Date(start);
+
+    while (cur <= end) {
+
+        let d = cur.getDay();
+
+        if (d !== 0 && d !== 6)
+            days++;
+
+        cur.setDate(cur.getDate() + 1);
+    }
+
+    if (days === 1) {
+
+        session.disabled = false;
+
+        if (
+            session.value === "firstHalf" ||
+            session.value === "secondHalf"
+        ) {
+            days = 0.5;
+        }
+
+    } else {
+
+        session.disabled = true;
+        session.value = "full";
+    }
+
+    out.value = days;
+}
+
+/* ======================
+   RESET
+====================== */
+
+function resetForm() {
+
+    document.getElementById("leaveEntryForm").reset();
+
+    selectedCC = [];
+
+    document.getElementById("chipContainer").innerHTML = "";
+
+    document.getElementById("charCount").innerText = "0/250";
+
+    document.getElementById("noOfDays").value = "";
+
+    document.getElementById("leaveBalance").value = "0";
+
+    document.getElementById("session").disabled = true;
+
+    if (currentUser) {
+
+        document.getElementById("fullName").value =
+            `${currentUser.firstname || ""} ${currentUser.lastname || ""}`;
+
+        document.getElementById("contactNumber").value =
+            currentUser.phone || "";
+    }
+
+    updateLeaveBalance();
+}
+
+/* ======================
+   APPLY LEAVE
+====================== */
+
+document.getElementById("leaveEntryForm")
+.addEventListener("submit", function (e) {
+
+    e.preventDefault();
+
+    if (!currentUser)
+        return alert("User not loaded");
+
+    const leaveType =
+        document.getElementById("leaveType").value;
+
+    const fromDate =
+        document.getElementById("startDate").value;
+
+    const toDate =
+        document.getElementById("endDate").value;
+
+    const session =
+        document.getElementById("session").value;
+
+    const noOfDays = parseFloat(
+        document.getElementById("noOfDays").value
+    );
+
+    const reason =
+        document.getElementById("reasonArea").value.trim();
+
+    if (!leaveType || !fromDate || !toDate || !reason) {
+
+        alert("Fill all fields");
+        return;
+    }
+
+    if (
+        leaveType === "Privilege" &&
+        noOfDays > balances.privilege
+    ) {
+        return alert("No Privilege balance");
+    }
+
+    if (
+        leaveType === "Sick" &&
+        noOfDays > balances.sick
+    ) {
+        return alert("No Sick balance");
+    }
+
+    if (
+        leaveType === "Comp-Off Leave" &&
+        noOfDays > balances.compOff
+    ) {
+        return alert("No Comp-Off balance");
+    }
+
+    // DEDUCT BALANCE
+
+    if (leaveType === "Privilege")
+        balances.privilege -= noOfDays;
+
+    if (leaveType === "Sick")
+        balances.sick -= noOfDays;
+
+    if (leaveType === "Comp-Off Leave")
+        balances.compOff -= noOfDays;
+
+    saveBalances();
+
+    const leave = {
+
+        employeeName:
+            document.getElementById("fullName").value,
+
+        username: currentUser.username,
+
+        leaveType,
+        fromDate,
+        toDate,
+
+        sessionDisplay: session,
+
+        noOfDays,
+
+        reason,
+
+        status: "Pending"
+    };
+
+    const history = loadHistory();
+
+    history.unshift(leave);
+
+    saveHistory(history);
+
+    renderHistory();
+
+    alert("Leave Applied Successfully");
+
+    resetForm();
+});
+
+/* ======================
+   RENDER HISTORY
+====================== */
+
+function renderHistory() {
+
+    const table =
+        document.getElementById("historyBody");
+
+    table.innerHTML = "";
+
+    const data = loadHistory();
+
+    data.forEach((item, i) => {
+
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+            <td>${item.employeeName}</td>
+            <td>${item.leaveType}</td>
+            <td>${item.fromDate}</td>
+            <td>${item.toDate}</td>
+            <td>${item.sessionDisplay}</td>
+            <td>${item.noOfDays}</td>
+            <td>${item.reason}</td>
+            <td>${item.status}</td>
+            <td>
+                <i class="fa-solid fa-trash"
+                   onclick="deleteRow(${i})"></i>
+            </td>
+        `;
+
+        table.appendChild(row);
+    });
+}
+
+/* ======================
+   DELETE
+====================== */
+
+function deleteRow(index) {
+
+    let data = loadHistory();
+
+    const item = data[index];
+
+    if (item.leaveType === "Privilege")
+        balances.privilege += item.noOfDays;
+
+    if (item.leaveType === "Sick")
+        balances.sick += item.noOfDays;
+
+    if (item.leaveType === "Comp-Off Leave")
+        balances.compOff += item.noOfDays;
+
+    saveBalances();
+
+    data.splice(index, 1);
+
+    saveHistory(data);
+
+    renderHistory();
+
+    updateLeaveBalance();
+
+    alert("Deleted Successfully");
+}
+
+/* =========================
+   THEME
+========================= */
+
+function setTheme(theme) {
+
+    const themes = {
+        aqua: "Aqua Theme",
+        misty: "Misty Theme",
+        mustang: "Mustang Theme"
+    };
+
+    const key = (theme || "aqua").trim().toLowerCase();
+
+    const validKey = themes[key] ? key : "aqua";
+
+    document.documentElement.setAttribute("data-theme", validKey);
+
+    localStorage.setItem("theme", validKey);
+
+    const btn = document.getElementById("themeButton");
+
+    if (btn) {
+        btn.textContent = themes[validKey];
+    }
+
+    document.querySelectorAll(".dropdown-item").forEach(item => {
+        item.classList.remove("active-theme");
+    });
+
+    const active = document.getElementById("theme-" + validKey);
+
+    if (active) {
+        active.classList.add("active-theme");
+    }
+}
+
+/* =========================
+   INIT
+========================= */
+
+window.onload = function () {
+
+    const savedTheme = localStorage.getItem("theme") || "aqua";
+
+    setTheme(savedTheme);
+
+    if (typeof loadUser === "function") {
+        loadUser();
+    }
+};
+
+</script>
+
+
+
+    <footer>
+        <div>Infinite Computer</div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+
+
+
+
+</body>
+
+
+
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+
+leave balance 
+
+
+
+
+<!DOCTYPE html>
+<html lang="en" data-theme="aqua">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Leave Balance Summary</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+
+
+
+        :root {
+
+          --bg: linear-gradient(180deg, #264653, #4f7c82);
+
+          --card: rgba(255, 255, 255, 0.14);
+
+          --nav: #1d3557;
+
+          --text: #ffffff;
+
+          --panel: rgba(255, 255, 255, 0.14);
+
+          --option: rgba(255, 255, 255, 0.18);
+
+
+
+          --btn: #ffffff;
+
+          --btn-hover: #e7ecef;
+
+          --btn-text: #000000;
+
+
+
+          --border: rgba(255, 255, 255, 0.2);
+
+          --shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+
+        }
+
+
+
+        [data-theme="light"] {
+
+          --bg: linear-gradient(180deg, #f5f7fb, #e9edf5);
+
+          --card: #ffffff;
+
+          --nav: #6a5acd;
+
+          --text: #111827;
+
+          --panel: #ffffff;
+
+          --option: #f3f4f6;
+
+
+
+          --btn: #6a5acd;
+
+          --btn-hover: #5848c2;
+
+          --btn-text: #ffffff;
+
+
+
+          --border: #dbe2ea;
+
+          --shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+
+        }
+
+
+
+        [data-theme="misty"] {
+
+          --bg: linear-gradient(180deg, #2e1f47, #5a4b81);
+
+          --card: #7e8190;
+
+          --nav: #2e1f47;
+
+          --text: #ffffff;
+
+          --panel: #9498a6;
+
+          --option: #c9ccd4;
+
+
+
+          --btn: #2e1f47;
+
+          --btn-hover: #211532;
+
+          --btn-text: #ffffff;
+
+
+
+          --border: #737782;
+
+        }
+
+
+
+        [data-theme="mustang"] {
+
+          --bg: linear-gradient(180deg, #f5f7fb, #e9edf5);
+
+          --card: #ffffff;
+
+          --nav: #6a5acd;
+
+          --text: #111827;
+
+          --panel: #ffffff;
+
+          --option: #eef1f7;
+
+
+
+          --btn: #6a5acd;
+
+          --btn-hover: #5647c2;
+
+          --btn-text: #ffffff;
+
+
+
+          --border: #dbe2ea;
+
+        }
+
+
+
+        * {
+
+          margin: 0;
+
+          padding: 0;
+
+          box-sizing: border-box;
+
+        }
+
+
+
+        body {
+
+          min-height: 100vh;
+
+          background: var(--bg);
+
+          color: var(--text);
+
+          font-family: Arial, sans-serif;
+
+          transition: 0.3s ease;
+
+        }
+
+
+
+        .navbar {
+
+          background: var(--nav) !important;
+
+          padding: 10px 10px;
+
+          box-shadow: var(--shadow);
+
+        }
+
+
+
+        .navbar .nav-link,
+
+        .navbar .dropdown-toggle,
+
+        .navbar span {
+
+          color: var(--text) !important;
+
+          font-weight: 600;
+
+        }
+
+
+
+        .navbar .nav-link {
+
+          position: relative;
+
+          padding-bottom: 6px;
+
+        }
+
+
+
+        form.d-flex {
+
+          align-items: center;
+
+        }
+
+
+
+        .form-control {
+
+          border-radius: 8px;
+
+          border: 1px solid var(--border);
+
+          padding: 8px 12px;
+
+          min-width: 220px;
+
+          transition: 0.3s;
+
+        }
+
+
+
+        .form-control:focus {
+
+          border-color: var(--btn);
+
+          box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.2);
+
+        }
+
+
+
+        .btn-search {
+
+          border: 2px solid var(--btn);
+
+          background: transparent;
+
+          color: var(--btn);
+
+          border-radius: 8px;
+
+          padding: 7px 16px;
+
+          font-weight: 600;
+
+          transition: 0.3s;
+
+        }
+
+
+
+        .btn-search:hover {
+
+          background: var(--btn);
+
+          color: var(--btn-text);
+
+        }
+
+
+
+        [data-theme="aqua"] .form-control,
+
+        [data-theme="misty"] .form-control {
+
+          background: rgba(255, 255, 255, 0.95);
+
+          color: #000;
+
+        }
+
+
+
+        .dropdown-menu {
+
+          border: none;
+
+          border-radius: 12px;
+
+          overflow: hidden;
+
+          box-shadow: var(--shadow);
+
+        }
+
+
+
+        .dropdown-item {
+
+          padding: 10px 16px;
+
+          transition: 0.3s;
+
+        }
+
+
+
+        .dropdown-item:hover {
+
+          background: var(--btn);
+
+          color: var(--btn-text);
+
+        }
+
+
+
+        .active-theme {
+
+          background: var(--btn) !important;
+
+          color: var(--btn-text) !important;
+
+        }
+
+
+
+        .main-container {
+
+          display: flex;
+
+          justify-content: center;
+
+          align-items: center;
+
+          padding: 40px 20px;
+
+          min-height: calc(100vh - 90px);
+
+        }
+
+
+
+        .dashboard {
+
+          width: 100%;
+
+          max-width: 1100px;
+
+          display: flex;
+
+          gap: 20px;
+
+          flex-wrap: wrap;
+
+        }
+
+
+
+        .center-panel {
+
+          flex: 1;
+
+          min-width: 300px;
+
+        }
+
+
+
+        .card-box,
+
+        .center-panel {
+
+          background: var(--card);
+
+          border: 1px solid var(--border);
+
+          border-radius: 16px;
+
+          padding: 20px;
+
+          box-shadow: var(--shadow);
+
+          transition: 0.3s;
+
+        }
+
+
+
+        .SubHead {
+
+          font-size: 22px;
+
+          font-weight: 600;
+
+          display: flex;
+
+          justify-content: space-between;
+
+          align-items: center;
+
+          margin-bottom: 25px;
+
+          border-bottom: 1px solid var(--border);
+
+          padding-bottom: 15px;
+
+          color: var(--text);
+
+        }
+
+
+
+        .spgeBack {
+
+          font-size: 14px;
+
+          cursor: pointer;
+
+          color: var(--option);
+
+          display: flex;
+
+          align-items: center;
+
+          gap: 6px;
+
+          text-decoration: none;
+
+        }
+
+
+
+        .spgeBack:hover {
+
+          color: var(--btn);
+
+        }
+
+
+
+        label {
+
+          display: block;
+
+          margin-bottom: 5px;
+
+          color: var(--text);
+
+          font-weight: 600;
+
+        }
+
+
+
+        select.form-control {
+
+          width: auto;
+
+          min-width: 220px;
+
+          padding: 8px 12px;
+
+          border-radius: 8px;
+
+          border: 1px solid var(--border);
+
+          font-size: 14px;
+
+          background: var(--option);
+
+          color: var(--text);
+
+        }
+
+
+
+        [data-theme="aqua"] select.form-control,
+
+        [data-theme="misty"] select.form-control {
+
+          background: rgba(255, 255, 255, 0.95);
+
+          color: #000;
+
+        }
+
+
+
+        .table-container {
+
+          margin-top: 25px;
+
+        }
+
+
+
+        .table {
+
+          width: 100%;
+
+          margin-top: 18px;
+
+          border-collapse: separate;
+
+          border-spacing: 0;
+
+          overflow: hidden;
+
+          border-radius: 8px;
+
+          --bs-table-bg: transparent !important;
+
+          --bs-table-color: var(--text) !important;
+
+        }
+
+
+
+        .table thead th {
+
+          background-color: #3f4f67;
+
+          color: #ffffff;
+
+          font-size: 14px;
+
+          font-weight: 600;
+
+          padding: 14px;
+
+          border-bottom: 2px solid var(--border);
+
+          text-align: center;
+
+        }
+
+
+
+        .table tbody tr {
+
+          background-color: var(--card);
+
+          transition: 0.2s;
+
+        }
+
+
+
+        .table tbody tr:hover {
+
+          background-color: var(--option);
+
+        }
+
+
+
+        .table tbody td {
+
+          padding: 14px;
+
+          font-size: 14px;
+
+          border-bottom: 1px solid var(--border);
+
+          color: var(--text);
+
+          background-color: var(--card);
+
+          text-align: center;
+
+        }
+
+
+
+        .table tbody td:first-child {
+
+          font-weight: 600;
+
+          text-align: left;
+
+        }
+
+
+
+        .table tbody tr:last-child td {
+
+          border-bottom: none;
+
+        }
+
+
+
+        footer {
+
+          width: 100%;
+
+          background: #111827;
+
+          color: #ffffff;
+
+          text-align: center;
+
+          padding: 10px;
+
+          margin-top: 30px;
+
+        }
+
+
+
+        /** RESPOSIVE **/
+
+        @media(max-width:992px) {
+
+          .dashboard {
+
+            flex-direction: column;
+
+          }
+
+          .center-panel {
+
+            width: 100%;
+
+          }
+
+        }
+
+
+
+        @media(max-width:576px) {
+
+          .form-control {
+
+            min-width: 140px;
+
+          }
+
+          .main-container {
+
+            padding: 20px 10px;
+
+          }
+
+        }
+
+        .dropdown-item.active-theme {
+
+          background: var(--btn) !important;
+
+          color: var(--btn-text) !important;
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+
+
+
+
+
+
+
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+    <div class="container-fluid">
+
+      <ul class="nav nav-underline w-100 align-items-center">
+
+        <li class="nav-item">
+          <a class="nav-link active" href="home.html">Infinite</a>
+        </li>
+
+        <li class="nav-item ms-auto me-3">
+          <form class="d-flex" role="search">
+            <input class="form-control form-control-sm me-2" type="search" placeholder="Search">
+            <button class="btn btn-outline-success btn-sm" type="submit">Search</button>
+          </form>
+        </li>
+
+      </ul>
+
+      <div class="dropdown ms-3">
+       <button id="themeButton" class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+  Themes
+</button>
+
+        <ul class="dropdown-menu">
+
+          <li>
+            <button id="theme-aqua"
+              class="dropdown-item active-theme"
+              onclick="setTheme('aqua')">
+              Aqua Theme
+            </button>
+          </li>
+
+          <li>
+            <button id="theme-misty"
+              class="dropdown-item"
+              onclick="setTheme('misty')">
+              Misty Theme
+            </button>
+          </li>
+
+          <li>
+            <button id="theme-mustang"
+              class="dropdown-item"
+              onclick="setTheme('mustang')">
+              Mustang Theme
+            </button>
+          </li>
+
+        </ul>
+
+      </div>
+
+      <ul class="nav">
+
+        <li class="nav-item dropdown">
+
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+
+            <svg xmlns="http://www.w3.org/2000/svg" width="25" height="18" fill="currentColor"
+              class="bi bi-person-square" viewBox="0 0 16 16">
+              <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0" />
+              <path
+                d="M2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2zm12 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1v-1c0-1-1-4-6-4s-6 3-6 4v1a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" />
+            </svg>
+            <span id="usernameDisplay">Account</span>
+
+          </a>
+
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li>
+              <a class="dropdown-item" href="profile.html">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                  class="bi bi-person me-2" viewBox="0 0 16 16">
+                  <path d="M8 8a3 3 0 1 0-3-3 3 3 0 0 0 3 3" />
+                  <path d="M14 14s-1-4-6-4-6 4-6 4h12" />
+                </svg>
+                Profile
+              </a>
+            </li>
+
+            <li>
+              <a class="dropdown-item" href="loginpage.html">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                  class="bi bi-box-arrow-right me-2" viewBox="0 0 16 16">
+                  <path fill-rule="evenodd"
+                    d="M6 3a1 1 0 0 0-1 1v2h1V4h8v8H6v-2H5v2a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1z" />
+                  <path fill-rule="evenodd"
+                    d="M.146 8.354a.5.5 0 0 1 0-.708L3.293 4.5l.707.707L1.707 7.5H10v1H1.707l2.293 2.293-.707.707z" />
+                </svg>
+                Logout
+              </a>
+            </li>
+          </ul>
+
+    </div>
+  </nav>
+
+
+
+  <div class="main-container">
+
+    <div class="dashboard">
+
+      <div class="center-panel">
+
+        <div class="card-box">
+
+          <h2>Leave Balance Summary</h2>
+
+          <br>
+
+          <div class="year-section mb-3">
+
+            <label class="mb-2">Select Year</label>
+
+            <select id="yearSelect" class="form-select" onchange="calculateSummary()">
+
+              <option value="">Select</option>
+
+              <option value="2024">2024</option>
+
+              <option value="2025">2025</option>
+
+              <option value="2026" selected>2026</option>
+
+            </select>
+
+          </div>
+
+          <div class="table-container">
+
+            <table class="table table-hover">
+
+              <thead>
+
+                <tr>
+
+                  <th>Leave Type</th>
+
+                  <th>Opening Balance</th>
+
+                  <th>Earned</th>
+
+                  <th>Applied</th>
+
+                  <th>Approved</th>
+
+                  <th>Cancelled</th>
+
+                  <th>Available Leave Balance</th>
+
+                </tr>
+
+              </thead>
+
+              <tbody id="balanceTable"></tbody>
+
+            </table>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+
+
+
+
+    <script>
+        const defaultBalances = {
+    privilege: 10,
+    sick: 5,
+    compOff: 4
+};
+
+let currentUser = null;
+
+/* =========================
+   STORAGE KEYS
+========================= */
+
+function balanceKey(user) {
+    return `leave_balances_${user}`;
+}
+
+function historyKey(user) {
+    return `leave_history_${user}`;
+}
+
+/* =========================
+   LOAD USER
+========================= */
+
+async function loadUser() {
+
+    const username = localStorage.getItem("username");
+
+    if (!username) {
+        alert("Login required");
+        window.location.href = "loginpage.html";
+        return;
+    }
+
+    try {
+
+        const res = await fetch(
+            `http://localhost:2525/users/username/${username}`
+        );
+
+        const user = await res.json();
+
+        currentUser = user;
+
+        // IMPORTANT: joining date fix
+        currentUser.joiningDate = new Date(user.joiningDate || "2026-01-01");
+
+        document.getElementById("usernameDisplay").innerText =
+            user.username || "Account";
+
+        calculateSummary();
+
+    } catch (err) {
+        console.error(err);
+        alert("Failed to load user");
+    }
+}
+
+/* =========================
+   DEFAULT BALANCE BY YEAR
+========================= */
+
+function getDefaultBalances(year) {
+
+    const joiningYear = new Date(currentUser.joiningDate).getFullYear();
+
+    if (year < joiningYear) {
+        return { privilege: 0, sick: 0, compOff: 0 };
+    }
+
+    return { privilege: 10, sick: 5, compOff: 4 };
+}
+
+/* =========================
+   GET BALANCES
+========================= */
+
+function getBalances(year) {
+
+    if (!currentUser) return { privilege: 0, sick: 0, compOff: 0 };
+
+    const stored = localStorage.getItem(
+        balanceKey(currentUser.username)
+    );
+
+    return stored
+        ? JSON.parse(stored)
+        : getDefaultBalances(year);
+}
+
+/* =========================
+   GET HISTORY
+========================= */
+
+function getHistory() {
+
+    if (!currentUser) return [];
+
+    return JSON.parse(
+        localStorage.getItem(historyKey(currentUser.username))
+    ) || [];
+}
+
+/* =========================
+   CALCULATE SUMMARY
+========================= */
+
+function calculateSummary() {
+
+    const selectedYear = parseInt(
+        document.getElementById("yearSelect").value
+    );
+
+    const joiningYear = new Date(currentUser.joiningDate).getFullYear();
+
+    // BLOCK BEFORE JOINING YEAR
+    if (selectedYear < joiningYear) {
+        renderEmptyTable();
+        return;
+    }
+
+    const balances = getBalances(selectedYear);
+    const history = getHistory();
+
+    let applied = { privilege: 0, sick: 0, compOff: 0 };
+    let approved = { privilege: 0, sick: 0, compOff: 0 };
+    let cancelled = { privilege: 0, sick: 0, compOff: 0 };
+
+    history.forEach(item => {
+
+        const itemYear = item.fromDate
+            ? new Date(item.fromDate).getFullYear()
+            : null;
+
+        if (selectedYear && itemYear !== selectedYear) return;
+
+        const days = parseFloat(item.noOfDays) || 0;
+
+        if (item.leaveType === "Privilege") {
+
+            applied.privilege += days;
+
+            if (item.status === "Approved") approved.privilege += days;
+            else if (item.status === "Cancelled") cancelled.privilege += days;
+        }
+
+        else if (item.leaveType === "Sick") {
+
+            applied.sick += days;
+
+            if (item.status === "Approved") approved.sick += days;
+            else if (item.status === "Cancelled") cancelled.sick += days;
+        }
+
+        else if (item.leaveType === "Comp-Off Leave") {
+
+            applied.compOff += days;
+
+            if (item.status === "Approved") approved.compOff += days;
+            else if (item.status === "Cancelled") cancelled.compOff += days;
+        }
+    });
+
+    renderTable(balances, applied, approved, cancelled);
+}
+
+/* =========================
+   EMPTY TABLE (FOR 2025 etc)
+========================= */
+
+function renderEmptyTable() {
+    document.getElementById("balanceTable").innerHTML = `
+        <tr>
+            <td>Privilege Leave</td>
+            <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td>
+        </tr>
+        <tr>
+            <td>Sick Leave</td>
+            <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td>
+        </tr>
+    `;
+}
+
+/* =========================
+   RENDER TABLE
+========================= */
+
+function renderTable(balances, applied, approved, cancelled) {
+
+    document.getElementById("balanceTable").innerHTML = `
+
+    <tr>
+        <td>Privilege Leave</td>
+        <td>10</td>
+        <td>0</td>
+        <td>${applied.privilege}</td>
+        <td>${approved.privilege}</td>
+        <td>${cancelled.privilege}</td>
+        <td>${balances.privilege}</td>
+    </tr>
+
+    <tr>
+        <td>Sick Leave</td>
+        <td>5</td>
+        <td>0</td>
+        <td>${applied.sick}</td>
+        <td>${approved.sick}</td>
+        <td>${cancelled.sick}</td>
+        <td>${balances.sick}</td>
+    </tr>
+    `;
+}
+
+/* =========================
+   THEME
+========================= */
+
+function setTheme(theme) {
+    const themes = {
+        aqua: "Aqua Theme",
+        misty: "Misty Theme",
+        mustang: "Mustang Theme"
+    };
+
+    // normalize — clamp to a known key, fall back to aqua
+    const key = (theme || "aqua").trim().toLowerCase();
+    const validKey = Object.prototype.hasOwnProperty.call(themes, key) ? key : "aqua";
+
+    // apply to DOM
+    document.documentElement.setAttribute("data-theme", validKey);
+    localStorage.setItem("theme", validKey);
+
+    // update the dropdown button so it shows the current theme name
+    var btn = document.getElementById("themeButton");
+    if (btn) btn.textContent = themes[validKey];
+
+    // highlight the active item in the dropdown
+    document.querySelectorAll(".dropdown-item").forEach(function(el) {
+        el.classList.remove("active-theme");
+    });
+    var activeBtn = document.getElementById("theme-" + validKey);
+    if (activeBtn) activeBtn.classList.add("active-theme");
+}
+
+/* =========================
+   INIT
+========================= */
+
+window.onload = async function () {
+
+    const saved = localStorage.getItem("theme");
+
+    if (saved) {
+        document.documentElement.setAttribute("data-theme", saved);
+    }
+
+    await loadUser();
+};
+    </script>
+  <footer>
+    <div class="footer">
+      <div>Version 1.0.7</div>
+      <div>Copyright © 2026 | All Rights Reserved | Infinite Computer Solutions</div>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
+
+
+
+
+
+
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+
+
+
+my team leave 
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Team Leave</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+   
+
+
+
+    <style>
+
+/* =========================================
+   ROOT THEME
+========================================= */
+
+:root {
+
+  --bg: linear-gradient(180deg, #264653, #4f7c82);
+
+  --card: rgba(255, 255, 255, 0.14);
+
+  --nav: #1d3557;
+
+  --text: #ffffff;
+
+  --panel: rgba(255, 255, 255, 0.14);
+
+  --option: rgba(255, 255, 255, 0.18);
+
+  --btn: #ffffff;
+
+  --btn-hover: #e7ecef;
+
+  --btn-text: #000000;
+
+  --border: rgba(255, 255, 255, 0.2);
+
+  --shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+
+  --table-head: #1d3557;
+
+  --table-row: rgba(255,255,255,0.06);
+
+  --input-bg: rgba(255,255,255,0.12);
+
+  --input-text: #ffffff;
+
+  --placeholder: rgba(255,255,255,0.75);
+}
+
+/* =========================================
+   AQUA THEME
+========================================= */
+
+[data-theme="aqua"] {
+
+  --bg: linear-gradient(180deg, #264653, #4f7c82);
+
+  --card: rgba(255, 255, 255, 0.14);
+
+  --nav: #1d3557;
+
+  --text: #ffffff;
+
+  --panel: rgba(255, 255, 255, 0.14);
+
+  --option: rgba(255, 255, 255, 0.18);
+
+  --btn: #ffffff;
+
+  --btn-hover: #e7ecef;
+
+  --btn-text: #000000;
+
+  --border: rgba(255,255,255,0.2);
+
+  --table-head: #1d3557;
+
+  --table-row: rgba(255,255,255,0.06);
+
+  --input-bg: rgba(255,255,255,0.12);
+
+  --input-text: #ffffff;
+
+  --placeholder: rgba(255,255,255,0.75);
+}
+
+/* =========================================
+   MISTY THEME
+========================================= */
+
+[data-theme="misty"] {
+
+  --bg: linear-gradient(180deg, #2e1f47, #5a4b81);
+
+  --card: rgba(255,255,255,0.12);
+
+  --nav: #2e1f47;
+
+  --text: #ffffff;
+
+  --panel: #9498a6;
+
+  --option: #c9ccd4;
+
+  --btn: #2e1f47;
+
+  --btn-hover: #211532;
+
+  --btn-text: #ffffff;
+
+  --border: rgba(255,255,255,0.18);
+
+  --table-head: #2e1f47;
+
+  --table-row: rgba(255,255,255,0.05);
+
+  --input-bg: rgba(255,255,255,0.14);
+
+  --input-text: #ffffff;
+
+  --placeholder: rgba(255,255,255,0.8);
+}
+
+/* =========================================
+   MUSTANG THEME
+========================================= */
+
+[data-theme="mustang"] {
+
+  --bg: linear-gradient(180deg, #f5f7fb, #e9edf5);
+
+  --card: #ffffff;
+
+  --nav: #6a5acd;
+
+  --text: #111827;
+
+  --panel: #ffffff;
+
+  --option: #eef1f7;
+
+  --btn: #6a5acd;
+
+  --btn-hover: #5647c2;
+
+  --btn-text: #ffffff;
+
+  --border: #dbe2ea;
+
+  --table-head: #6a5acd;
+
+  --table-row: #ffffff;
+
+  --input-bg: #ffffff;
+
+  --input-text: #111827;
+
+  --placeholder: #6b7280;
+}
+
+/* =========================================
+   GLOBAL
+========================================= */
+
+* {
+
+  margin: 0;
+
+  padding: 0;
+
+  box-sizing: border-box;
+}
+
+body {
+
+  min-height: 100vh;
+
+  background: var(--bg);
+
+  color: var(--text);
+
+  font-family: Arial, sans-serif;
+
+  transition: 0.3s ease;
+
+  padding-bottom: 70px;
+}
+
+/* =========================================
+   NAVBAR
+========================================= */
+
+.navbar {
+
+  background: var(--nav) !important;
+
+  padding: 10px 16px;
+
+  box-shadow: var(--shadow);
+}
+
+.navbar .nav-link,
+.navbar .dropdown-toggle,
+.navbar span {
+
+  color: #ffffff !important;
+
+  font-weight: 600;
+}
+
+.navbar .nav-link {
+
+  position: relative;
+
+  padding-bottom: 6px;
+}
+
+.navbar .nav-link.active::after {
+
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+
+  bottom: -6px;
+
+  width: 100%;
+
+  height: 3px;
+
+  border-radius: 10px;
+
+  /* background: rgba(255,255,255,0.8); */
+}
+
+/* =========================================
+   SEARCH
+========================================= */
+
+form.d-flex {
+
+  align-items: center;
+}
+
+.form-control {
+
+  background: var(--input-bg);
+
+  border: 1px solid var(--border);
+
+  color: var(--input-text);
+
+  border-radius: 8px;
+
+  padding: 8px 12px;
+
+  min-width: 220px;
+
+  transition: 0.3s;
+}
+
+.form-control::placeholder {
+
+  color: var(--placeholder);
+}
+
+.form-control:focus {
+
+  background: var(--input-bg);
+
+  color: var(--input-text);
+
+  border-color: var(--btn);
+
+  box-shadow: none;
+}
+
+.btn-outline-success {
+
+  border-color: var(--btn);
+
+  color: var(--btn);
+
+  border-radius: 8px;
+
+  font-weight: 600;
+
+  transition: 0.3s;
+}
+
+.btn-outline-success:hover {
+
+  background: var(--btn);
+
+  color: var(--btn-text);
+
+  border-color: var(--btn);
+}
+
+/* MUSTANG SEARCH FIX */
+
+[data-theme="mustang"] .btn-outline-success {
+
+  color: #6a5acd;
+
+  border-color: #6a5acd;
+}
+
+[data-theme="mustang"] .btn-outline-success:hover {
+
+  background: #6a5acd;
+
+  color: #ffffff;
+}
+
+/* =========================================
+   DROPDOWN
+========================================= */
+
+.dropdown-menu {
+
+  background: #1f2937;
+
+  border: none;
+
+  border-radius: 12px;
+
+  overflow: hidden;
+
+  box-shadow: var(--shadow);
+}
+
+.dropdown-item {
+
+  color: #ffffff;
+
+  padding: 10px 16px;
+
+  transition: 0.3s;
+}
+
+.dropdown-item:hover {
+
+  background: var(--btn);
+
+  color: var(--btn-text);
+}
+
+.dropdown-item.active-theme {
+
+  background: var(--btn) !important;
+
+  color: var(--btn-text) !important;
+}
+
+/* =========================================
+   MAIN CARD
+========================================= */
+
+.mat-card {
+
+  width: 1100px;
+
+  max-width: calc(100% - 30px);
+
+  margin: 35px auto;
+
+  background: var(--card);
+
+  border: 1px solid var(--border);
+
+  border-radius: 18px;
+
+  padding: 25px;
+
+  box-shadow: var(--shadow);
+
+  backdrop-filter: blur(10px);
+}
+
+/* MUSTANG CARD FIX */
+
+[data-theme="mustang"] .mat-card {
+
+  background: rgba(255,255,255,0.95);
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.SubHead {
+
+  font-size: 22px;
+
+  font-weight: 700;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  margin-bottom: 25px;
+
+  padding-bottom: 15px;
+
+  border-bottom: 1px solid var(--border);
+}
+
+.spgeBack {
+
+  font-size: 14px;
+
+  color: var(--text);
+
+  text-decoration: none;
+
+  transition: 0.3s;
+}
+
+.spgeBack:hover {
+
+  opacity: 0.8;
+}
+
+/* =========================================
+   TABLE
+========================================= */
+
+.table {
+
+  color: var(--text);
+
+  margin-bottom: 0;
+}
+
+.table thead th {
+
+  background: var(--table-head);
+
+  color: #ffffff;
+
+  border: none;
+
+  padding: 14px;
+
+  white-space: nowrap;
+
+  font-size: 14px;
+}
+
+.table tbody td {
+
+  background: transparent;
+
+  border-bottom: 1px solid var(--border);
+
+  padding: 14px;
+
+  vertical-align: middle;
+}
+
+.table tbody tr {
+
+  background: var(--table-row);
+}
+
+.no-data {
+
+  text-align: center;
+
+  padding: 30px !important;
+
+  font-weight: 600;
+}
+
+/* MUSTANG TABLE FIX */
+
+[data-theme="mustang"] .table {
+
+  color: #111827;
+}
+
+[data-theme="mustang"] .table tbody td {
+
+  border-color: #dbe2ea;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+
+  position: fixed;
+
+  bottom: 0;
+
+  left: 0;
+
+  width: 100%;
+
+  background: #111827;
+
+  color: #ffffff;
+
+  text-align: center;
+
+  padding: 10px;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media(max-width:992px) {
+
+  .mat-card {
+
+    width: calc(100% - 20px);
+
+    margin: 20px auto;
+
+    padding: 20px;
+  }
+}
+
+@media(max-width:576px) {
+
+  .form-control {
+
+    min-width: 130px;
+  }
+
+  .SubHead {
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 10px;
+  }
+
+  .table thead th,
+  .table tbody td {
+
+    font-size: 13px;
+
+    padding: 10px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+
+
+
+
+
+
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <div class="container-fluid">
+
+            <ul class="nav nav-underline w-100 align-items-center">
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="home.html">Infinite</a>
+                </li>
+
+                <li class="nav-item ms-auto me-3">
+                    <form class="d-flex" role="search">
+                        <input class="form-control form-control-sm me-2" type="search" placeholder="Search">
+                        <button class="btn btn-outline-success btn-sm" type="submit">Search</button>
+                    </form>
+                </li>
+
+            </ul>
+
+            <div class="dropdown ms-3">
+                <button id="themeButton" class="btn btn-secondary dropdown-toggle" type="button"
+                    data-bs-toggle="dropdown">
+                    Themes
+                </button>
+
+
+                <ul class="dropdown-menu">
+
+                    <li>
+                        <button id="theme-aqua" class="dropdown-item active-theme" onclick="setTheme('aqua')">
+                            Aqua Theme
+                        </button>
+                    </li>
+
+                    <li>
+                        <button id="theme-misty" class="dropdown-item" onclick="setTheme('misty')">
+                            Misty Theme
+                        </button>
+                    </li>
+
+                    <li>
+                        <button id="theme-mustang" class="dropdown-item" onclick="setTheme('mustang')">
+                            Mustang Theme
+                        </button>
+                    </li>
+
+                </ul>
+            </div>
+
+            <ul class="nav">
+
+                <li class="nav-item dropdown">
+
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+
+                        <svg xmlns="http://www.w3.org/2000/svg" width="25" height="18" fill="currentColor"
+                            class="bi bi-person-square" viewBox="0 0 16 16">
+                            <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0" />
+                            <path
+                                d="M2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2zm12 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1v-1c0-1-1-4-6-4s-6 3-6 4v1a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" />
+                        </svg>
+
+                        <span id="usernameDisplay">Account</span>
+                    </a>
+
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li>
+                            <a class="dropdown-item" href="profile.html">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                    class="bi bi-person me-2" viewBox="0 0 16 16">
+                                    <path d="M8 8a3 3 0 1 0-3-3 3 3 0 0 0 3 3" />
+                                    <path d="M14 14s-1-4-6-4-6 4-6 4h12" />
+                                </svg>
+                                Profile
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item" href="loginpage.html">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                    class="bi bi-box-arrow-right me-2" viewBox="0 0 16 16">
+                                    <path fill-rule="evenodd"
+                                        d="M6 3a1 1 0 0 0-1 1v2h1V4h8v8H6v-2H5v2a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1z" />
+                                    <path fill-rule="evenodd"
+                                        d="M.146 8.354a.5.5 0 0 1 0-.708L3.293 4.5l.707.707L1.707 7.5H10v1H1.707l2.293 2.293-.707.707z" />
+                                </svg>
+                                Logout
+                            </a>
+                        </li>
+                    </ul>
+
+        </div>
+    </nav>
+
+
+
+
+
+    <div class="mat-card">
+
+        <h4 class="SubHead">
+            My Team Leave
+            <a href="home.html">
+                <span class="spgeBack">
+                    <i class="fa-solid fa-angles-left pe-1"></i> Back
+                </span>
+            </a>
+        </h4>
+
+        <div class="table-responsive">
+
+            <table class="table">
+
+                <thead>
+                    <tr>
+                        <th>Employee Name</th>
+                        <th>Leave Type</th>
+                        <th>From Date</th>
+                        <th>To Date</th>
+                        <th>Session</th>
+                        <th>No. of Days</th>
+                        <th>Reason</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td colspan="8" class="no-data">
+                            No data found...
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- <script>
+
+        //themes 
+        function setTheme(theme) {
+            document.documentElement.setAttribute("data-theme", theme);
+            localStorage.setItem("theme", theme);
+        }
+
+        window.onload = function () {
+            const saved = localStorage.getItem("theme");
+            if (saved) {
+                document.documentElement.setAttribute("data-theme", saved);
+            }
+        };
+    </script> -->
+
+
+    <script>
+        let currentUser = null;
+
+        /* ======================
+           LOAD USER
+        ====================== */
+        async function loadUser() {
+
+            const username = localStorage.getItem("username");
+
+            if (!username) {
+                document.getElementById("usernameDisplay").innerText = "Account";
+                return;
+            }
+
+            try {
+                const res = await fetch(`http://localhost:2525/users/username/${username}`);
+                const user = await res.json();
+
+                currentUser = user;
+
+                // ONLY USERNAME DISPLAY
+                document.getElementById("usernameDisplay").innerText =
+                    user.username || "Account";
+
+            } catch (err) {
+                console.error("User fetch failed:", err);
+                document.getElementById("usernameDisplay").innerText = "Account";
+            }
+        }
+
+      
+/* =========================
+   THEME
+========================= */
+
+function setTheme(theme) {
+
+    const themes = {
+        aqua: "Aqua Theme",
+        misty: "Misty Theme",
+        mustang: "Mustang Theme"
+    };
+
+    const key = (theme || "aqua").trim().toLowerCase();
+
+    const validKey = themes[key] ? key : "aqua";
+
+    document.documentElement.setAttribute("data-theme", validKey);
+
+    localStorage.setItem("theme", validKey);
+
+    const btn = document.getElementById("themeButton");
+
+    if (btn) {
+        btn.textContent = themes[validKey];
+    }
+
+    document.querySelectorAll(".dropdown-item").forEach(item => {
+        item.classList.remove("active-theme");
+    });
+
+    const active = document.getElementById("theme-" + validKey);
+
+    if (active) {
+        active.classList.add("active-theme");
+    }
+}
+
+/* =========================
+   INIT
+========================= */
+
+window.onload = function () {
+
+    const savedTheme = localStorage.getItem("theme") || "aqua";
+
+    setTheme(savedTheme);
+
+    if (typeof loadUser === "function") {
+        loadUser();
+    }
+};
+    </script>
+
+    <footer>
+        <div>Infinite Computer</div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+

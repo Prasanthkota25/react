@@ -1,0 +1,267 @@
+OOPs (Object-Oriented Programming)
+
+
+
+Object
+Class
+Inheritance
+Polymorphism
+Abstraction
+Encapsulation
+
+
+
+
+1 > Object
+
+2 > Class
+
+3 > Inheritance
+
+4 > Polymorphism
+
+5 > Abstraction
+
+6 > Encapsulation
+ 
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Object: 
+
+> Any entity that has state and behavior is known as an object. For example, a chair, pen, table, keyboard, bike, etc. It can be physical or logical.
+> An Object can be defined as an instance of a class. It contains an address and takes up some space in memory. 
+
+
+
+Example: A dog is an object because it has states like color, name, breed, etc. as well as behaviors like wagging the tail, barking, eating, etc.
+
+class Dog {  
+    String name;  
+    void bark() {  
+        System.out.println(name + " says Woof!");  
+    }  
+}  
+public class Main {  
+    public static void main(String[] args) {  
+        Dog myDog = new Dog();     // Creating an object  
+        myDog.name = "Rocky";      // Assigning value to the object's field  
+        myDog.bark();              // Calling method on the object  
+    }  
+}  
+
+
+
+Output:
+
+Rocky says Woof!
+
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+Class : 
+
+
+> Class is a logical entity. A class can also be defined as a blueprint from which we can create an individual object. Class does not consume any space.
+
+
+Modifiers: A class can be public or have default access.
+class keyword: The class keyword is used to create a class.
+Class name: The name must begin with an initial letter (capitalized by convention).
+Superclass (if any): The name of the class's parent (superclass), if any, preceded by the keyword extends. A class can only extend (subclass) one parent.
+Interfaces (if any): A comma-separated list of interfaces implemented by the class, if any, preceded by the keyword implements. A class can implement more than one interface.
+Body: The class body surrounded by braces, { }.
+
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Inheritance :
+
+
+> When one object acquires all the properties and behaviors of a parent object, it is known as inheritance.
+> It provides code reusability. It is used to achieve runtime polymorphism.
+
+
+Example of Inheritance
+The following example demonstrates inheritance, where the Car class extends the Vehicle class and accesses both inherited methods and its own method.
+
+
+
+// Superclass (Parent)  
+class Vehicle {  
+    void start() {  
+        System.out.println("Vehicle is starting...");  
+    }  
+    void stop() {  
+        System.out.println("Vehicle is stopping...");  
+    }  
+}  
+// Subclass (Child) - Inherits from Vehicle  
+class Car extends Vehicle {  
+    void honk() {  
+        System.out.println("Car is honking!");  
+    }  
+}  
+public class MainExample {  
+    public static void main(String[] args) {  
+        Car myCar = new Car();  
+        // Calling inherited methods (from Vehicle)  
+        myCar.start();  
+        myCar.stop();  
+        // Calling child class method  
+        myCar.honk();  
+    }  
+}  
+
+
+
+Output:
+
+Vehicle is starting...
+Vehicle is stopping...
+Car is honking!
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+Polymorphism : 
+
+
+> Polymorphism in Java  ,If one task is performed in different ways, it is known as polymorphism. 
+
+> For example, to convince the customer differently, to draw something, for example, a shape, a triangle, a rectangle, etc.
+
+
+Example of Polymorphism
+The following example demonstrates polymorphism by showing method overloading at compile time and method overriding at runtime.
+
+class Animal {  
+    // Method Overloading (compile-time polymorphism)  
+    void sound() {  
+        System.out.println("An animal makes a sound");  
+    }  
+    void sound(String type) {  
+        System.out.println("Animal sound: " + type);  
+    }  
+}  
+class Dog extends Animal {  
+    // Method Overriding (runtime polymorphism)  
+    @Override  
+    void sound(String type) {  
+        System.out.println("Dog barking is: " + type);  
+    }  
+}  
+public class Main {  
+    public static void main(String[] args) {  
+        Animal a = new Animal();  
+        Dog d = new Dog();  
+        Animal poly = new Dog();   
+        // Method Overloading  
+        a.sound();  
+        a.sound("Generic");  
+        // Method Overriding  
+        d.sound("Loud");  
+        // Performing the Polymorphism   
+        poly.sound("Soft");  
+    }  
+}  
+
+
+
+
+Output:
+
+An animal makes a sound
+Animal sound: Generic
+Dog barking is: Loud
+Dog barking is: Soft
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Abstraction : 
+
+
+> Hiding internal implementation and showing functionality only to the user is known as abstraction. 
+> For example, in phone calls, we do not know the internal processing. In Java, we use abstract classes and interfaces to achieve abstraction.
+
+Example of Abstraction
+
+The following example demonstrates abstraction using an abstract class with both abstract and concrete methods.
+
+abstract class Animal {  
+    abstract void makeSound();  
+    // Creating a Concrete method   
+    void breathe() {  
+        System.out.println("Animal is breathing...");  
+    }  
+}  
+// Concrete subclass  
+class Dog extends Animal {  
+    // implementation for an abstract method  
+    @Override  
+    void makeSound() {  
+        System.out.println("Dog barking");  
+    }  
+}  
+public class Main {  
+    public static void main(String[] args) {  
+        Animal myDog = new Dog();  
+        myDog.breathe();  
+        myDog.makeSound();  
+    }  
+}  
+
+
+
+
+Output:
+
+Animal is breathing...
+Dog barking
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+Encapsulation :
+
+Encapsulation in Java OOPs Concepts
+
+> Binding (or wrapping) code and data together into a single unit is known as encapsulation. 
+> For example, a capsule is wrapped with different medicines.
+
+
+
+
+Example of Abstraction :
+
+The following example demonstrates encapsulation by using private data members along with public getter and setter methods.
+
+class Student {  
+    // Private data members  
+    private String name;  
+    // Setter method  
+    public void setName(String name) {  
+        this.name = name;  
+    }  
+    // Getter method  
+    public String getName() {  
+        return name;  
+    }  
+}  
+public class Main {  
+    public static void main(String[] args) {  
+        Student s = new Student();  
+        // Setting value using setter  
+        s.setName("John");  
+        // Getting value using getter  
+        System.out.println("Student Name: " + s.getName());  
+    }  
+}  
+
+
+
+
+Output:
+
+Student Name: John

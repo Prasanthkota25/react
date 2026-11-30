@@ -1,0 +1,978 @@
+Great — learning **Angular v20 (latest version as of 2025)** can be done efficiently if you follow a structured approach. Here’s a **complete roadmap** to master Angular 20 — whether you’re a beginner or coming from HTML/JS background.
+
+---
+
+## 🧭 Overview: What’s Angular 20?
+
+Angular v20 (2025) is a **TypeScript-based front-end framework** for building web apps. It includes **Standalone Components, Signals, and Server-Side Rendering (SSR)** improvements — no more need for NgModules in most cases.
+
+---
+
+## 🗓️ 4-Week Learning Roadmap (Step-by-Step)
+
+### **🗓️ Week 1 – Fundamentals**
+
+**Goal:** Understand the building blocks of Angular.
+
+#### 1. Setup
+
+* Install Node.js (LTS)
+* Install Angular CLI
+
+  ```bash
+  npm install -g @angular/cli
+  ng version
+  ```
+* Create your first project:
+
+  ```bash
+  ng new my-first-app
+  cd my-first-app
+  ng serve
+  ```
+
+#### 2. Core Concepts
+
+* What is a **Component** (HTML + CSS + TS)
+* **Interpolation** (`{{ }}`) and **Property Binding**
+* **Event Binding** (`(click)`)
+* **Directives**: `*ngIf`, `*ngFor`, `[ngClass]`, `[ngStyle]`
+* **Pipes**: `| date`, `| uppercase`, custom pipes
+
+#### 3. Practice
+
+Build a **Task List App** or **Counter App** using standalone components.
+
+---
+
+### **🗓️ Week 2 – Data & Interaction**
+
+**Goal:** Learn how data flows and how Angular handles forms.
+
+#### 1. Components & Communication
+
+* @Input() and @Output() decorators
+* Parent-child data passing
+* Services and Dependency Injection (DI)
+
+#### 2. Forms
+
+* Template-driven forms
+* Reactive forms (FormBuilder, Validators)
+
+#### 3. Practice
+
+Create a **User Registration Form** with form validation and service.
+
+---
+
+### **🗓️ Week 3 – Advanced Topics**
+
+**Goal:** Learn routing, HTTP, and state management.
+
+#### 1. Routing
+
+* Setup routing using `app.routes.ts`
+* `RouterLink` and navigation
+* Route parameters (`/users/:id`)
+* Route guards and lazy loading
+
+#### 2. HTTP & APIs
+
+* Use `HttpClientModule`
+* GET, POST, PUT, DELETE requests
+* Error handling & interceptors
+
+#### 3. Practice
+
+Create a **CRUD App** (e.g., Product Management or Todo CRUD).
+
+---
+
+### **🗓️ Week 4 – Modern Angular & Projects**
+
+**Goal:** Learn new Angular 20 features and deploy apps.
+
+#### 1. Angular 20+ Features
+
+* **Signals** (new reactive state)
+* **Standalone Components** (no NgModules)
+* **Server-Side Rendering (SSR)** with Angular Universal
+* **Control Flow Syntax** (`@if`, `@for`, `@switch`)
+
+#### 2. Testing & Deployment
+
+* Unit testing with Karma/Jasmine
+* End-to-end testing with Playwright
+* Deploy to Firebase / Vercel / GitHub Pages
+
+#### 3. Final Project Ideas
+
+* Weather App (API + Routing + Signals)
+* Expense Tracker (CRUD + Forms + Validation)
+* Movie Explorer (HTTP + Pipes + Search Filter)
+
+---
+
+## 🧩 Bonus Learning Materials
+
+### 🔗 Documentation & Resources
+
+* [Angular Official Docs](https://angular.dev)
+* [Angular Tutorial (YouTube by Fireship / Codevolution)](https://www.youtube.com/@Codevolution)
+* [Angular Roadmap (GitHub)](https://github.com/angular/angular)
+* [StackBlitz Playground](https://stackblitz.com/)
+
+### 🧠 Tips
+
+* Practice daily — 1 small project per week.
+* Learn **TypeScript basics** (interfaces, classes, types).
+* Follow Angular’s **style guide** (naming, folder structure).
+* Use **VS Code extensions** like Angular Language Service.
+
+---
+
+Would you like me to give you a **daily 4-week Angular 20 study schedule** (like Day 1 → setup, Day 2 → components, etc.)?
+That will make it even easier to follow step by step.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+
+
+
+
+
+
+
+
+
+
+
+
+Perfect 👍 — here’s a **step-by-step Angular learning roadmap** that covers all the **basics + practice ideas** (ideal for beginners).
+
+I’ll break it into **4 weekly stages** so you can learn systematically.
+
+---
+
+# 🗓️ **Angular Basics Roadmap (4 Weeks)**
+
+---
+
+## 🧭 **WEEK 1 – Getting Started & Core Foundations**
+
+### 🎯 Goal: Understand what Angular is and build your first app
+
+**Topics to Learn**
+
+1. Introduction to Angular
+
+   * What is Angular & why use it?
+   * Features & architecture overview
+   * Components, Modules, Templates
+
+2. Setup & Project Creation
+
+   * Install Node.js, npm
+   * Install Angular CLI
+   * Create first project (`ng new my-app`)
+   * Understand folder structure 
+
+3. Angular Components
+
+   * Creating components (`ng g c component-name`)
+   * Template, selector, and style URLs
+   * Lifecycle hooks (`ngOnInit`)
+
+**🧠 Practice Ideas**
+
+* Create a simple “Hello Angular” app.
+* Build a small component like a **user-card** with your name and a button that changes color when clicked.
+
+---
+
+## 🧩 **WEEK 2 – Templates, Data Binding & Directives**
+
+### 🎯 Goal: Learn how Angular connects data and UI
+
+**Topics to Learn**
+
+1. Data Binding
+
+   * Interpolation (`{{ }}`)
+   * Property Binding (`[property]="value"`)
+   * Event Binding (`(click)="doSomething()"`)
+   * Two-way Binding (`[(ngModel)]`)
+
+2. Directives
+
+   * Built-in: `*ngIf`, `*ngFor`, `ngClass`, `ngStyle`
+   * Create a **custom directive**
+
+3. Pipes
+
+   * Using built-in pipes (`date`, `uppercase`, etc.)
+   * Custom pipe creation
+
+**🧠 Practice Ideas**
+
+* Create a **todo list app**:
+
+  * Add, display, and remove items.
+  * Use `*ngFor` for rendering lists.
+  * Apply `uppercase` pipe to display tasks.
+
+---
+
+## 🌐 **WEEK 3 – Services, Routing & HTTP**
+
+### 🎯 Goal: Connect components and fetch data from APIs
+
+**Topics to Learn**
+
+1. Services and Dependency Injection
+
+   * Create a service (`ng g s data`)
+   * Inject it into components
+   * Share data between components
+
+2. Routing
+
+   * Set up `AppRoutingModule`
+   * Create multiple pages (Home, About, Contact)
+   * Use `<router-outlet>` and `<a routerLink="">`
+   * Route parameters (`/user/:id`)
+
+3. HTTP Client
+
+   * Import `HttpClientModule`
+   * Fetch data from a public API (e.g., JSONPlaceholder)
+   * Handle responses with `.subscribe()`
+
+**🧠 Practice Ideas**
+
+* Create a **user management app**:
+
+  * Use routing for navigation.
+  * Fetch users from an API and display them.
+  * Add a “View Details” page using route parameters.
+
+---
+
+## 🧰 **WEEK 4 – Forms, RxJS & Material UI**
+
+### 🎯 Goal: Handle forms and make the app more interactive
+
+**Topics to Learn**
+
+1. Forms
+
+   * Template-driven forms (`ngForm`, `ngModel`)
+   * Reactive forms (`FormGroup`, `FormControl`, `FormBuilder`)
+   * Form validation
+
+2. RxJS Basics
+
+   * What are Observables?
+   * Subscribing and unsubscribing
+   * Common operators: `map`, `filter`, `tap`, `catchError`
+
+3. Angular Material (Optional but useful)
+
+   * Install Angular Material (`ng add @angular/material`)
+   * Use Material components (Button, Input, Card, Dialog)
+
+**🧠 Practice Ideas**
+
+* Build a **registration form** using Reactive Forms.
+* Validate input fields (name required, email format, password length).
+* Add Angular Material design for styling.
+
+---
+
+## 🧾 **After 4 Weeks — What’s Next**
+
+Once you finish basics:
+
+* Learn **state management** (NgRx or Signals).
+* Explore **authentication** with JWT.
+* Learn **lazy loading modules** for optimization.
+* Practice **deploying Angular apps** to Netlify or Firebase.
+
+---
+
+Would you like me to turn this roadmap into a **daily schedule (Day 1 → Day 30)** with exact topics, commands, and mini-projects for each day?
+That way, you can follow it step by step without confusion.
+
+
+
+
+
+
+1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111
+
+
+Here’s a **complete list of Angular basic topics** — perfect for beginners or anyone revising fundamentals:
+
+---
+
+## 🧩 **1. Introduction to Angular**
+
+* What is Angular?
+* Features of Angular
+* Advantages of using Angular
+* Angular vs React vs Vue
+* Angular architecture overview (Modules, Components, Templates, etc.)
+
+---
+
+## ⚙️ **2. Angular Setup**
+
+* Installing Node.js and npm
+* Installing Angular CLI (`npm install -g @angular/cli`)
+* Creating a new project (`ng new project-name`)
+* Project folder structure
+* Running the app (`ng serve`)
+
+---
+
+## 🧱 **3. Angular Architecture**
+
+* Modules (`@NgModule`)
+* Components (`@Component`)
+* Templates and Views
+* Data Binding
+* Directives
+* Services and Dependency Injection
+* Routing and Navigation
+
+---
+
+## 🧩 **4. Components**
+
+* Creating components (`ng generate component`)
+* Component decorator and metadata
+* Template, Styles, and Selector
+* Component Lifecycle Hooks (`ngOnInit`, `ngOnDestroy`, etc.)
+* Communication between components:
+
+  * Input and Output decorators
+  * ViewChild and ContentChild
+
+---
+
+## 🔄 **5. Data Binding**
+
+* **Interpolation** (`{{ }}`)
+* **Property Binding** (`[property]="expression"`)
+* **Event Binding** (`(event)="handler()"`)
+* **Two-way Binding** (`[(ngModel)]="property"`)
+
+---
+
+## 🧭 **6. Directives**
+
+* **Built-in Directives:**
+
+  * `*ngIf`
+  * `*ngFor`
+  * `ngSwitch`
+  * `ngClass`
+  * `ngStyle`
+* **Custom Directives** — how to create your own
+
+---
+
+## 📦 **7. Pipes**
+
+* Built-in pipes (`date`, `uppercase`, `currency`, etc.)
+* Using pipes in templates (`{{ value | pipeName }}`)
+* Creating custom pipes
+
+---
+
+## 🌐 **8. Services and Dependency Injection**
+
+* What is a Service?
+* Creating a service (`ng generate service`)
+* Providing and injecting services
+* Singleton services
+* Hierarchical dependency injection
+
+---
+
+## 🧭 **9. Routing and Navigation**
+
+* Setting up routing in `app-routing.module.ts`
+* Defining routes (`{ path, component }`)
+* RouterLink and RouterOutlet
+* Route parameters (`:id`)
+* Navigating programmatically (`router.navigate()`)
+* Child routes
+* Route guards (basic intro)
+
+---
+
+## 📡 **10. HTTP Client**
+
+* Importing `HttpClientModule`
+* Using `HttpClient` to make API calls
+* GET, POST, PUT, DELETE requests
+* Handling errors
+* Observables and `subscribe()`
+
+---
+
+## ⚙️ **11. Forms in Angular**
+
+* **Template-driven forms**
+
+  * `ngModel`, `ngForm`
+  * Validation using directives
+* **Reactive forms**
+
+  * `FormControl`, `FormGroup`, `FormBuilder`
+  * Form validation
+
+---
+
+## 🧠 **12. Observables & RxJS Basics**
+
+* What are Observables?
+* Subscribing to Observables
+* Common RxJS operators (`map`, `filter`, `tap`, `catchError`)
+
+---
+
+## 🎨 **13. Styling and Angular Material**
+
+* Adding CSS, SCSS, Bootstrap
+* Installing Angular Material (`ng add @angular/material`)
+* Using Material Components (Buttons, Cards, Dialogs, etc.)
+
+---
+
+## 🧰 **14. Angular CLI Commands**
+
+* `ng new`, `ng serve`, `ng generate`, `ng build`, `ng test`, `ng add`
+* How to use schematics
+
+---
+
+## 🧪 **15. Basic Testing (Optional for Beginners)**
+
+* Unit testing with Jasmine and Karma
+* Writing simple component test cases
+
+---
+
+Would you like me to make this into a **step-by-step learning roadmap (with order and practice ideas)** for you to follow daily or weekly?
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222
+
+
+That’s a great goal 👍 — Angular v20 (2025 release) builds on Angular v18–v19 with stronger **standalone APIs, signals, and improved build performance**.
+
+Here’s a **complete topic-wise roadmap** to learn **Angular v20** step-by-step, whether you’re a beginner or revisiting it for modern concepts.
+
+---
+
+## 🧭 1. **Foundations (Before Angular)**
+
+Before diving into Angular, make sure you’re comfortable with:
+
+* ✅ **HTML5** – structure, forms, semantic tags
+* ✅ **CSS3 / Bootstrap / Flexbox** – layouts & responsiveness
+* ✅ **JavaScript (ES6+)** – classes, promises, async/await, arrow functions, modules
+* ✅ **TypeScript basics** – types, interfaces, decorators, generics
+
+⏱️ *Time: 1 week*
+
+---
+
+## ⚙️ 2. **Angular Setup & Fundamentals**
+
+**Goal:** Understand how Angular works and set up your environment.
+
+**Topics:**
+
+1. What is Angular? (Architecture, components, TypeScript-based framework)
+2. Install Node.js, npm, and Angular CLI (`npm install -g @angular/cli`)
+3. Create and run a project (`ng new project-name`, `ng serve`)
+4. Angular Folder Structure Explained
+5. Modules vs Standalone Components
+6. Application flow (`main.ts`, `bootstrapApplication`)
+
+⏱️ *Time: 2–3 days*
+
+---
+
+## 🧩 3. **Components & Templates**
+
+**Goal:** Build and manage UI building blocks.
+
+**Topics:**
+
+* Creating components (`ng generate component`)
+* Component decorator & metadata
+* Template syntax (interpolation, property & event binding)
+* Structural directives: `*ngIf`, `*ngFor`, `ngSwitch`
+* Attribute directives: `ngClass`, `ngStyle`
+* Component communication:
+
+  * `@Input()` and `@Output()`
+  * ViewChild & local references (`#ref`)
+
+⏱️ *Time: 1 week*
+
+---
+
+## 📦 4. **Standalone Components (Angular v20 feature)**
+
+**Goal:** Learn the new modular architecture.
+
+**Topics:**
+
+* What are Standalone Components
+* Importing other components, pipes, and directives directly
+* `bootstrapApplication()` vs NgModule
+* Migrating from module-based to standalone architecture
+* When to still use `NgModule`
+
+⏱️ *Time: 2–3 days*
+
+---
+
+## 🧭 5. **Routing and Navigation**
+
+**Goal:** Build single-page apps with navigation.
+
+**Topics:**
+
+* Angular Router setup (`provideRouter`)
+* Defining routes & router outlet
+* Route parameters (`/user/:id`)
+* Query parameters
+* Route guards (`canActivate`, `canDeactivate`)
+* Lazy loading with standalone components
+
+⏱️ *Time: 1 week*
+
+---
+
+## 🔄 6. **Data Binding & State**
+
+**Goal:** Manage and display data effectively.
+
+**Topics:**
+
+* Two-way binding (`[(ngModel)]`)
+* Template-driven forms vs Reactive forms
+* Form validation
+* Signals (Angular v16–v20 reactive system)
+
+  * Creating signals
+  * Computed signals
+  * Effects
+
+⏱️ *Time: 1 week*
+
+---
+
+## 🌐 7. **HTTP & APIs**
+
+**Goal:** Connect to backend services.
+
+**Topics:**
+
+* `HttpClientModule` and `HttpClient` service
+* GET, POST, PUT, DELETE requests
+* Observables & RxJS basics (`subscribe`, `map`, `catchError`)
+* Error handling & interceptors
+* Using Signals with HTTP data
+
+⏱️ *Time: 1 week*
+
+---
+
+## 🧠 8. **Services & Dependency Injection**
+
+**Goal:** Understand how Angular handles shared logic.
+
+**Topics:**
+
+* Creating services (`ng generate service`)
+* ProvidedIn: 'root'
+* Dependency injection concept
+* Using services in components
+* Singleton services
+
+⏱️ *Time: 3–4 days*
+
+---
+
+## 🎨 9. **Styling & UI**
+
+**Goal:** Build modern, responsive interfaces.
+
+**Topics:**
+
+* Component-specific styles & ViewEncapsulation
+* Using Bootstrap / Material UI (`@angular/material`)
+* Tailwind setup (optional modern choice)
+* Theming and dark mode
+
+⏱️ *Time: 3–4 days*
+
+---
+
+## ⚡ 10. **Advanced Topics**
+
+**Goal:** Master Angular’s internals & optimization.
+
+**Topics:**
+
+* Lifecycle hooks (`ngOnInit`, `ngOnDestroy`, etc.)
+* Change Detection strategy (Default vs OnPush)
+* Signal-based change detection (Angular v20)
+* Pipes (built-in & custom)
+* Content projection (`<ng-content>`)
+* ViewContainerRef & Dynamic components
+* Performance optimization (standalone lazy routes, preloading, trackBy)
+
+⏱️ *Time: 1.5 weeks*
+
+---
+
+## 🧪 11. **Testing & Deployment**
+
+**Goal:** Make production-ready apps.
+
+**Topics:**
+
+* Unit Testing (Jasmine + Karma)
+* Component & Service tests
+* End-to-end testing with Cypress / Playwright
+* Build for production (`ng build --prod`)
+* Deploy to Firebase / Vercel / GitHub Pages
+
+⏱️ *Time: 1 week*
+
+---
+
+## 🚀 12. **Project Practice Ideas**
+
+Start small, then go full-stack later:
+
+1. ✅ To-Do List with Signals
+2. ✅ Weather App using API
+3. ✅ CRUD App (Angular + JSON Server)
+4. ✅ Expense Tracker with Reactive Forms
+5. ✅ Dashboard with Routing, Guards & Auth
+
+⏱️ *Each project: 2–3 days*
+
+---
+
+## 🧭 Learning Path Summary
+
+| Stage | Focus                          | Duration   |
+| ----- | ------------------------------ | ---------- |
+| 1–2   | Basics + Setup                 | 1 week     |
+| 3–6   | Core Angular                   | 3 weeks    |
+| 7–9   | Intermediate (APIs, Forms, UI) | 2 weeks    |
+| 10–11 | Advanced + Testing             | 2 weeks    |
+| 12    | Projects                       | Continuous |
+
+⏱️ **Total: 6–8 weeks (beginner to job-ready)**
+
+---
+
+Would you like me to create a **week-by-week learning plan (with exercises + small projects)** based on this Angular v20 roadmap?
+It’ll be structured like a study schedule (Day 1, Day 2… with resources & practice).
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+33333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333
+
+
+Perfect 👌 — here’s your **4-week Angular v20 learning plan** (latest 2025 version, signals + standalone APIs included).
+It’s designed for **a fresher or beginner** to become **project-ready in 1 month** — about 2–3 hours/day or 15–20 hrs/week.
+
+---
+
+# 🗓️ **Angular v20 — 4 Week Study Plan**
+
+---
+
+## **🧭 WEEK 1 — Foundations & Angular Setup**
+
+**🎯 Goal:** Understand how Angular works and build your first app.
+
+### 🔹 Day 1 – Pre-requisites
+
+* HTML & CSS refresher (forms, tables, layout)
+* JavaScript ES6+: let/const, arrow functions, promises
+* TypeScript basics: types, interfaces, classes, functions
+  🧠 Practice: convert a simple JS file → TypeScript
+
+---
+
+### 🔹 Day 2 – Install & Create App
+
+* Install Node.js and Angular CLI
+  `npm install -g @angular/cli`
+* Create app: `ng new my-app` → `cd my-app` → `ng serve`
+* Explore folder structure and Angular startup files (`main.ts`, `app.component.ts`)
+
+---
+
+### 🔹 Day 3 – Angular Architecture Basics
+
+* What is a Component, Template, Metadata, Decorator
+* One-way data binding & interpolation (`{{title}}`)
+* Property & event binding (`[value]`, `(click)`)
+
+🧠 Practice: build a simple “Hello Angular” app with a button that changes text.
+
+---
+
+### 🔹 Day 4 – Directives & Events
+
+* Structural directives: `*ngIf`, `*ngFor`
+* Attribute directives: `[ngStyle]`, `[ngClass]`
+* Click & input events
+
+🧠 Mini-project: Todo List (add/remove items with `*ngFor`)
+
+---
+
+### 🔹 Day 5 – Standalone Components (v20 feature)
+
+* What are Standalone Components
+* `standalone: true` and `imports: []`
+* `bootstrapApplication()` vs NgModule
+* Creating standalone routes
+
+🧠 Practice: Convert your Todo app to standalone style.
+
+---
+
+### 🔹 Day 6–7 – Review + Mini Project
+
+🧠 Project: **Task Manager UI**
+
+* Display tasks list with `*ngFor`
+* Add & delete tasks
+* Use standalone component structure
+
+---
+
+## **⚙️ WEEK 2 — Routing + Components Communication + Forms**
+
+**🎯 Goal:** Master navigation, input/output data flow, and form handling.
+
+---
+
+### 🔹 Day 8 – Routing Basics
+
+* Setup router (`provideRouter`)
+* `<router-outlet>` and router links
+* Configure paths (`/home`, `/about`)
+
+🧠 Practice: Create Home and About pages.
+
+---
+
+### 🔹 Day 9 – Route Parameters + Guards
+
+* Route params (`:id`) + `ActivatedRoute`
+* Simple Guard (`canActivate`)
+
+🧠 Practice: Show details page for each item.
+
+---
+
+### 🔹 Day 10 – Component Communication
+
+* `@Input()` and `@Output()`
+* ViewChild & template references (`#ref`)
+  🧠 Practice: Parent–Child data sharing.
+
+---
+
+### 🔹 Day 11–12 – Forms Overview
+
+* Template-driven vs Reactive Forms
+* `FormsModule` and `ReactiveFormsModule`
+* Two-way binding (`[(ngModel)]`)
+* Form validation (required, minLength, pattern)
+
+🧠 Practice: Login Form with Validation.
+
+---
+
+### 🔹 Day 13–14 – Mini Project
+
+🧠 Project: **Registration Form**
+
+* Use Reactive Forms API
+* Add validators and show error messages
+* Submit and console log data
+
+---
+
+## **🌐 WEEK 3 — HTTP + Services + Signals**
+
+**🎯 Goal:** Work with real data and modern Angular reactivity.
+
+---
+
+### 🔹 Day 15–16 – Services & DI
+
+* Create service: `ng generate service data`
+* ProvidedIn: 'root' and dependency injection
+* Use service in components
+
+🧠 Practice: Service for shared task data.
+
+---
+
+### 🔹 Day 17–18 – HTTP Client & APIs
+
+* Import `HttpClientModule`
+* GET/POST/DELETE requests
+* Error handling & Observables
+  🧠 Practice: Fetch users from [https://jsonplaceholder.typicode.com/users](https://jsonplaceholder.typicode.com/users)
+
+---
+
+### 🔹 Day 19–20 – Signals (v20 feature)
+
+* Create Signals: `signal()`, `computed()`, `effect()`
+* Replace RxJS state with Signals
+* Signal based UI updates
+
+🧠 Practice: Todo App with Signals (state management without RxJS)
+
+---
+
+### 🔹 Day 21 – Mini Project
+
+🧠 Project: **User Manager App**
+
+* Fetch users via HTTP
+* Display list + details
+* Add loading/error states with Signals
+
+---
+
+## **🚀 WEEK 4 — Advanced Concepts + Final Project**
+
+**🎯 Goal:** Apply everything to a complete application.
+
+---
+
+### 🔹 Day 22–23 – Advanced Angular
+
+* Lifecycle hooks (`ngOnInit`, `ngOnDestroy`)
+* Custom pipes + built-in pipes
+* Change detection & OnPush strategy
+* Content projection (`<ng-content>`)
+
+---
+
+### 🔹 Day 24–25 – Styling + Material UI
+
+* Install Angular Material:
+  `ng add @angular/material`
+* Use Material components (MatToolbar, MatCard, MatButton)
+* Responsive design with Flex / Grid
+
+🧠 Practice: Style your User Manager App.
+
+---
+
+### 🔹 Day 26–27 – Testing & Deployment
+
+* Unit testing basics (Jasmine & Karma)
+* Test a service and a component
+* Build for production: `ng build --configuration production`
+* Deploy to Firebase or GitHub Pages
+
+---
+
+### 🔹 Day 28 – Final Project 📱
+
+🧠 **Project: Expense Tracker App**
+
+* Add/edit/delete expenses using Reactive Forms
+* Manage state with Signals
+* Use Material UI components
+* Routes: Home, Add Expense, Summary
+* Deployed live on Firebase/GitHub Pages
+
+---
+
+# 🧠 After 4 Weeks — You Will Be Able To:
+
+✅ Understand and use Angular v20 features (standalone APIs & signals)
+✅ Build multi-page apps with routing and forms
+✅ Connect to REST APIs using HttpClient
+✅ Use Material UI for production-ready design
+✅ Deploy your own Angular apps
+
+---
+
+Would you like me to give you a **downloadable 4-week schedule (PDF/Excel)** with daily tasks + project links you can check off as you progress?
+

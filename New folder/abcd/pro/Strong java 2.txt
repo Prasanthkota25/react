@@ -1,0 +1,519 @@
+Here is a **“Top 100 Java Interview Questions Set”** that is most commonly asked in interviews (fresher → 3 years experience). I’ve also included **important coding questions** that you should practice.
+
+---
+
+# 🔥 TOP 100 JAVA INTERVIEW QUESTIONS
+
+---
+
+# 🟢 1. Core Java Basics (1–20)
+
+1. What is Java?
+2. Why is Java platform independent?
+3. Difference between JDK, JRE, JVM?
+4. What is JVM architecture?
+5. What are data types in Java?
+6. What is type casting?
+7. Difference between == and .equals()?
+8. What is String pool?
+9. Why String is immutable?
+10. String vs StringBuilder vs StringBuffer?
+11. What are operators in Java?
+12. What is method overloading?
+13. What is method overriding?
+14. Constructor vs method?
+15. Types of constructors?
+16. What is this keyword?
+17. What is static keyword?
+18. What is final keyword?
+19. What is super keyword?
+20. What is access modifier?
+
+---
+
+# 🟡 2. OOP Concepts (21–35)
+
+21. What is OOP?
+22. Four pillars of OOP?
+23. Encapsulation example
+24. Abstraction vs Encapsulation
+25. Interface vs Abstract class
+26. Multiple inheritance in Java?
+27. Why Java does not support multiple inheritance?
+28. What is polymorphism?
+29. Compile-time vs runtime polymorphism
+30. Real-time example of inheritance
+31. What is object class?
+32. What is constructor chaining?
+33. What is coupling?
+34. What is cohesion?
+35. What is composition?
+
+---
+
+# 🔵 3. Strings & Arrays (36–45)
+
+36. Reverse a string (coding)
+37. Check palindrome string (coding)
+38. Count vowels in string
+39. Remove duplicates from string
+40. Find frequency of characters
+41. Reverse an array (coding)
+42. Find largest element in array
+43. Second largest element (coding)
+44. Rotate array
+45. Merge two arrays
+
+---
+
+# 🟣 4. Collections Framework (46–60)
+
+46. What is Collection framework?
+47. List vs Set vs Map
+48. ArrayList vs LinkedList
+49. HashMap internal working
+50. Hash collision
+51. Difference between HashMap and Hashtable
+52. TreeMap vs HashMap
+53. What is Set?
+54. HashSet vs TreeSet
+55. Iterator in Java
+56. Fail-fast vs fail-safe
+57. Sorting in collections
+58. Comparable vs Comparator
+59. PriorityQueue usage
+60. Time complexity of collections
+
+---
+
+# 🔴 5. Exception Handling (61–68)
+
+61. What is exception?
+62. Checked vs unchecked exception
+63. try-catch-finally
+64. throw vs throws
+65. custom exception
+66. Exception hierarchy
+67. What is NullPointerException?
+68. What is finally block used for?
+
+---
+
+# 🟠 6. Multithreading (69–78)
+
+69. What is thread?
+70. Thread lifecycle
+71. Thread vs Runnable
+72. Synchronization
+73. Deadlock
+74. Race condition
+75. wait vs sleep
+76. notify vs notifyAll
+77. Executor framework
+78. Thread safety
+
+---
+
+# 🟤 7. Java 8 Features (79–85)
+
+79. What is Lambda expression?
+80. Functional interface
+81. Stream API
+82. map() vs filter()
+83. reduce() function
+84. Optional class
+85. Method references
+
+---
+
+# ⚫ 8. Coding Questions (Very Important) (86–100)
+
+👉 These are MOST asked coding problems:
+
+86. Reverse a number (coding)
+87. Check prime number
+88. Fibonacci series
+89. Factorial using recursion
+90. Swap two numbers without temp
+91. Find missing number in array
+92. Find duplicate in array
+93. Sort array without built-in method
+94. Binary search (coding)
+95. Linear search
+96. Count words in string
+97. Check anagram
+98. First non-repeating character
+99. Implement stack using array
+100. Implement queue using array
+
+---
+
+# 🚀 MUST PRACTICE CODING QUESTIONS (TOP 10)
+
+If you do nothing else, DO THESE:
+
+* Reverse string
+* Fibonacci
+* Palindrome
+* Binary search
+* Find duplicate
+* Missing number
+* Reverse array
+* Factorial recursion
+* Anagram check
+* Second largest element
+
+---
+
+# 💡 HOW TO USE THIS LIST
+
+Don’t just read it:
+
+✔ Pick 5–10 questions daily
+✔ Write code yourself
+✔ Revise weekly
+✔ Practice explaining answers aloud
+
+---
+
+# ⚡ If you want next level help:
+
+I can give you:
+
+* ✅ Solutions for all coding questions (step-by-step code)
+* ✅ Java interview mock test (real interview style)
+* ✅ 30-day DSA plan with daily problems
+* ✅ Spring Boot interview questions
+
+Just tell 👍
+
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+
+
+
+Good — you’re basically asking for a full interview prep pack. I’ll give you a **structured complete kit**, but to keep it usable, I’ll organize it in 4 parts and start with the most important coding solutions + a mock test. Then you can ask me to expand each section deeply.
+
+---
+
+# 🧠 1. TOP CODING QUESTIONS (WITH JAVA SOLUTIONS)
+
+## 1. Reverse a String
+
+```java
+class Main {
+    public static void main(String[] args) {
+        String str = "java";
+        String rev = "";
+
+        for (int i = str.length() - 1; i >= 0; i--) {
+            rev += str.charAt(i);
+        }
+
+        System.out.println(rev);
+    }
+}
+```
+
+---
+
+## 2. Palindrome String
+
+```java
+class Main {
+    public static void main(String[] args) {
+        String str = "madam";
+        String rev = new StringBuilder(str).reverse().toString();
+
+        if (str.equals(rev)) {
+            System.out.println("Palindrome");
+        } else {
+            System.out.println("Not Palindrome");
+        }
+    }
+}
+```
+
+---
+
+## 3. Fibonacci Series
+
+```java
+class Main {
+    public static void main(String[] args) {
+        int n = 10;
+        int a = 0, b = 1;
+
+        for (int i = 1; i <= n; i++) {
+            System.out.print(a + " ");
+            int c = a + b;
+            a = b;
+            b = c;
+        }
+    }
+}
+```
+
+---
+
+## 4. Factorial (Recursion)
+
+```java
+class Main {
+    static int fact(int n) {
+        if (n == 0) return 1;
+        return n * fact(n - 1);
+    }
+
+    public static void main(String[] args) {
+        System.out.println(fact(5));
+    }
+}
+```
+
+---
+
+## 5. Find Missing Number in Array
+
+```java
+class Main {
+    public static void main(String[] args) {
+        int[] arr = {1,2,3,5};
+        int n = 5;
+        int sum = n * (n + 1) / 2;
+
+        for (int num : arr) {
+            sum -= num;
+        }
+
+        System.out.println("Missing number: " + sum);
+    }
+}
+```
+
+---
+
+## 6. Find Duplicate in Array
+
+```java
+class Main {
+    public static void main(String[] args) {
+        int[] arr = {1,2,3,2,4};
+
+        for (int i = 0; i < arr.length; i++) {
+            for (int j = i + 1; j < arr.length; j++) {
+                if (arr[i] == arr[j]) {
+                    System.out.println("Duplicate: " + arr[i]);
+                }
+            }
+        }
+    }
+}
+```
+
+---
+
+## 7. Binary Search
+
+```java
+class Main {
+    public static void main(String[] args) {
+        int[] arr = {1,2,3,4,5};
+        int target = 4;
+
+        int low = 0, high = arr.length - 1;
+
+        while (low <= high) {
+            int mid = (low + high) / 2;
+
+            if (arr[mid] == target) {
+                System.out.println("Found at index " + mid);
+                return;
+            } else if (arr[mid] < target) {
+                low = mid + 1;
+            } else {
+                high = mid - 1;
+            }
+        }
+
+        System.out.println("Not found");
+    }
+}
+```
+
+---
+
+## 8. Second Largest Element
+
+```java
+class Main {
+    public static void main(String[] args) {
+        int[] arr = {10, 20, 5, 8, 30};
+
+        int first = Integer.MIN_VALUE;
+        int second = Integer.MIN_VALUE;
+
+        for (int num : arr) {
+            if (num > first) {
+                second = first;
+                first = num;
+            } else if (num > second && num != first) {
+                second = num;
+            }
+        }
+
+        System.out.println(second);
+    }
+}
+```
+
+---
+
+# 🧪 2. JAVA INTERVIEW MOCK TEST (REAL STYLE)
+
+## 🔹 Round 1: Core Java
+
+1. Explain OOP principles with examples
+2. Difference between ArrayList and LinkedList
+3. Why String is immutable?
+4. What is HashMap internal working?
+5. What is exception handling?
+
+---
+
+## 🔹 Round 2: Coding Round
+
+Write code for:
+
+1. Reverse a string
+2. Check palindrome
+3. Find missing number
+4. Fibonacci series
+5. Binary search
+
+---
+
+## 🔹 Round 3: Advanced Java
+
+1. What is multithreading?
+2. Deadlock explanation
+3. Synchronization
+4. Java 8 features
+5. Stream API usage
+
+---
+
+## 🔹 Round 4: Output Prediction
+
+Example:
+
+```java
+int x = 5;
+System.out.println(x++ + ++x);
+```
+
+---
+
+# 📅 3. 30-DAY DSA PLAN (DAILY PROBLEMS)
+
+## Week 1
+
+* Arrays basics
+* Reverse array
+* Max/min element
+* Linear search
+* Second largest
+
+## Week 2
+
+* Strings
+* Palindrome
+* Anagram
+* Frequency counting
+* Sliding window basics
+
+## Week 3
+
+* Stack
+* Queue
+* Linked list
+* Recursion
+* Binary search
+
+## Week 4
+
+* Trees basics
+* HashMap problems
+* Mixed revision
+* Mock tests daily
+* 2 coding problems/day (medium level)
+
+---
+
+# ☕ 4. SPRING BOOT INTERVIEW QUESTIONS
+
+## 🔹 Basics
+
+1. What is Spring Boot?
+2. Why use Spring Boot?
+3. Difference between Spring and Spring Boot
+4. What is dependency injection?
+5. What is IoC container?
+
+---
+
+## 🔹 REST API
+
+6. What is REST API?
+7. GET vs POST vs PUT vs DELETE
+8. What is @RestController?
+9. What is @RequestMapping?
+10. What is ResponseEntity?
+
+---
+
+## 🔹 Database
+
+11. What is JPA?
+12. Hibernate vs JPA
+13. What is ORM?
+14. What is @Entity?
+15. What is repository pattern?
+
+---
+
+## 🔹 Advanced
+
+16. What is microservices?
+17. What is actuator?
+18. What is security in Spring Boot?
+19. Exception handling in Spring Boot
+20. Application.properties usage
+
+---
+
+# 🚀 WHAT YOU SHOULD DO NEXT
+
+To become job-ready:
+
+✔ Practice coding daily (very important)
+✔ Build 1 Spring Boot project
+✔ Revise Java basics weekly
+✔ Do mock interviews
+
+---
+
+# 💡 If you want next level:
+
+I can also give you:
+
+* 🔥 Full Spring Boot project (step-by-step)
+* 🔥 100 DSA problems with daily schedule
+* 🔥 Real company interview questions (TCS, Infosys, Wipro)
+* 🔥 Resume for Java developer
+
+Just tell 👍
+

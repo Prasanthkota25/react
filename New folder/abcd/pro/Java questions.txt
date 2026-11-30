@@ -1,0 +1,117 @@
+Java questions: 
+1. Abstract classes and Interfaces difference and use cases? when do we prefer Abstract classes
+
+
+
+2.what is Generics and its uses? 
+A. Type-safety: We can hold only a single type of objects in generics. It doesn't allow to store other objects.
+   Type casting is not required. we don't need to explicitly mention the type when calling from a generic variable.
+
+
+
+
+3.Example of generics: 
+A.  List<String> list = new ArrayList<String>(); || List<Integer> list = new LinkedList<>();    
+    list.add("hello");    
+    String s = list.get(0); 
+
+
+
+
+4.Hashmap vs LinkedHashMap
+A. HashMap is used to store the key-pair values. It allows us to store the null values and null keys. but it does not provide any way to maintain and track the order of the inserted elements.
+
+LinkedHashmap came into the picture, which overcomes this issue. LinkedHashMap is quite similar to HashMap, with an additional feature of maintaining the order of the inserted element.
+
+
+
+5.Difference between String and String buffer/String builder 
+A. String immutable = "abc";
+   immutable = immutable + "def";
+   it may look like that we’re modifying the same object by appending “def”, but we are creating a new one because String instances can’t be modified.
+
+
+   When using either StringBuffer or StringBuilder, we can use the append() method:
+   StringBuffer sb = new StringBuffer("abc");
+   sb.append("def");
+   There was no new object created. StringBuffer and StringBuilder are mutable objects.
+
+
+The StringBuffer is a thread-safe implementation so we use this multiple threads are accessing this buffer. 
+StringBuilder when only one thread is accessing and modifying it.
+
+
+
+6.Less than 3 years/Fresher -- can you explain what each word in public static void main means? 
+
+7.What is the Wrapper class in Java? 
+A. Here in Java, the wrapper class is an object class that encapsulates the primitive data types.
+   Java contains 8 wrapper classes. They are Boolean, Byte, Short, Integer, Character, Long, Float, and Double
+
+   if integer value is null then we convert to int what will happen?
+
+
+
+8.Can collections store primitive data types? 
+A. No,  Primitive data can be stored in Collection only after wrapping them into their corresponding Wrapper classes (Integer, Boolean, Long etc). Collection container expects only Objects data type and all the operations done in Collections, like iterations, can be performed only on Objects and not Primitive data type.
+  
+
+
+
+9. Junit do you know, how does it work ? 
+A. JUnit is a unit testing open-source framework. Java Developers use this to write and execute automated tests. In Java, there are test cases that have to be re-executed every time a new code is added. This is done to make sure that nothing in the code is broken.
+
+
+
+10.Write a program to iterate the list using the lambda expression.
+A.  List<String> l = new ArrayList<String>();
+        l.add("Geeks");
+        l.add("for");
+        l.add("Geeks");
+        l.forEach((temp) -> { System.out.println(temp); });
+
+
+
+11. JPA mapping one to many with sharing screen
+
+12. What is Streams and one Example - 
+A. stream is an iterator whose role is to accept a set of actions to apply on each of the elements it 
+   contains. 
+
+
+
+13. Difference between @PathVariable and @RequestParam
+A. @PathVariables extract values from the URI path, @RequestParams extract values from the query string
+PathVariable Example: "/foos/{id}" -- /foos/abc
+RequestParam Example: "/foos" -- /foos?id=abc
+
+
+
+14. Main use of ResponseEntity ? 
+A. ResponseEntity represents the whole HTTP response: status code, headers, and body. As a result, we can use it to fully configure the HTTP response.
+
+
+
+15.Differnce b/w Saop Api and Rest Api ?
+
+
+Coding Questions 
+1. take 2 strings/words and add them into a single word but alternatively 
+ex: word1 : abcde
+    word2 : xyz
+Output: axbyczde 
+
+2.String str = "jan,mar,jun,aug,sep,dec,nov,may,feb,apr,jul";
+
+    a)convert comma seperated String to arrayList  -- less than 3years
+ b)the list of has to sorted in months -- 3-5yrs
+ c)first character has to be capital -- more than 5 yrs
+
+2. separate out String into alphabets and numbers, W3lc0m32Turb1fy
+
+3. Palindrome
+
+4. Convert Number to words  
+   11-> eleven, 111 -> one hundred eleven, 1111 -> one thousand, one hundred eleven
+
+ 

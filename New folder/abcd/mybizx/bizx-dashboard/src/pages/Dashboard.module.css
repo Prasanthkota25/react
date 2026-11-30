@@ -1,0 +1,27 @@
+.shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.body {
+  display: grid;
+  grid-template-columns: 262px 1fr 300px;
+  flex: 1;
+  overflow: hidden;
+  background: var(--navy-mid);
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  height: 32px;
+  background: var(--navy-darkest);
+  border-top: 1px solid var(--navy-border);
+  font-size: 11px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}

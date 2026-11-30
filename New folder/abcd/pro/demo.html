@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>BizX Dashboard</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            background:
+                linear-gradient(rgba(14, 32, 53, 0.78),
+                    rgba(14, 32, 53, 0.78)),
+                url("https://www.transparenttextures.com/patterns/brushed-alum-dark.png");
+
+            background-size: cover;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ===========================
+           NAVBAR
+        =========================== */
+
+        .topbar {
+            height: 72px;
+            background: #132238;
+            border-bottom: 2px solid #1f3554;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 18px;
+        }
+
+        .logo {
+            color: white;
+            font-size: 56px;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            color: white;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            width: 245px;
+            height: 34px;
+            background: transparent;
+            border: 1px solid #c9d1db;
+            color: white;
+            padding: 0 40px 0 12px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .search-box input::placeholder {
+            color: #ffffff;
+        }
+
+        .search-box i {
+            position: absolute;
+            right: 12px;
+            top: 9px;
+            color: white;
+            font-size: 14px;
+        }
+
+        .profile {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .nav-icon {
+            font-size: 36px;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* ===========================
+           MAIN LAYOUT
+        =========================== */
+
+        .main-wrapper {
+            display: flex;
+            padding: 38px 55px;
+            gap: 22px;
+        }
+
+        /* ===========================
+           LEFT PANEL
+        =========================== */
+
+        .left-panel {
+            width: 245px;
+        }
+
+        .panel-title {
+            background: #122036;
+            color: white;
+            font-size: 24px;
+            padding: 14px 18px;
+            margin-bottom: 4px;
+            font-weight: 300;
+        }
+
+        .panel-box {
+            background: rgba(214, 223, 231, 0.78);
+            padding: 14px 16px;
+            border-bottom: 2px solid rgba(96, 118, 137, 0.55);
+            color: #132238;
+            font-size: 16px;
+        }
+
+        .panel-box strong {
+            font-size: 17px;
+        }
+
+        /* ===========================
+           CENTER GRID
+        =========================== */
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            border: 2px solid rgba(255, 255, 255, 0.55);
+        }
+
+        .grid-card {
+            width: 165px;
+            height: 160px;
+            background: #2b436a;
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .grid-card:hover {
+            background: #36527f;
+        }
+
+        .grid-card.active {
+            background: #111d32;
+        }
+
+        .grid-card i {
+            font-size: 68px;
+            margin-bottom: 12px;
+        }
+
+        .grid-card h5 {
+            font-size: 18px;
+            font-weight: 400;
+            line-height: 1.2;
+        }
+
+        /* ===========================
+           RIGHT PANEL
+        =========================== */
+
+        .right-panel {
+            width: 385px;
+        }
+
+        .leave-title {
+            background: #122036;
+            color: white;
+            padding: 16px 20px;
+            font-size: 24px;
+            font-weight: 300;
+            margin-bottom: 4px;
+        }
+
+        .leave-title i {
+            margin-right: 12px;
+        }
+
+        .leave-box {
+            background: rgba(214, 223, 231, 0.78);
+            padding: 16px 22px;
+            border-bottom: 2px solid rgba(96, 118, 137, 0.55);
+            font-size: 17px;
+            color: #132238;
+            cursor: pointer;
+        }
+
+        .leave-box:hover {
+            background: rgba(235, 240, 245, 0.95);
+        }
+
+        /* ===========================
+           RESPONSIVE
+        =========================== */
+
+        @media(max-width:1600px) {
+
+            .main-wrapper {
+                flex-wrap: wrap;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media(max-width:1200px) {
+
+            .dashboard-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media(max-width:768px) {
+
+            .main-wrapper {
+                padding: 20px;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .topbar {
+                flex-direction: column;
+                height: auto;
+                padding: 15px;
+                gap: 15px;
+            }
+        }
+
+        @media(max-width:576px) {
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .grid-card {
+                width: 100%;
+            }
+
+            .search-box input {
+                width: 180px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ===========================
+         NAVBAR
+    ============================ -->
+
+    <div class="topbar">
+
+        <div class="logo">
+            BizX
+        </div>
+
+        <div class="topbar-right">
+
+            <div class="search-box">
+                <input type="text"
+                       placeholder="Search Employee Profile">
+                <i class="fa fa-search"></i>
+            </div>
+
+            <div class="profile">
+                <i class="fa fa-user"></i>
+                Kota Janaki Naga Prasanth
+                <i class="fa fa-caret-down"></i>
+            </div>
+
+            <i class="fa-solid fa-circle-notch nav-icon"></i>
+
+            <i class="fa-solid fa-compass-drafting nav-icon"></i>
+
+            <i class="fa-solid fa-bars nav-icon"></i>
+
+        </div>
+
+    </div>
+
+    <!-- ===========================
+         MAIN
+    ============================ -->
+
+    <div class="main-wrapper">
+
+        <!-- LEFT SIDE -->
+
+        <div class="left-panel">
+
+            <div class="panel-title">
+                HR Partner
+            </div>
+
+            <div class="panel-box">
+                HR Partner Name :
+                <br><br>
+                <strong>Shiva Sharma (1029189)</strong>
+            </div>
+
+            <br>
+
+            <div class="panel-title">
+                Popular Links
+            </div>
+
+            <div class="panel-box">Holiday Lists</div>
+            <div class="panel-box">Leave Policy</div>
+            <div class="panel-box">Rootz</div>
+            <div class="panel-box">Create RIN (BrassRing)</div>
+            <div class="panel-box">Create RIN(BrassRing - Zyter Employee)</div>
+            <div class="panel-box">Employee Referral Portal</div>
+            <div class="panel-box">Employee Referral Process</div>
+            <div class="panel-box">Employee Referral Policy</div>
+
+        </div>
+
+        <!-- CENTER GRID -->
+
+        <div class="dashboard-grid">
+
+            <!-- <div class="grid-card">
+                <i class="fa-solid fa-hand-holding-dollar"></i>
+                <h5>Asset<br>Management</h5>
+            </div>
+
+            <div class="grid-card">
+                <i class="fa-solid fa-user-tie"></i>
+                <h5>ELM</h5>
+            </div>
+
+            <div class="grid-card">
+                <i class="fa-regular fa-star"></i>
+                <h5>Brand Vault</h5>
+            </div>
+
+            <div class="grid-card">
+                <i class="fa-solid fa-users"></i>
+                <h5>Core HR</h5>
+            </div>
+
+            <div class="grid-card">
+                <i class="fa-solid fa-syringe"></i>
+                <h5>Covid<br>Vaccination</h5>
+            </div>
+
+            <div class="grid-card">
+                <i class="fa-solid fa-coins"></i>
+                <h5>Expense</h5>
+            </div>
+
+            <div class="grid-card">
+                <i class="fa-solid fa-gears"></i>
+                <h5>Incident<br>Management</h5>
+            </div>
+
+            <div class="grid-card">
+                <i class="fa-solid fa-display"></i>
+                <h5>Infinite Horizons</h5>
+            </div>
+
+            <div class="grid-card">
+                <i class="fa-solid fa-shield-halved"></i>
+                <h5>Information<br>Security</h5>
+            </div> -->
+
+            <div class="grid-card active">
+                <i class="fa-regular fa-calendar"></i>
+                <h5>Leave</h5>
+            </div>
+
+            <!-- <div class="grid-card">
+                <i class="fa-solid fa-coins"></i>
+                <h5>MIS</h5>
+            </div>
+
+            <div class="grid-card">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <h5>Procurement</h5>
+            </div>
+
+            <div class="grid-card">
+                <i class="fa-solid fa-chart-pie"></i>
+                <h5>Project</h5>
+            </div>
+
+            <div class="grid-card">
+                <i class="fa-solid fa-user-plus"></i>
+                <h5>Recruitment</h5>
+            </div>
+
+            <div class="grid-card">
+                <i class="fa-solid fa-lightbulb"></i>
+                <h5>Skill Pack</h5>
+            </div>
+
+            <div class="grid-card">
+                <i class="fa-regular fa-id-card"></i>
+                <h5>Rootz</h5>
+            </div>
+
+            <div class="grid-card">
+                <i class="fa-regular fa-clipboard"></i>
+                <h5>Timesheet</h5>
+            </div>
+
+            <div class="grid-card">
+                <i class="fa-solid fa-plane"></i>
+                <h5>Travel</h5>
+            </div>
+
+            <div class="grid-card">
+                <i class="fa-solid fa-tag"></i>
+                <h5>Visa</h5>
+            </div>
+
+            <div class="grid-card">
+                <i class="fa-solid fa-gears"></i>
+                <h5>Service<br>Management</h5>
+            </div> -->
+
+        </div>
+
+        <!-- RIGHT SIDE -->
+
+        <div class="right-panel">
+
+            <div class="leave-title">
+                <i class="fa-regular fa-calendar"></i>
+                Leave
+            </div>
+
+            <div class="leave-box">
+                Apply For Leave
+            </div>
+
+            <div class="leave-box">
+                Leave Balance Summary
+            </div>
+
+            <div class="leave-box">
+                My Team Leave
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,134 @@
+.mat-datepicker-toggle {
+  position: absolute;
+  right: 1px;
+  top: 46%;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+::ng-deep .leave-form-field .mat-mdc-text-field-wrapper.mdc-text-field--outlined .mat-mdc-form-field-infix {
+  padding-top: 6px !important;
+  padding-bottom: 6px !important;
+}
+
+::ng-deep .leave-form-field .mat-mdc-form-field-infix {
+  min-height: 13px !important;
+}
+
+::ng-deep .cc-field .mat-mdc-form-field-subscript-wrapper {
+    height: 0px !important;
+}
+
+.leave-form-field {
+  width: 100% !important;
+}
+
+::ng-deep .leave-form-field .mdc-text-field--outlined {
+    --mdc-outlined-text-field-outline-color: rgb(223, 219, 219) !important;
+}
+
+::ng-deep .mat-mdc-form-field-hint-wrapper {
+  padding: 0px !important;
+}
+
+.selected {
+  border: solid #c0c1c0 1px;
+  float: left;
+  margin: 4px 6px 4px 0px;
+  padding: 3px 5px;
+  border-radius: 6px;
+  background: #f3f3f3;
+}
+
+  .selected button {
+    width: 13px;
+    height: 12px;
+    padding: 0;
+    line-height: 10px;
+  }
+
+.cancel-hover:hover{
+    color: red
+}
+/*pagination*/
+.LftPaginationArea .pagination {
+  margin: 12px 0;
+}
+
+  .LftPaginationArea .pagination > li {
+    display: inline;
+    float: left;
+  }
+
+  .LftPaginationArea .pagination li.page-item mat-icon {
+    color: #fff;
+    font-size: 2em;
+    height: 25px;
+    width: 20px;
+  }
+
+  .LftPaginationArea .pagination > li:last-child > a, .LftPaginationArea .pagination > li:last-child > span {
+    border-radius: 0;
+  }
+
+button.repNav {
+  height: 25px;
+}
+
+.RitFilterArea {
+  float: right;
+  margin-top: 12px;
+}
+
+.form-control {
+  appearance: auto;
+  font-size: 12px;
+}
+
+.selectFYR {
+  width: 25%;
+  margin-right: 12px;
+  background: #fff;
+  text-align: left;
+  padding: 1px 8px;
+  height: 29px;
+  border-radius: 2px; 
+}
+
+::ng-deep .selectFYR .mat-mdc-select-arrow svg {
+  color: black !important;
+}
+/*pagination*/
+
+.login-heading {
+  background-color: #dedede;
+  padding: 7px;
+  font-size: 14px;
+  margin-bottom: 10px;
+  align-content: center;
+}
+
+/* Container for the selected employees chips */
+.selected-employees {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 5px;
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  background-color: #e0e0e0;
+  border-radius: 16px;
+  padding: 2px 7px;
+  box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.chip-remove-btn{
+    margin-left: 2px !important;
+}
+
+.chip-remove-btn:hover {
+  color: red;
+}

@@ -1,0 +1,16 @@
+Bizx is a company  portel ( where employees can get know about his information ) 
+
+technology they used in Bizx is  :
+  Frontend  - - angular 
+  Backend  - - .Net 
+  database - - SQL(SSMS)
+
+
+
+functionality  : 
+
+employees can apply for leave 
+check the timesheets 
+can rise the incident and service  request 
+can initiate the resignation
+can check the self details with full information 

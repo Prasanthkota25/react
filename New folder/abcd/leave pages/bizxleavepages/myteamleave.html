@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="aqua">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Team Leave</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.5/font/bootstrap-icons.min.css"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+
+/* =========================================
+   ROOT THEME
+========================================= */
+
+:root {
+
+  --bg: linear-gradient(180deg, #264653, #4f7c82);
+
+  --card: rgba(255, 255, 255, 0.14);
+
+  --nav: #1d3557;
+
+  --text: #ffffff;
+
+  --panel: rgba(255, 255, 255, 0.14);
+
+  --option: rgba(255, 255, 255, 0.18);
+
+  --btn: #ffffff;
+
+  --btn-hover: #e7ecef;
+
+  --btn-text: #000000;
+
+  --border: rgba(255, 255, 255, 0.2);
+
+  --shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+
+  --table-head: #1d3557;
+
+  --table-row: rgba(255,255,255,0.06);
+
+  --input-bg: rgba(255,255,255,0.12);
+
+  --input-text: #ffffff;
+
+  --placeholder: rgba(255,255,255,0.75);
+}
+
+/* =========================================
+   AQUA THEME
+========================================= */
+
+[data-theme="aqua"] {
+
+  --bg: linear-gradient(180deg, #264653, #4f7c82);
+
+  --card: rgba(255, 255, 255, 0.14);
+
+  --nav: #1d3557;
+
+  --text: #ffffff;
+
+  --panel: rgba(255, 255, 255, 0.14);
+
+  --option: rgba(255, 255, 255, 0.18);
+
+  --btn: #ffffff;
+
+  --btn-hover: #e7ecef;
+
+  --btn-text: #000000;
+
+  --border: rgba(255,255,255,0.2);
+
+  --table-head: #1d3557;
+
+  --table-row: rgba(255,255,255,0.06);
+
+  --input-bg: rgba(255,255,255,0.12);
+
+  --input-text: #ffffff;
+
+  --placeholder: rgba(255,255,255,0.75);
+}
+
+/* =========================================
+   MISTY THEME
+========================================= */
+
+[data-theme="misty"] {
+
+  --bg: linear-gradient(180deg, #2e1f47, #5a4b81);
+
+  --card: rgba(255,255,255,0.12);
+
+  --nav: #2e1f47;
+
+  --text: #ffffff;
+
+  --panel: #9498a6;
+
+  --option: #c9ccd4;
+
+  --btn: #2e1f47;
+
+  --btn-hover: #211532;
+
+  --btn-text: #ffffff;
+
+  --border: rgba(255,255,255,0.18);
+
+  --table-head: #2e1f47;
+
+  --table-row: rgba(255,255,255,0.05);
+
+  --input-bg: rgba(255,255,255,0.14);
+
+  --input-text: #ffffff;
+
+  --placeholder: rgba(255,255,255,0.8);
+}
+
+/* =========================================
+   MUSTANG THEME
+========================================= */
+
+[data-theme="mustang"] {
+
+  --bg: linear-gradient(180deg, #f5f7fb, #e9edf5);
+
+  --card: #ffffff;
+
+  --nav: #6a5acd;
+
+  --text: #111827;
+
+  --panel: #ffffff;
+
+  --option: #eef1f7;
+
+  --btn: #6a5acd;
+
+  --btn-hover: #5647c2;
+
+  --btn-text: #ffffff;
+
+  --border: #dbe2ea;
+
+  --table-head: #6a5acd;
+
+  --table-row: #ffffff;
+
+  --input-bg: #ffffff;
+
+  --input-text: #111827;
+
+  --placeholder: #6b7280;
+}
+
+/* =========================================
+   GLOBAL
+========================================= */
+
+* {
+
+  margin: 0;
+
+  padding: 0;
+
+  box-sizing: border-box;
+}
+
+body {
+
+  min-height: 100vh;
+
+  background: var(--bg);
+
+  color: var(--text);
+
+  font-family: Arial, sans-serif;
+
+  transition: 0.3s ease;
+
+  padding-bottom: 70px;
+}
+
+/* =========================================
+   NAVBAR
+========================================= */
+
+.navbar {
+
+  background: var(--nav) !important;
+
+  padding: 10px 16px;
+
+  box-shadow: var(--shadow);
+}
+
+.navbar .nav-link,
+.navbar .dropdown-toggle,
+.navbar span {
+
+  /* color: #ffffff !important; */
+
+  font-weight: 600;
+}
+
+.navbar .nav-link {
+
+  position: relative;
+
+  padding-bottom: 6px;
+}
+
+.navbar .nav-link.active::after {
+
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+
+  bottom: -6px;
+
+  width: 100%;
+
+  height: 3px;
+
+  border-radius: 10px;
+
+  /* background: rgba(255,255,255,0.8); */
+}
+
+/* =========================================
+   SEARCH
+========================================= */
+
+form.d-flex {
+
+  align-items: center;
+}
+
+.form-control {
+
+  background: var(--input-bg);
+
+  border: 1px solid var(--border);
+
+  color: var(--input-text);
+
+  border-radius: 8px;
+
+  padding: 8px 12px;
+
+  min-width: 220px;
+
+  transition: 0.3s;
+}
+
+.form-control::placeholder {
+
+  color: var(--placeholder);
+}
+
+.form-control:focus {
+
+  background: var(--input-bg);
+
+  color: var(--input-text);
+
+  border-color: var(--btn);
+
+  box-shadow: none;
+}
+
+.btn-outline-success {
+
+  border-color: var(--btn);
+
+  color: var(--btn);
+
+  border-radius: 8px;
+
+  font-weight: 600;
+
+  transition: 0.3s;
+}
+
+.btn-outline-success:hover {
+
+  background: var(--btn);
+
+  color: var(--btn-text);
+
+  border-color: var(--btn);
+}
+
+/* MUSTANG SEARCH FIX */
+
+[data-theme="mustang"] .btn-outline-success {
+
+  color: #6a5acd;
+
+  border-color: #6a5acd;
+}
+
+[data-theme="mustang"] .btn-outline-success:hover {
+
+  background: #6a5acd;
+
+  color: #ffffff;
+}
+
+/* =========================================
+   DROPDOWN
+========================================= */
+
+.dropdown-menu {
+
+  background: #1f2937;
+
+  border: none;
+
+  border-radius: 12px;
+
+  overflow: hidden;
+
+  box-shadow: var(--shadow);
+}
+
+.dropdown-item {
+
+  color: #ffffff;
+
+  padding: 10px 16px;
+
+  transition: 0.3s;
+}
+
+.dropdown-item:hover {
+
+  background: var(--btn);
+
+  color: var(--btn-text);
+}
+
+.dropdown-item.active-theme {
+
+  background: var(--btn) !important;
+
+  color: var(--btn-text) !important;
+}
+
+/* =========================================
+   MAIN CARD
+========================================= */
+
+.mat-card {
+
+  width: 1100px;
+
+  max-width: calc(100% - 30px);
+
+  margin: 35px auto;
+
+  background: var(--card);
+
+  border: 1px solid var(--border);
+
+  border-radius: 5px;
+
+  padding: 25px;
+
+  box-shadow: var(--shadow);
+
+  backdrop-filter: blur(10px);
+}
+
+/* MUSTANG CARD FIX */
+
+[data-theme="mustang"] .mat-card {
+
+  background: rgba(255,255,255,0.95);
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.SubHead {
+
+  font-size: 22px;
+
+  font-weight: 700;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  margin-bottom: 25px;
+
+  padding-bottom: 15px;
+
+  border-bottom: 1px solid var(--border);
+}
+
+.spgeBack {
+
+  font-size: 14px;
+
+  color: var(--text);
+
+  text-decoration: none;
+
+  transition: 0.3s;
+}
+
+.spgeBack:hover {
+
+  opacity: 0.8;
+}
+
+/* =========================================
+   TABLE
+========================================= */
+
+.table {
+
+  color: var(--text);
+
+  margin-bottom: 0;
+}
+
+.table thead th {
+
+  background: var(--table-head);
+
+  color: #ffffff;
+
+  border: none;
+
+  padding: 14px;
+
+  white-space: nowrap;
+
+  font-size: 14px;
+}
+
+.table tbody td {
+
+  background: transparent;
+
+  border-bottom: 1px solid var(--border);
+
+  padding: 14px;
+
+  vertical-align: middle;
+}
+
+.table tbody tr {
+
+  background: var(--table-row);
+}
+
+.no-data {
+
+  text-align: center;
+
+  padding: 30px !important;
+
+  font-weight: 600;
+}
+
+/* MUSTANG TABLE FIX */
+
+[data-theme="mustang"] .table {
+
+  color: #111827;
+}
+
+[data-theme="mustang"] .table tbody td {
+
+  border-color: #dbe2ea;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+
+  position: fixed;
+
+  bottom: 0;
+
+  left: 0;
+
+  width: 100%;
+
+  background: #111827;
+
+  color: #ffffff;
+
+  text-align: center;
+
+  padding: 10px;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media(max-width:992px) {
+
+  .mat-card {
+
+    width: calc(100% - 20px);
+
+    margin: 20px auto;
+
+    padding: 20px;
+  }
+}
+
+@media(max-width:576px) {
+
+  .form-control {
+
+    min-width: 130px;
+  }
+
+  .SubHead {
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 10px;
+  }
+
+  .table thead th,
+  .table tbody td {
+
+    font-size: 13px;
+
+    padding: 10px;
+  }
+}
+
+</style>
+
+<style>
+    [data-theme="aqua"] {
+        --bg: linear-gradient(180deg, #28435d, #5f7f9a);
+        --nav: #13243c;
+        --card: rgba(255, 255, 255, 0.12);
+        --border: rgba(255, 255, 255, 0.15);
+        --text: #ffffff;
+        --tile: #2e466c;
+        --tile-hover: #45618f;
+        --link-bg: rgba(255, 255, 255, 0.12);
+        --shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+    }
+
+    [data-theme="misty"] {
+        --bg: linear-gradient(180deg, #2f2146, #5f5185);
+        --nav: #241735;
+        --card: rgba(255, 255, 255, 0.10);
+        --tile: #666d8f;
+        --tile-hover: #8088ad;
+        --text: #ffffff;
+        --link-bg: rgba(255, 255, 255, 0.10);
+    }
+
+    [data-theme="mustang"] {
+        --bg: linear-gradient(180deg, #f4f6fb, #e9edf5);
+        --nav: #6a5acd;
+        --card: #ffffff;
+        --tile: #6a5acd;
+        --tile-hover: #5445bf;
+        --text: #111827;
+        --link-bg: #eef1f7;
+        --border: #dbe2ea;
+    }
+
+    body {
+        min-height: 100vh;
+        background: var(--bg);
+        color: var(--text);
+        display: flex;
+        flex-direction: column;
+        font-size: 14px;
+        transition: 0.3s;
+        padding-bottom: 0;
+    }
+
+    .navbar {
+        background: var(--nav) !important;
+        padding: 8px 18px;
+        box-shadow: var(--shadow);
+    }
+
+    .navbar-brand {
+        color: #fff !important;
+        font-size: 18px;
+        font-weight: 600;
+    }
+
+    .navbar .nav-link,
+    .navbar span {
+        /* color: #fff !important; */
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+    .search-box {
+        width: 220px;
+        border-radius: 6px;
+        font-size: 13px;
+        height: 36px;
+    }
+
+    .main-container {
+        padding: 18px;
+        flex: 1 0 auto;
+    }
+
+    .mat-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        overflow: hidden;
+        backdrop-filter: blur(4px);
+        box-shadow: var(--shadow);
+        padding: 24px;
+        width: 100%;
+        max-width: none;
+        margin: 0;
+    }
+
+    #themeButton {
+        background: #fff;
+        color: #111827;
+        border: 0;
+        font-weight: 600;
+    }
+
+    .dropdown-menu {
+        background: var(--card);
+        border: none;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+    }
+
+    .dropdown-item {
+        padding: 10px 16px;
+        transition: 0.3s;
+    }
+
+    .dropdown-item:hover {
+        background: var(--tile);
+        color: #fff;
+    }
+
+    .dropdown-item.active-theme {
+        background: rgba(255, 255, 255, 0.18) !important;
+        color: #fff !important;
+    }
+
+    .table {
+        margin-top: 20px;
+    }
+
+    .table thead th {
+        background: var(--nav);
+        color: #fff;
+    }
+
+    .table tbody tr:hover {
+        background: var(--link-bg);
+    }
+
+    footer {
+        background: #111827;
+        color: #fff;
+        text-align: center;
+        padding: 14px;
+        font-size: 14px;
+        width: 100%;
+        margin-top: auto;
+    }
+
+    @media (max-width: 768px) {
+        .search-box {
+            width: 180px;
+        }
+
+        .mat-card {
+            padding: 18px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .search-box {
+            width: 130px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+
+
+
+
+
+
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+           <a class="navbar-brand"  href="home1.html">
+            <img src="Logo-white.png" alt="" width="60" height="25" class="logo">
+       
+      </a>
+
+
+            <div class="d-flex align-items-center gap-3">
+                <input class="form-control search-box" type="search" placeholder="Search Employee Profile">
+
+                <div class="dropdown">
+                    <button id="themeButton" class="btn btn-light dropdown-toggle" type="button"
+                        data-bs-toggle="dropdown">
+                        Aqua Theme
+                    </button>
+
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li>
+                            <button id="theme-aqua" class="dropdown-item active-theme" onclick="setTheme('aqua')">
+                                Aqua Theme
+                            </button>
+                        </li>
+                        <li>
+                            <button id="theme-misty" class="dropdown-item" onclick="setTheme('misty')">
+                                Misty Theme
+                            </button>
+                        </li>
+                        <li>
+                            <button id="theme-mustang" class="dropdown-item" onclick="setTheme('mustang')">
+                                Mustang Theme
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                        <i class="bi bi-person-circle"></i>
+                        <span id="usernameDisplay">Account</span>
+                    </a>
+
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li>
+                            <a class="dropdown-item" href="profile.html">Profile</a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item" href="#" onclick="logout()">Logout</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+
+
+
+
+    <div class="main-container">
+        <div class="mat-card">
+
+        <h4 class="SubHead">
+            My Team Leave
+            <a href="home1.html">
+                <span class="spgeBack">
+                    <i class="fa-solid fa-angles-left pe-1"></i> Back
+                </span>
+            </a>
+        </h4>
+
+        <div class="table-responsive">
+
+            <table class="table">
+
+                <thead>
+                    <tr>
+                        <th>Employee Name</th>
+                        <th>Leave Type</th>
+                        <th>From Date</th>
+                        <th>To Date</th>
+                        <th>Session</th>
+                        <th>No. of Days</th>
+                        <th>Reason</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td colspan="8" class="no-data">
+                            No data found...
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- <script>
+
+        //themes 
+        function setTheme(theme) {
+            document.documentElement.setAttribute("data-theme", theme);
+            localStorage.setItem("theme", theme);
+        }
+
+        window.onload = function () {
+            const saved = localStorage.getItem("theme");
+            if (saved) {
+                document.documentElement.setAttribute("data-theme", saved);
+            }
+        };
+    </script> -->
+
+
+    <script>
+        let currentUser = null;
+
+        /* ======================
+           LOAD USER
+        ====================== */
+        async function loadUser() {
+
+            const username = localStorage.getItem("username");
+
+            if (!username) {
+                document.getElementById("usernameDisplay").innerText = "Account";
+                return;
+            }
+
+            try {
+                const res = await fetch(`http://localhost:2525/users/username/${username}`);
+                const user = await res.json();
+
+                currentUser = user;
+
+                // ONLY USERNAME DISPLAY
+                document.getElementById("usernameDisplay").innerText =
+                    user.username || "Account";
+
+            } catch (err) {
+                console.error("User fetch failed:", err);
+                document.getElementById("usernameDisplay").innerText = "Account";
+            }
+        }
+
+      
+/* =========================
+   THEME
+========================= */
+
+function setTheme(theme) {
+
+    const themes = {
+        aqua: "Aqua Theme",
+        misty: "Misty Theme",
+        mustang: "Mustang Theme"
+    };
+
+    const key = (theme || "aqua").trim().toLowerCase();
+
+    const validKey = themes[key] ? key : "aqua";
+
+    document.documentElement.setAttribute("data-theme", validKey);
+
+    localStorage.setItem("theme", validKey);
+
+    const btn = document.getElementById("themeButton");
+
+    if (btn) {
+        btn.textContent = themes[validKey];
+    }
+
+    document.querySelectorAll(".dropdown-item").forEach(item => {
+        item.classList.remove("active-theme");
+    });
+
+    const active = document.getElementById("theme-" + validKey);
+
+    if (active) {
+        active.classList.add("active-theme");
+    }
+}
+
+window.logout = function () {
+    localStorage.removeItem("username");
+    window.location.href = "loginpage.html";
+};
+
+/* =========================
+   INIT
+========================= */
+
+window.onload = function () {
+
+    const savedTheme = localStorage.getItem("theme") || "aqua";
+
+    setTheme(savedTheme);
+
+    if (typeof loadUser === "function") {
+        loadUser();
+    }
+};
+    </script>
+
+    <footer>
+        <div>Version 1.0.7</div>
+        <div>Copyright © 2026 | All Rights Reserved | Infinite Computer Solutions</div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+
+</body>
+
+</html>

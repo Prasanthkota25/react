@@ -1,0 +1,175 @@
+Module 01:      Basics of Computer Architecture Hardware and software
+Module 02: 	Programming Fundamentals and OOPS Concept
+Module 03: 	Overview of the Microsoft .NET Framework
+Module 04: 	Using Microsoft Visual Studio .NET 2019
+
+Module 05: 	C# Language Fundamentals
+Module 06: 	Using Value-Type Variables in C#
+Module 07: 	C# Statements
+
+Module 08       Essentials of Object-Oriented Programming in C#
+Module 09:      String and Arrays in C#
+
+Module 10: 	Methods and Parameters using C#
+Module 11: 	Creating Objects in C#
+
+Module 12:      Properties and Indexers in C#
+
+Module 13: 	Inheritance in C#
+Module 14: 	Access Modifiers and Constructor 
+
+Module 15: 	Polymorphism in C# 
+
+Module 16:      Operators and Equality Comparison
+Module 17: 	Exception Handling
+
+
+Module 18: 	Collection Classes in C# 
+
+Module 19:      Delegates and Events in C#
+Module 20: 	Creating Windows Applications
+
+
+
+Module 21:      Destroying Objects and Resource Management in C# 
+Module 22:      File Handling 
+Module 23: 	Serialization 
+
+
+Module 24: 	Threading
+Module 25: 	Language Enhancements in C# 2.0
+Module 26: 	Language Enhancements in C# 3.0
+
+
+
+Module 27:      Language Enhancement in C# 4.0, 5.0 and .NET 4.5
+Module 28: 	C# 6.0 Features
+
+Module 29: 	C# 7.0 Features
+
+Module 30: 	.NET Remoting
+
+Module 31: 	Design Patterns and Principles
+
+Module 32: 	Dependency Injection using Unity Framework
+
+
+Module 33: 	Unit Testing with TDD approach
+
+Module 34: 	RDBMS Fundamentals Concepts
+Module 35: 	Creating Tables and Data Types
+
+Module 36: 	Normalization Concepts
+Module 37: 	SQL Server Overview 
+
+Module 38:      SQL Server Tools 
+Module 39:      Creating Databases 
+Module 40: 	Enforce Data integrity
+
+Module 41:      Partitions and Rank Function
+Module 42:      Retrieving and Modifying Data
+
+Module 43: 	JOINS
+
+T-SQL Programming
+Variable Declarations
+
+Module 44: 	IMPLEMENTING FUNCTIONS
+Module 45:      IMPLEMENTING STORED PROCEDURES
+
+Module 46: 	IMPLEMENTING TRIGGERS
+Module 47: 	IMPLEMENTING INDEXES
+
+Module 48:      IMPLEMENTING CURSORS
+Module 49: 	Transaction in SQL SERVER
+
+Module 50: 	Data-Centric Applications and ADO.NET 
+Module 51: 	Connecting to Data Sources 
+Module 52: 	Performing Connected Database Operations
+
+Module 53: 	Building Datasets
+Module 54: 	Reading and Writing XML with ADO.NET
+Module 55: 	Introduction to LINQ 
+
+Module 54: 	Reading and Writing XML with ADO.NET
+Module 55: 	Introduction to LINQ 
+
+Module 56: 	LINQ to SQL  
+Module 57: 	Entity Framework  
+
+Module 58: 	Introduction to the Internet
+Module 59: 	HTML 5
+Module 60: 	CSS 3.0
+
+Module 61: 	JavaScript
+
+
+Module 62: jQuery 
+Module 63: JSON
+Module 64:         Bootstrap Fundamentals
+
+Module 65: 	ASP.NET 4.5 Application Model
+Module 66: 	ASP.NET Web Forms
+Module 67: 	ASP.NET Web Form Controls
+
+Module 68:         ASP.NET Web Form Event Model
+Module 69:         Validation in ASP.NET 
+Module 70:         The ASP.NET Post Back Model
+Module 71: 	Debugging Tracing and Exception Handling ASP.NET Application
+
+
+Module 72:         Creating a Common Layout using Master Pages in ASP.NET 
+Module 73:         Caching
+
+Module 74:         Securing a Microsoft ASP.NET Web Application
+
+Module 75:         State Management in ASP. Net
+
+Module 76: 	Creating and Consuming Web Services
+
+Module 77:         Exploring ASP.NET MVC
+Module 78:         Getting Started with ASP.NET MVC
+
+Module 79:         Creating a Complete ASP.NET MVC Application
+
+
+Module 80:         Working with Controllers in ASP.NET MVC
+Module 81:         Using the Razor View Engine
+
+Module 82:         Building a Resilient ASP.NET MVC 5 Web Application
+
+
+Module 83: 	Working with Data (Part 1)
+Module 84: 	Working with Data (Part II)
+
+Module 85: 	Controlling Access to ASP.NET MVC 5 Web Applications
+
+Module 86: 	RESTful Web Services using Web API
+Module 87: 	Implementing Web APIs in ASP.NET MVC 5 Web Applications
+
+
+Module 88:         Introduction to ASP.NET Core
+Module 89:         ASP.NET Core First Application
+Module 90:         Controllers & Action Methods
+Module 91:          	Views
+
+
+Module 92:         Model Binding
+Module 93:         Validations & Data Annotations
+
+Module 94: 	MVC and Entity Framework Core
+Module 95: 	Routing
+
+SSIS
+SSIS
+SSRS
+Project
+Project
+Project
+Project
+Project
+Project
+Project
+
+
+

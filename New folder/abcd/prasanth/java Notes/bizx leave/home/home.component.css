@@ -1,0 +1,320 @@
+﻿mat-grid-tile {
+}
+
+.card-primary {
+    background-color: #F44336;
+}
+
+.card-success {
+    background-color: #E91E63;
+}
+
+.card-info {
+    background-color: #9C27B0;
+}
+
+.card-warning {
+    background-color: #3F51B5;
+}
+
+.card-danger {
+    background-color: #2196F3;
+}
+
+.container {
+    width: 97% !important;
+}
+
+.text-center {
+    color: #ffffff;
+    font-weight: bold;
+}
+
+.example-container {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.example-loading-shade {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.15);
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+
+/*Below code added ruby Praveen*/
+.cont_area .flip .card.bG-1 {
+    background-color: #df901a;
+}
+
+.cont_area .flip .card.bG-2 {
+    background-color: #50129f;
+}
+
+.cont_area .flip .card.bG-3 {
+    background-color: #c92d50;
+}
+
+.cont_area .flip .card.bG-4 {
+    background-color: #00bf63;
+}
+
+.cont_area .flip .card.bG-5 {
+    background-color: #eb7728;
+}
+
+.cont_area .flip .card.bG-6 {
+    background-color: #00c8e8;
+}
+
+.cont_area .flip .card.bG-7 {
+    background-color: #acca48;
+}
+
+.cont_area .flip .card.bG-8 {
+    background-color: #a14dcc;
+}
+
+.cont_area .flip .card.bG-9 {
+    background-color: #434ddb;
+}
+
+.cont_area .flip .card.bG-10 {
+    background-color: #b8426f;
+}
+
+.cont_area .flip .card.bG-11 {
+    background-color: #12c908;
+}
+
+.cont_area .flip .card.bG-12 {
+    background-color: #d3c93d;
+}
+
+.cont_area .flip .card.bG-13 {
+    background-color: #db2a97;
+}
+
+.cont_area .flip .card.bG-14 {
+    background-color: #a1310f;
+}
+
+.cont_area .flip .card.bG-15 {
+    background-color: #007bff;
+}
+
+.cont_area .flip .card.bG-16 {
+    background-color: #00695c;
+}
+
+.z-depth-2 {
+    -webkit-box-shadow: 0 8px 17px 0 rgba(0,0,0,.2),0 6px 20px 0 rgba(0,0,0,.19);
+    box-shadow: 0 8px 17px 0 rgba(0,0,0,.2),0 6px 20px 0 rgba(0,0,0,.19)
+}
+
+.mat-button, .mat-fab, .mat-icon-button, .mat-mini-fab, .mat-raised-button {
+    font-family: "Segoe UI","Helvetica Neue",Arial,sans-serif; /*Ubuntu,Roboto,Helvetica Neue,sans-serif;*/
+    font-size: 14px;
+    font-weight: 500;
+}
+
+mat-toolbar.mat-toolbar {
+    background: #df901a;
+}
+
+.cont_area .row {
+    width: 100%;
+}
+
+
+
+/* entire container, keeps perspective */
+/*.flip-container {
+    perspective: 1000px;
+    transform-style: preserve-3d;
+}*/
+/*  UPDATED! flip the pane when hovered */
+/*.flip-container:hover .back {
+        transform: rotateY(0deg);
+    }
+
+    .flip-container:hover .front {
+        transform: rotateY(180deg);
+    }*/
+
+
+.flip-container, .front, .back {
+    /*width: 118px;*/
+    /*margin: 8px 0;*/
+    margin-bottom: 1px;
+    cursor: pointer;
+    margin: 1px;
+}
+
+    .flip-container.submodules, .flip-container.submodules .front, .flip-container.submodules .back {
+        width: 190px;
+        height: 148px;
+        margin: 8px 0;
+    }
+
+
+
+/* hide back of pane during swap */
+.front, .back {
+    backface-visibility: hidden;
+    transition: 0.6s;
+    /*transform-style: preserve-3d;*/
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 22% 0;
+    color: #fff;
+    text-align: center;
+    border-radius: 10px
+}
+
+    .back.card {
+        background: #f1387c;
+    }
+
+    .back h4 {
+        font-size: 13px;
+    }
+
+/*  UPDATED! front pane, placed above back */
+.front {
+    z-index: 2;
+    transform: rotateY(0deg);
+}
+
+/* back, initially hidden pane */
+.back {
+    transform: rotateY(-180deg);
+}
+
+.flipper button.mat-button {
+    background: rgba(251, 251, 251, 0.62);
+    color: #353535;
+}
+
+::ng-deep .flipper .mat-button:hover .mat-button-focus-overlay {
+    opacity: 0;
+}
+
+.flipper h4 {
+    font-weight: normal;
+    padding: 0px 4px;
+    font-size: 11px;
+}
+
+.flip-back {
+    background: #790f0f;
+    /*margin-left: 15px;*/
+    color: #fff;
+    text-align: center;
+    min-height: 138px;
+    width: 153px;
+}
+
+.c3 {
+    padding: 25.5%;
+    /* font-size: 13px; */
+    font-weight: bold;
+}
+
+.flip-back a:hover {
+    text-decoration: none;
+}
+
+.flip-back a {
+    color: #fff;
+    cursor: pointer;
+}
+
+.view-More a {
+    cursor: pointer;
+}
+
+    .view-More a:hover {
+        text-decoration: none;
+    }
+
+.view-More {
+    display: inline-block;
+    width: 100%;
+    text-align: right;
+    padding: 12px;
+}
+.contenterHead {
+    padding: 0;
+    background-color: #ddd;
+    min-height: 626px;
+    margin-top: 4.5%;
+}
+
+mat-card.dashBG {
+    box-shadow: none !important;
+}
+
+.blink {
+    /*animation: blink 1s linear infinite;*/ 
+    border-bottom: 1px solid #fff;
+    display: inline;
+}
+@keyframes blink {
+    0% {
+        opacity: 0;
+    }
+
+    50% {
+        opacity: .5;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+
+
+    @media only screen and (max-width: 767px) {
+        .home_cont_area .flp-div {
+            width: 49%;
+            display: inline-block;
+        }
+
+        .home_cont_area .flip-container, .front, .back {
+            width: 100%;
+        }
+    }
+
+    @supports (-ms-ime-align:auto) {
+        /* IE Edge 16+ CSS */
+        .classforieedge {
+            margin-top: 0%;
+        }
+    }
+span.hrLbl {
+    padding: 4px 11px;
+    margin: 0;
+}
+
+span.hrValu {
+    padding: 2px 10px;
+    font-weight: bold;
+    font-size: 1.2em;
+    margin:0;
+}
+
+.holiday-img{
+    width: 600px;
+    height: 490px;
+}

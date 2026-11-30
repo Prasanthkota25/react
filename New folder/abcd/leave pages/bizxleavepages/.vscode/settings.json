@@ -1,0 +1,7 @@
+{
+    "java.compile.nullAnalysis.mode": "automatic",
+    "github.copilot.chat.additionalReadAccessPaths": [
+        ""
+    ],
+    "liveServer.settings.port": 5501
+}

@@ -1,0 +1,5 @@
+package com.infinite.bizx.UserRepository;
+
+public interface UserRepository extends JpaRepository<UserEntity, Long> {
+
+}

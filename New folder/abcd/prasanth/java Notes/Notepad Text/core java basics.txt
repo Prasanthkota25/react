@@ -1,0 +1,96 @@
+core java basics :
+
+1. what are the features of java ?
+(platform independence, object-oriented, robust,secure ,etc.)  
+
+2. explain the concept of OOP (object -oriented programming ) ?
+(encapsulation, inheritance, polymorphism , abstraction) 
+
+3. what is the difference between JDK,JRE and JVM ?
+4. what are java's access modifiers ?
+(private,default,protected,public )
+
+5. what  is a class and an object in java ?
+6. what is the difference between == and .equals() ?
+7. explain the difference between method  overloading and method overriding ?  
+
+
+data types and variables :
+
+8. what are the data types in java ? 
+(primitive types : byte,short,int,long,float,double,char,boolean) 
+
+9. what is typecasting ? explain  its types ? 
+(widening and narrowing)
+
+10. what is the difference between static and instance variables ?
+
+
+ control flow and loops : 
+
+
+11. explain the difference between break and continue ?
+12. what are the types of loops in java ? 
+(for,while,do-while,enhanced for loops )
+
+13. what is the difference between if-else and switch ?
+
+
+string and arrays :
+
+14.  what is the difference between string,stringbulider and string buffer ?
+15. how can you reverse  a string in java ?
+16. how do you declare and initialize arrays in java ? 
+17. what is difference between one-dimensional and two-dimensional  arrays ? 
+
+exception handling : 
+
+18. what is exception handling in java ? 
+19. what is difference  between  checked and unchecked exceptions ?
+20. what are the keywords used in exception handling ?
+( try, catch, finally,throw ,throws )
+
+
+collections framework : 
+
+
+21. what is the collections framework in java ?
+22. what is the difference between array list and LinkedList ?
+23. what is the difference between HashMap and hash set ?
+24. what is the difference between iterator and listterator ?
+
+
+
+miscellaneous :
+
+
+25. what is the purpose of the final keyword ?
+26. what is the difference between abstract class and interface ?
+27. what are java annotations ?
+28. what is the purpose of the this keyword ?
+29. what is the garbage collection in java ? 
+30. what is the use of the super keyword ? 
+
+
+
+
+
+practical : 
+
+1. reverse a string .
+2. check if a string is a palindrome
+3. count the number of vowels and consonants in a string 
+4. find the first  non-repeating character 
+5. find the number of alphabets ,special chars and digits in a string .
+6. check if a string contains only digits 
+7. convert the first letter of each word to uppercase 
+
+
+
+
+
+
+
+
+
+

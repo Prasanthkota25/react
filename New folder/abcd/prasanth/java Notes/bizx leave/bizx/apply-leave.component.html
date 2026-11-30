@@ -1,0 +1,301 @@
+<mat-card [@routerTransition]>
+  <mat-card-title>
+    <h4 class="SubHead">
+      Apply Leave
+      <span class="spgeBack" (click)="backClick()"><a class="pgeBack"><i class="fa-duotone fa-solid fa-chevrons-left pe-1"></i>Back</a></span>
+    </h4>
+  </mat-card-title>
+
+  <form [formGroup]="applyLeaveForm" (keydown)="onEnter($event)">
+
+    <div class="row">
+      <div class="col-xs-12 col-md-3">
+        <mat-label>Employee Name <span class="required-marker">*</span></mat-label>
+        <mat-form-field class="leave-form-field" appearance="outline">
+          <input matInput formControlName="fullName" readonly [(ngModel)]="EmployeeResult.fullName">
+        </mat-form-field>
+      </div>
+
+      <div class="col-xs-12 col-md-3">
+        <mat-label>Leave Type <span class="required-marker">*</span></mat-label>
+        <mat-form-field class="leave-form-field" appearance="outline">
+          <mat-select formControlName="leaveType" placeholder="Select" (selectionChange)="LeaveTypeChangeEvent($event.value)" [disabled]="editpageflag" [(ngModel)]="LeaveTypeId" required>
+            <mat-option *ngFor="let leav of LeaveTypeList" [value]="leav.leaveConfiguraionId">
+              {{leav.leaveName }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <div class="col-xs-12 col-md-3" *ngIf="isCompOff">
+        <mat-label>Comp-Off Date</mat-label>
+        <mat-form-field class="leave-form-field" appearance="outline">
+          <mat-select formControlName="approvedCompOffDates" placeholder="{{compOffPlaceHolder}}" required *ngIf="!editpageflag" [(ngModel)]="compOffRequestMasterId">
+            <mat-option *ngFor="let leav of approvedCompOffList" [value]="leav.leaveRequestMasterId" (click)="CompOffChangeEvent(leav.dateOfWork)">
+              {{leav.dateOfWork | date: 'dd MMM yyyy' }}
+            </mat-option>
+          </mat-select>
+          <input matInput formControlName="approvedCompOffDates" placeholder="Leave Balance" readonly *ngIf="editpageflag">
+
+        </mat-form-field>
+      </div>
+      <div class="col-xs-12 col-md-3" *ngIf="leaveType != 'LOP' && leaveType !='Comp-Off Leave' ">
+        <mat-label>Leave Balance (in Days) <span class="required-marker">*</span></mat-label>
+        <mat-form-field class="leave-form-field" appearance="outline">
+          <input matInput formControlName="leaveBalance" placeholder="Leave Balance" readonly [(ngModel)]="leaveBalance">
+        </mat-form-field>
+      </div>
+
+      <div class="col-xs-12 col-md-3">
+        <mat-label>From Date <span class="required-marker">*</span></mat-label>
+        <mat-form-field class="leave-form-field" appearance="outline">
+          <input matInput [matDatepicker]="startDatePicker" formControlName="startDate"
+                 [(ngModel)]="startDate" (dateInput)="onFromDateChanged('input', $event)" [disabled]="disableonCancel" [matDatepickerFilter]="fromDateFilter"
+                 placeholder="Select a Date" (dateChange)="onFromDateChanged('change', $event)" [min]="minDate" [max]="maxDate" [readonly]="editpageflag" (keypress)="onKeyPressDate($event)">
+          <mat-datepicker-toggle matSuffix [for]="startDatePicker"></mat-datepicker-toggle>
+          <mat-datepicker #startDatePicker [disabled]="editpageflag"></mat-datepicker>
+        </mat-form-field>
+      </div>
+
+      <div class="col-xs-12 col-md-3">
+        <mat-label>To Date <span class="required-marker">*</span></mat-label>
+        <mat-form-field class="leave-form-field" appearance="outline">
+          <input matInput [matDatepicker]="endDatePicker" formControlName="endDate"
+                 placeholder="Select a Date" (dateChange)="onToDateChanged('change', $event)" (dateInput)="onToDateChanged('input', $event)"[matDatepickerFilter]="toDateFilter"
+                 [disabled]="disableonCancel" [(ngModel)]="endDate" [min]="minToDate" [max]="maxDate" [readonly]="editpageflag" (keypress)="onKeyPressDate($event)">
+          <mat-datepicker-toggle matSuffix [for]="endDatePicker"></mat-datepicker-toggle>
+          <mat-datepicker #endDatePicker [disabled]="editpageflag"></mat-datepicker>
+        </mat-form-field>
+      </div>
+
+      <div class="col-xs-12 col-md-3" [hidden]="hidesession">
+        <mat-label>Session <span class="required-marker">*</span></mat-label>
+        <mat-form-field class="leave-form-field" appearance="outline">
+          <mat-select [(value)]="DdlValue" formControlName="session" placeholder="Select" selected="true"
+                      [disabled]="disableSession" [(ngModel)]="sessionId" (selectionChange)="SessionChangeEvent()">
+            <mat-option value="3">Full Day</mat-option>
+            <mat-option value="1">Half Day (First Half)</mat-option>
+            <mat-option value="2">Half Day (Second Half)</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <div class="col-xs-12 col-md-3">
+        <mat-label>Days of Leave <span class="required-marker">*</span></mat-label>
+        <mat-form-field class="leave-form-field" appearance="outline">
+          <input matInput formControlName="noOfDays" readonly placeholder="Days of leave" [(ngModel)]="daysofleave" />
+        </mat-form-field>
+      </div>
+
+      <div class="col-xs-12 col-md-3">
+        <mat-label>Approver <span class="required-marker">*</span></mat-label>
+        <mat-form-field class="leave-form-field" appearance="outline">
+          <input matInput formControlName="managerName" readonly placeholder="Approver" [(ngModel)]="EmployeeResult.managerName" />
+        </mat-form-field>
+      </div>
+
+      <div class="col-xs-12 col-md-3">
+        <mat-label>Contact Address <span class="required-marker">*</span></mat-label>
+        <mat-form-field class="leave-form-field" appearance="outline" hintLabel="Max 500 characters">
+          <textarea [readonly]="editpageflag" rows="1" matInput formControlName="address" placeholder="Type" maxlength="500" [(ngModel)]="address" #Address></textarea>
+          <mat-hint align="end"> {{Address.value?.length || 0}}/500</mat-hint>
+        </mat-form-field>
+      </div>
+
+      <div class="col-xs-12 col-md-3">
+        <mat-label>Contact Number <span class="required-marker">*</span></mat-label>
+        <mat-form-field class="leave-form-field" appearance="outline">
+
+          <input (keypress)="restrictToNumbers($event)" matInput formControlName="contactNumber" minlength=10 maxlength=14 placeholder="Contact Number" [(ngModel)]="EmployeeResult.mobileNo" />
+
+        </mat-form-field>
+      </div>
+
+      <div class="col-xs-12 col-md-3">
+        <mat-label>CC To</mat-label>
+        <mat-form-field class="leave-form-field cc-field" appearance="outline">
+          <button (click)="filter($event.target['value'])" matSuffix mat-icon-button type="button" class="tableAction-button" style="margin-right: 4px !important;">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+          <!--<input matInput type="text"
+             placeholder="Type min 4 characters" [(ngModel)]="leaveccto" formControlName="leaveccto" (keyup)="filter($event.target['value'])"
+             [matAutocomplete]="toCities">-->
+          <input matInput type="text"
+                 placeholder="Type min 3 characters" [(ngModel)]="leaveccto" formControlName="leaveccto"
+                 [matAutocomplete]="toCities">
+          <mat-autocomplete #toCities="matAutocomplete">
+            <mat-option *ngFor="let item of filteredList" (click)="selectEmployee(item);">
+              {{item.fullName}}-{{item.employeeNo}}
+            </mat-option>
+          </mat-autocomplete>
+        </mat-form-field>
+
+        <div class="selected-employees">
+          <div *ngFor="let item of selectedEmployee" class="chip">
+            <span class="chip-text">{{item.fullName}}</span>
+            <button mat-icon-button type="button" class="chip-remove-btn tableAction-button" (click)="removeEmployee(item)">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="col-xs-12 col-md-3">
+        <mat-label>Reason to Apply Leave <span class="required-marker">*</span></mat-label>
+        <mat-form-field class="leave-form-field" appearance="outline" hintLabel="Max 250 characters">
+          <textarea [readonly]="editpageflag" matInput rows="1" formControlName="employeeRemarks" maxlength="250" [(ngModel)]="employeeRemarks" placeholder="Type" #Reason></textarea>
+          <mat-hint align="end"> {{ Reason.value?.length || 0 }}/250 </mat-hint>
+        </mat-form-field>
+      </div>
+    </div>
+
+    <div class="text-right mt-3">
+      <button mat-raised-button type="button" class="reject-button" (click)="ResetApplyLeave_button();$event.preventDefault()">
+        <i class="fa-solid fa-rotate-left pe-1"></i>Reset
+      </button>
+      <button mat-raised-button class="calculate-btn" type="submit" (click)="onLeaveSubmit(applyLeaveForm)">
+        <i class="fa-solid {{iconTxt}} pe-1"></i>{{ButtonText}}
+      </button>
+    </div>
+  </form>
+
+  <div class="login-container mt-4">
+    <h4 class="login-heading"><i class="fa-solid fa-calendar-days pe-3"></i>Leave History</h4>
+  </div>
+  <div class="tableListViewHeader">
+    <div class="LftPaginationArea">
+      <ul class="pagination form-inline">
+        <li class="page-item">
+          <button mat-button class="repNav" matTooltip="Previous Page" matTooltipPosition="above" [disabled]="PageNumber == 1" (click)="previousPage()"
+                  aria-label="Previous">
+            <mat-icon>navigate_before</mat-icon>
+          </button>
+        </li>
+        <li>
+
+          <select class="form-control" style="height:30px;"
+                  [(ngModel)]="PageSize" (change)="changePageData($event.target['value'])" [value]="100">
+            <option value="100">100</option>
+            <option value="150">150</option>
+            <option value="200">200</option>
+            <option value="400">400</option>
+          </select>
+        </li>
+        <li class="page-item">
+          <button class="repNav" mat-button (click)="nextPage()" matTooltip="Next Page" matTooltipPosition="above" [disabled]="dataSource.data.length === 0" aria-label="Next">
+            <mat-icon>navigate_next</mat-icon>
+          </button>
+        </li>
+        <li class="page-item">
+          <span>Current Page: {{PageNumber}}</span>
+        </li>
+      </ul>
+    </div>
+    <!--<div class="RitFilterArea">
+      <mat-select placeholder="Select Status" matInput class="selectFYR">
+        <mat-option value="Applied">Applied</mat-option>
+        <mat-option value="Cancelled">Cancelled</mat-option>
+      </mat-select>
+
+      <mat-select placeholder="Select Request Type" matInput class="selectFYR" style="width: 28%;">
+        <mat-option value="Cancel Request">Cancel Request</mat-option>
+        <mat-option value="Leave Request">Leave Request</mat-option>
+      </mat-select>
+    </div>-->
+  </div>
+
+  <table mat-table [dataSource]="dataSource" matSort class="mat-elevation-z8" (matSortChange)="announceSortChange($event)" *ngIf="dataSource?._filterData.length">
+
+    <ng-container matColumnDef="leaveName">
+      <th mat-header-cell mat-sort-header *matHeaderCellDef>Leave Type</th>
+      <td mat-cell *matCellDef="let element">{{element.leaveName}}</td>
+    </ng-container>
+    <ng-container matColumnDef="compOffDate" style="display:none">
+      <th mat-header-cell mat-sort-header *matHeaderCellDef>Comp-Off Date</th>
+      <td mat-cell *matCellDef="let element">{{element.compOffDate |date:'dd MMM yyyy'}}</td>
+    </ng-container>
+    <ng-container matColumnDef="startDate">
+      <th mat-header-cell mat-sort-header *matHeaderCellDef>From Date</th>
+      <td mat-cell *matCellDef="let element">{{element.leaveTransactionList.startDate|date:'dd MMM yyyy'}}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="endDate">
+      <th mat-header-cell mat-sort-header *matHeaderCellDef>To Date</th>
+      <td mat-cell *matCellDef="let element">{{element.leaveTransactionList.endDate|date:'dd MMM yyyy'}}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="statusValue">
+      <th mat-header-cell mat-sort-header *matHeaderCellDef>Status</th>
+      <td mat-cell *matCellDef="let element">{{element.leaveTransactionList.statusValue}}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="requestType">
+      <th mat-header-cell mat-sort-header *matHeaderCellDef>Request Type</th>
+      <td mat-cell *matCellDef="let element">{{element.leaveTransactionList.requestType=='Leave Application'?'Leave Request':'Cancel Request'}}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="noOfDays">
+      <th mat-header-cell mat-sort-header *matHeaderCellDef>No. of Days</th>
+      <td mat-cell *matCellDef="let element" class="text-center">{{element.leaveTransactionList.noOfDays}}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="employeeRemarks">
+      <th mat-header-cell mat-sort-header *matHeaderCellDef style="width: 17%;">Reason</th>
+      <td mat-cell *matCellDef="let element" class="text-break">
+        <span *ngIf="element.leaveTransactionList.employeeRemarks?.length <= maxLength">
+          {{ element.leaveTransactionList.employeeRemarks }}
+        </span>
+        <span *ngIf="element.leaveTransactionList.employeeRemarks?.length > maxLength" [class.collapsed]="!element.showReason">
+          {{ element.showReason ? element.leaveTransactionList.employeeRemarks : (element.leaveTransactionList.employeeRemarks | slice:0:maxLength) + '...' }}
+          <a>
+            <i class="show-more-icon"
+               (click)="toggleShowReason(element)"
+               [ngClass]="element.showReason ? 'fa-regular fa-circle-caret-up' : 'fa-regular fa-circle-caret-down'">
+            </i>
+          </a>
+        </span>
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="approvalRemarks">
+      <th mat-header-cell mat-sort-header *matHeaderCellDef style="width: 17%;">Approver Remarks</th>
+      <td mat-cell *matCellDef="let element" class="text-break">
+        <span *ngIf="element.leaveTransactionList.approvalRemarks?.length <= maxLength">
+          {{ element.leaveTransactionList.approvalRemarks }}
+        </span>
+        <span *ngIf="element.leaveTransactionList.approvalRemarks?.length > maxLength" [class.collapsed]="!element.showApproverRemarks">
+          {{ element.showApproverRemarks ? element.leaveTransactionList.approvalRemarks : (element.leaveTransactionList.approvalRemarks | slice:0:maxLength) + '...' }}
+          <a>
+            <i class="show-more-icon" (click)="toggleShowApproverRemarks(element)"
+               [ngClass]="element.showApproverRemarks ? 'fa-regular fa-circle-caret-up' : 'fa-regular fa-circle-caret-down'">
+            </i>
+          </a>
+        </span>
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="action">
+      <th mat-header-cell *matHeaderCellDef>Action</th>
+      <td mat-cell *matCellDef="let element">
+        <button mat-icon-button class="tableAction-button cancel-hover" matTooltip="Cancel"
+                (click)="EditLeave(element)"
+                [disabled]="!((element.leaveTransactionList.status ===1 || element.leaveTransactionList.status ===2) && element.leaveTransactionList.requestType==='Leave Application' && isCurrentYear(element))">
+          <i class="fa-solid fa-circle-xmark"></i>
+        </button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+
+  <div *ngIf="dataSource?.filteredData.length === 0">
+    <h2 class="text-center m-4 w-100 d-inline-block">No data found...</h2>
+  </div>
+
+
+</mat-card>
+<div class="loading-shade"
+     *ngIf="isLoadingResults">
+  <mat-spinner *ngIf="isLoadingResults"></mat-spinner>
+</div>

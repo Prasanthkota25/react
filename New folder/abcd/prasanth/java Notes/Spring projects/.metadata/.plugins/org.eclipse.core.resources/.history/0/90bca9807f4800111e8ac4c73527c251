@@ -1,0 +1,23 @@
+package com.sp.RestApi.Usercontroller;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.sp.RestApi.Userentity.Student;
+import com.sp.RestApi.Userrespiratory.Studentrespiratory;
+
+@RestController
+public class StudentController {
+
+	@Autowired
+	Studentrespiratory repo;
+
+	// get all the Students ...
+	@GetMapping("/students")
+	public List<Student> getAllStudents() {
+		return null;
+	}
+}

@@ -1,0 +1,46 @@
+<div class="dialog-container">
+  <div class="dialog-title" mat-dialog-title>
+    <span class="dialog-heading" tabindex="1">Leave Granted Details</span>
+
+    <div class="dialog-actions">
+      <button [mat-dialog-close] mat-icon-button class="tableAction-button dialog-closeIcon" type="button" matTooltip="Close">
+        <i class="fa-solid fa-circle-xmark fa-lg"></i>
+      </button>
+    </div>
+  </div>
+
+  <mat-dialog-content class="mat-typography">
+    <table class="itemRows-tble dialog-table view-page-table">
+      <thead>
+        <tr>
+          <th>Leave Type</th>
+          <th>From Date</th>
+          <th>To Date</th>
+          <th>No. of Days</th>
+          <th>Status</th>
+          <th>Created Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let leaveGrant of LeaveGrantedDetails">
+          <td>{{leaveGrant.leaveName}}</td>
+          <td>{{leaveGrant.startDate| date: 'dd MMM yy'}}</td>
+          <td>{{leaveGrant.endDate| date: 'dd MMM yy'}}</td>
+          <td>{{leaveGrant.noOfDays}}</td>
+          <td>{{leaveGrant.status}}</td>
+          <td>{{leaveGrant.createdDate| date: 'dd MMM yy'}}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div *ngIf="LeaveGrantedDetails?.length === 0">
+      <h2 class="text-center w-100 m-2 d-inline-block">No data found...</h2>
+    </div>
+  </mat-dialog-content>
+
+  <div class="loading-shade"
+       *ngIf="isLoadingResults">
+    <mat-spinner></mat-spinner>
+  </div>
+
+</div>

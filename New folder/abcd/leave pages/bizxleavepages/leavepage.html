@@ -1,0 +1,1145 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leave Management System</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.5/font/bootstrap-icons.min.css"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        :root {
+            --bg: linear-gradient(180deg, #28435d, #5f7f9a);
+            --nav: #13243c;
+            --card: rgba(255, 255, 255, 0.12);
+            --border: rgba(255, 255, 255, 0.15);
+            --text: #ffffff;
+            --tile: #2e466c;
+            --tile-hover: #45618f;
+            --link-bg: rgba(255, 255, 255, 0.12);
+            --shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+            --input-bg: rgba(255, 255, 255, 0.10);
+            --input-border: rgba(255, 255, 255, 0.25);
+            --input-text: #ffffff;
+            --placeholder: rgba(255, 255, 255, 0.75);
+            --table-head: #3f4f67;
+            --table-row: rgba(255, 255, 255, 0.08);
+            --btn: #ffffff;
+            --btn-hover: #e7ecef;
+            --btn-text: #000000;
+        }
+
+        [data-theme="misty"] {
+            --bg: linear-gradient(180deg, #2f2146, #5f5185);
+            --nav: #241735;
+            --card: rgba(255, 255, 255, 0.10);
+            --tile: #666d8f;
+            --tile-hover: #8088ad;
+            --text: #ffffff;
+            --link-bg: rgba(255, 255, 255, 0.10);
+            --input-bg: rgba(255, 255, 255, 0.12);
+            --input-border: rgba(255, 255, 255, 0.28);
+            --input-text: #ffffff;
+            --placeholder: rgba(255, 255, 255, 0.75);
+            --table-head: #2e1f47;
+            --table-row: rgba(255, 255, 255, 0.06);
+            --btn: #2e1f47;
+            --btn-hover: #211532;
+            --btn-text: #ffffff;
+        }
+
+        [data-theme="mustang"] {
+            --bg: linear-gradient(180deg, #f4f6fb, #e9edf5);
+            --nav: #6a5acd;
+            --card: #ffffff;
+            --tile: #6a5acd;
+            --tile-hover: #5445bf;
+            --text: #111827;
+            --link-bg: #eef1f7;
+            --border: #dbe2ea;
+            --input-bg: #ffffff;
+            --input-border: #cfd6e4;
+            --input-text: #111827;
+            --placeholder: #6b7280;
+            --table-head: #6a5acd;
+            --table-row: #ffffff;
+            --btn: #6a5acd;
+            --btn-hover: #5445bf;
+            --btn-text: #ffffff;
+        }
+
+        body {
+            min-height: 100vh;
+            background: var(--bg);
+            color: var(--text);
+            font-size: 14px;
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar {
+            background: var(--nav) !important;
+            padding: 8px 18px;
+            box-shadow: var(--shadow);
+        }
+          .search-box {
+            width: 220px;
+            border-radius: 6px;
+            font-size: 13px;
+            height: 36px;
+            background: var(--input-bg) !important;
+            border: 2px solid var(--input-border) !important;
+            color: var(--input-text) !important;
+        }
+
+        .navbar-brand {
+            color: #fff !important;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .navbar .nav-link,
+        .navbar span {
+            color: #fff !important;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .search-box {
+            width: 220px;
+            border-radius: 6px;
+            font-size: 13px;
+            height: 36px;
+        }
+
+        .main-container {
+            padding: 18px;
+            flex: 1 0 auto;
+        }
+
+        .mat-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            overflow: hidden;
+            backdrop-filter: blur(4px);
+            box-shadow: var(--shadow);
+            padding: 24px;
+        }
+
+        .SubHead {
+            font-size: 22px;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .spgeBack {
+            font-size: 14px;
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        label,
+        mat-label {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: block;
+            color: var(--text);
+        }
+
+        .required-marker {
+            color: #ff4d6d;
+        }
+
+        .form-control,
+        .form-select,
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 2px solid var(--input-border) !important;
+            background: var(--input-bg) !important;
+            color: var(--input-text) !important;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .form-control::placeholder,
+        textarea::placeholder {
+            color: var(--placeholder) !important;
+        }
+
+        .form-control:focus,
+        .form-select:focus,
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--btn) !important;
+            box-shadow: 0 0 0 0.2rem rgba(106, 90, 205, 0.15) !important;
+            background: var(--input-bg) !important;
+            color: var(--input-text) !important;
+        }
+
+        .form-select,
+        select {
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%236a5acd' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            background-size: 18px;
+            padding-right: 40px;
+        }
+
+        select option {
+            background: #ffffff;
+            color: #111827;
+        }
+
+        .calculate-btn,
+        .leave-btn,
+        .btn-primary {
+            background: var(--btn) !important;
+            color: var(--btn-text) !important;
+            border: none !important;
+            border-radius: 8px;
+            padding: 10px 24px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .calculate-btn:hover,
+        .leave-btn:hover,
+        .btn-primary:hover {
+            background: var(--btn-hover) !important;
+            transform: translateY(-2px);
+        }
+
+        .reject-button {
+            background: #6b7280 !important;
+            color: #fff !important;
+            border: none !important;
+            border-radius: 8px;
+            padding: 10px 24px;
+        }
+
+        .table {
+            width: 100%;
+            margin-top: 20px;
+            border-radius: 12px;
+            overflow: hidden;
+            --bs-table-bg: transparent !important;
+            --bs-table-color: var(--text) !important;
+        }
+
+        .table thead th {
+            background: var(--table-head);
+            color: #fff;
+            text-align: center;
+            padding: 14px;
+        }
+
+        .table tbody tr {
+            background: var(--table-row);
+            transition: 0.3s;
+        }
+
+        .table tbody tr:hover {
+            background: var(--link-bg);
+        }
+
+        .table tbody td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        #themeButton {
+            background: #fff;
+            color: #111827;
+            border: 0;
+            font-weight: 600;
+        }
+
+        .dropdown-menu {
+            border: none;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .dropdown-item {
+            padding: 10px 16px;
+            transition: 0.3s;
+        }
+
+        .dropdown-item:hover {
+            background: var(--tile);
+            color: #fff;
+        }
+
+        .dropdown-item.active-theme {
+            background: rgba(255, 255, 255, 0.18) !important;
+            color: #fff !important;
+        }
+
+        footer {
+            background: #111827;
+            color: #fff;
+            text-align: center;
+            padding: 14px;
+            font-size: 14px;
+            width: 100%;
+            margin-top: auto;
+        }
+
+        @media (max-width: 768px) {
+            .search-box {
+                width: 180px;
+            }
+
+            .mat-card {
+                padding: 18px;
+            }
+
+            .calculate-btn,
+            .reject-button {
+                width: 100%;
+                margin-top: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .search-box {
+                width: 130px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+          <a class="navbar-brand"  href="home1.html">
+            <img src="Logo-white.png" alt="" width="60" height="25" class="logo">
+       
+      </a>
+
+
+            <div class="d-flex align-items-center gap-3">
+                <input class="form-control search-box" type="search" placeholder="Search Employee Profile">
+
+                <div class="dropdown">
+                    <button id="themeButton" class="btn btn-light dropdown-toggle" type="button"
+                        data-bs-toggle="dropdown">
+                        Aqua Theme
+                    </button>
+
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li>
+                            <button id="theme-aqua" class="dropdown-item active-theme" onclick="setTheme('aqua')">
+                                Aqua Theme
+                            </button>
+                        </li>
+                        <li>
+                            <button id="theme-misty" class="dropdown-item" onclick="setTheme('misty')">
+                                Misty Theme
+                            </button>
+                        </li>
+                        <li>
+                            <button id="theme-mustang" class="dropdown-item" onclick="setTheme('mustang')">
+                                Mustang Theme
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                        <i class="bi bi-person-circle"></i>
+                        <span id="usernameDisplay">Account</span>
+                    </a>
+
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li>
+                            <a class="dropdown-item" href="profile.html">Profile</a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item" href="loginpage.html">Logout</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <div class="mat-card">
+
+        <h4 class="SubHead">
+
+            Apply Leave
+
+            <a href="home1.html">
+                <span class="spgeBack" onclick="history.back()">
+
+                    <i class="fa-solid fa-angles-left pe-1"></i>
+
+                    Back
+
+                </span>
+            </a>
+
+        </h4>
+
+        <form id="leaveEntryForm">
+
+            <div class="row g-3">
+
+                <!-- Employee -->
+
+                <div class="col-md-3">
+
+                    <mat-label>
+
+                        Employee Name
+                        <span class="required-marker">*</span>
+
+                    </mat-label>
+
+                    <input type="text" id="fullName" readonly>
+
+                </div>
+
+                <!-- Leave Type -->
+
+                <div class="col-md-3">
+
+                    <mat-label>
+
+                        Leave Type
+                        <span class="required-marker">*</span>
+
+                    </mat-label>
+
+                    <select id="leaveType" onchange="updateLeaveBalance()" required>
+
+                        <option value="">
+                            Select Leave Type
+                        </option>
+
+                        <option value="Privilege">
+                            Privilege Leave
+                        </option>
+
+                        <option value="Sick">
+                            Sick Leave
+                        </option>
+
+                        <option value="Comp-Off Leave">
+                            Comp-Off Leave
+                        </option>
+
+                        <option value="LOP">
+                            LOP
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <!-- Leave Balance -->
+
+                <div class="col-md-3">
+
+                    <mat-label>
+                        Leave Balance
+                    </mat-label>
+
+                    <input type="text" id="leaveBalance" value="0" readonly>
+
+                </div>
+
+                <!-- From Date -->
+
+                <div class="col-md-3">
+
+                    <mat-label>
+
+                        From Date
+                        <span class="required-marker">*</span>
+
+                    </mat-label>
+
+                    <input type="date" id="startDate" onchange="calcDays()" required>
+
+                </div>
+
+                <!-- To Date -->
+
+                <div class="col-md-3">
+
+                    <mat-label>
+
+                        To Date
+                        <span class="required-marker">*</span>
+
+                    </mat-label>
+
+                    <input type="date" id="endDate" onchange="calcDays()" required>
+
+                </div>
+
+                <!-- Session -->
+
+                <div class="col-md-3">
+
+                    <mat-label>
+                        Session
+                    </mat-label>
+
+                    <select id="session" onchange="calcDays()" disabled>
+
+                        <option value="full">
+                            Full Day
+                        </option>
+
+                        <option value="firstHalf">
+                            First Half
+                        </option>
+
+                        <option value="secondHalf">
+                            Second Half
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <!-- Days -->
+
+                <div class="col-md-3">
+
+                    <mat-label>
+                        Days of Leave
+                    </mat-label>
+
+                    <input type="text" id="noOfDays" readonly>
+
+                </div>
+
+                <!-- Approver -->
+
+              <div class="col-md-3">
+    <mat-label>
+        Reporting Manager
+    </mat-label>
+    <input type="text" id="managerName" readonly>
+</div>
+
+                <!-- Contact -->
+
+                <div class="col-md-3">
+
+                    <mat-label>
+                        Contact Number
+                    </mat-label>
+
+                    <input type="tel" id="contactNumber" maxlength="10" placeholder="Enter Contact Number" required>
+
+                </div>
+
+                <!-- CC -->
+
+                <div class="col-md-3" style="position: relative;">
+
+                    <mat-label>
+                        CC To
+                    </mat-label>
+
+                    <input type="text" id="ccSearch" placeholder="Type minimum 3 characters"
+                        onkeyup="searchEmployees(this.value)">
+
+                    <div id="autocompleteList"></div>
+
+                    <div class="selected-employees" id="chipContainer"></div>
+
+                </div>
+
+                <!-- Reason -->
+
+                <div class="col-md-3">
+
+                    <mat-label>
+                        Reason
+                    </mat-label>
+
+                    <textarea id="reasonArea" rows="1" maxlength="250" placeholder="Type reason..." required></textarea>
+
+                    <div class="text-end" id="charCount" style="font-size:11px;color:#999;">
+
+                        0/250
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Buttons -->
+
+            <div class="mt-4 text-end">
+
+                <button type="button" class="reject-button" onclick="resetForm()">
+
+                    <i class="fa-solid fa-rotate-left pe-1"></i>
+
+                    Reset
+
+                </button>
+
+                <button type="submit" class="calculate-btn">
+
+                    <i class="fa-solid fa-check pe-1"></i>
+
+                    Apply Leave
+
+                </button>
+
+            </div>
+
+        </form>
+
+        <!-- Leave History -->
+
+        <div class="login-heading">
+
+            <i class="fa-solid fa-calendar-days pe-2"></i>
+
+            Leave History
+
+        </div>
+
+       <table class="table leave-history-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Employee</th>
+                    <th>Leave Type</th>
+                    <th>From Date</th>
+                    <th>To Date</th>
+                    <th>Session</th>
+                    <th>Days</th>
+                    <th>Reason</th>
+                    <th>Status</th>
+                    <th>Action</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="historyBody"></tbody>
+
+        </table>
+
+    </div>
+</div>
+
+<script>
+
+const defaultBalances = {
+    privilege: 10,
+    sick: 5,
+    compOff: 4
+};
+
+let balances = {};
+let currentUser = null;
+let selectedCC = [];
+
+/* ======================
+   STORAGE KEYS
+====================== */
+
+function balanceKey(user) {
+    return `leave_balances_${user}`;
+}
+
+function historyKey(user) {
+    return `leave_history_${user}`;
+}
+
+/* ======================
+   LOAD USER
+====================== */
+
+async function loadUser() {
+
+    const username = localStorage.getItem("username");
+
+    if (!username) {
+
+        alert("Login required");
+        window.location.href = "loginpage.html";
+        return;
+    }
+
+    try {
+
+        const res = await fetch(
+            `http://localhost:2525/users/username/${username}`
+        );
+
+        const user = await res.json();
+
+        console.log(user);
+
+        currentUser = user;
+
+        // NAVBAR USERNAME
+        document.getElementById("usernameDisplay").innerText =
+            user.username || "Account";
+
+        // EMPLOYEE NAME
+        document.getElementById("fullName").value =
+            `${user.firstname || ""} ${user.lastname || ""}`;
+
+        // CONTACT NUMBER AUTO FILL
+        document.getElementById("contactNumber").value =
+            user.phone || "";
+
+            document.getElementById("managerName").value =
+    user.manager || "";
+        loadBalances();
+        renderHistory();
+
+    } catch (err) {
+
+        console.error(err);
+        alert("Failed to load user");
+
+    }
+}
+
+/* ======================
+   BALANCES
+====================== */
+
+function loadBalances() {
+
+    const key = balanceKey(currentUser.username);
+
+    const stored = localStorage.getItem(key);
+
+    balances = stored
+        ? JSON.parse(stored)
+        : structuredClone(defaultBalances);
+
+    saveBalances();
+    updateLeaveBalance();
+}
+
+function saveBalances() {
+
+    localStorage.setItem(
+        balanceKey(currentUser.username),
+        JSON.stringify(balances)
+    );
+}
+
+/* ======================
+   HISTORY
+====================== */
+
+function loadHistory() {
+
+    return JSON.parse(
+        localStorage.getItem(
+            historyKey(currentUser.username)
+        )
+    ) || [];
+}
+
+function saveHistory(data) {
+
+    localStorage.setItem(
+        historyKey(currentUser.username),
+        JSON.stringify(data)
+    );
+}
+
+/* ======================
+   LEAVE BALANCE
+====================== */
+
+function updateLeaveBalance() {
+
+    const type = document.getElementById("leaveType").value;
+
+    const out = document.getElementById("leaveBalance");
+
+    if (type === "Privilege")
+        out.value = balances.privilege;
+
+    else if (type === "Sick")
+        out.value = balances.sick;
+
+    else if (type === "Comp-Off Leave")
+        out.value = balances.compOff;
+
+    else if (type === "LOP")
+        out.value = "Unlimited";
+
+    else
+        out.value = "0";
+}
+
+/* ======================
+   CALCULATE DAYS
+====================== */
+
+function calcDays() {
+
+    const s = document.getElementById("startDate").value;
+    const e = document.getElementById("endDate").value;
+
+    const session = document.getElementById("session");
+
+    const out = document.getElementById("noOfDays");
+
+    if (!s || !e) return;
+
+    let start = new Date(s);
+    let end = new Date(e);
+
+    if (start > end) {
+
+        alert("Invalid date range");
+        return;
+    }
+
+    let days = 0;
+
+    let cur = new Date(start);
+
+    while (cur <= end) {
+
+        let d = cur.getDay();
+
+        if (d !== 0 && d !== 6)
+            days++;
+
+        cur.setDate(cur.getDate() + 1);
+    }
+
+    if (days === 1) {
+
+        session.disabled = false;
+
+        if (
+            session.value === "firstHalf" ||
+            session.value === "secondHalf"
+        ) {
+            days = 0.5;
+        }
+
+    } else {
+
+        session.disabled = true;
+        session.value = "full";
+    }
+
+    out.value = days;
+}
+
+/* ======================
+   RESET
+====================== */
+
+function resetForm() {
+
+    document.getElementById("leaveEntryForm").reset();
+
+    selectedCC = [];
+
+    document.getElementById("chipContainer").innerHTML = "";
+
+    document.getElementById("charCount").innerText = "0/250";
+
+    document.getElementById("noOfDays").value = "";
+
+    document.getElementById("leaveBalance").value = "0";
+
+    document.getElementById("session").disabled = true;
+
+    if (currentUser) {
+
+        document.getElementById("fullName").value =
+            `${currentUser.firstname || ""} ${currentUser.lastname || ""}`;
+
+        document.getElementById("contactNumber").value =
+            currentUser.phone || "";
+    }
+
+    updateLeaveBalance();
+}
+
+/* ======================
+   APPLY LEAVE
+====================== */
+
+document.getElementById("leaveEntryForm")
+.addEventListener("submit", function (e) {
+
+    e.preventDefault();
+
+    if (!currentUser)
+        return alert("User not loaded");
+
+    const leaveType =
+        document.getElementById("leaveType").value;
+
+    const fromDate =
+        document.getElementById("startDate").value;
+
+    const toDate =
+        document.getElementById("endDate").value;
+
+    const session =
+        document.getElementById("session").value;
+
+    const noOfDays = parseFloat(
+        document.getElementById("noOfDays").value
+    );
+
+    const reason =
+        document.getElementById("reasonArea").value.trim();
+
+    if (!leaveType || !fromDate || !toDate || !reason) {
+
+        alert("Fill all fields");
+        return;
+    }
+
+    if (
+        leaveType === "Privilege" &&
+        noOfDays > balances.privilege
+    ) {
+        return alert("No Privilege balance");
+    }
+
+    if (
+        leaveType === "Sick" &&
+        noOfDays > balances.sick
+    ) {
+        return alert("No Sick balance");
+    }
+
+    if (
+        leaveType === "Comp-Off Leave" &&
+        noOfDays > balances.compOff
+    ) {
+        return alert("No Comp-Off balance");
+    }
+
+    // DEDUCT BALANCE
+
+    if (leaveType === "Privilege")
+        balances.privilege -= noOfDays;
+
+    if (leaveType === "Sick")
+        balances.sick -= noOfDays;
+
+    if (leaveType === "Comp-Off Leave")
+        balances.compOff -= noOfDays;
+
+    saveBalances();
+
+    const leave = {
+
+        employeeName:
+            document.getElementById("fullName").value,
+
+        username: currentUser.username,
+
+        leaveType,
+        fromDate,
+        toDate,
+
+        sessionDisplay: session,
+
+        noOfDays,
+
+        reason,
+
+        status: "Pending"
+    };
+
+    const history = loadHistory();
+
+    history.unshift(leave);
+
+    saveHistory(history);
+
+    renderHistory();
+
+    alert("Leave Applied Successfully");
+
+    resetForm();
+});
+
+/* ======================
+   RENDER HISTORY
+====================== */
+
+function renderHistory() {
+
+    const table =
+        document.getElementById("historyBody");
+
+    table.innerHTML = "";
+
+    const data = loadHistory();
+
+    data.forEach((item, i) => {
+
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+            <td>${item.employeeName}</td>
+            <td>${item.leaveType}</td>
+            <td>${item.fromDate}</td>
+            <td>${item.toDate}</td>
+            <td>${item.sessionDisplay}</td>
+            <td>${item.noOfDays}</td>
+            <td>${item.reason}</td>
+            <td>${item.status}</td>
+            <td>
+                <i class="fa-solid fa-trash"
+                   onclick="deleteRow(${i})"></i>
+            </td>
+        `;
+
+        table.appendChild(row);
+    });
+}
+
+/* ======================
+   DELETE
+====================== */
+
+function deleteRow(index) {
+
+    let data = loadHistory();
+
+    const item = data[index];
+
+    if (item.leaveType === "Privilege")
+        balances.privilege += item.noOfDays;
+
+    if (item.leaveType === "Sick")
+        balances.sick += item.noOfDays;
+
+    if (item.leaveType === "Comp-Off Leave")
+        balances.compOff += item.noOfDays;
+
+    saveBalances();
+
+    data.splice(index, 1);
+
+    saveHistory(data);
+
+    renderHistory();
+
+    updateLeaveBalance();
+
+    alert("Deleted Successfully");
+}
+
+/* =========================
+   THEME
+========================= */
+
+function setTheme(theme) {
+
+    const themes = {
+        aqua: "Aqua Theme",
+        misty: "Misty Theme",
+        mustang: "Mustang Theme"
+    };
+
+    const key = (theme || "aqua").trim().toLowerCase();
+
+    const validKey = themes[key] ? key : "aqua";
+
+    document.documentElement.setAttribute("data-theme", validKey);
+
+    localStorage.setItem("theme", validKey);
+
+    const btn = document.getElementById("themeButton");
+
+    if (btn) {
+        btn.textContent = themes[validKey];
+    }
+
+    document.querySelectorAll(".dropdown-item").forEach(item => {
+        item.classList.remove("active-theme");
+    });
+
+    const active = document.getElementById("theme-" + validKey);
+
+    if (active) {
+        active.classList.add("active-theme");
+    }
+}
+
+/* =========================
+   INIT
+========================= */
+
+window.onload = function () {
+
+    const savedTheme = localStorage.getItem("theme") || "aqua";
+
+    setTheme(savedTheme);
+
+    if (typeof loadUser === "function") {
+        loadUser();
+    }
+};
+
+</script>
+
+    <footer>
+        <div>Version 1.0.7</div>
+        <div>Copyright © 2026 | All Rights Reserved | Infinite Computer Solutions</div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>

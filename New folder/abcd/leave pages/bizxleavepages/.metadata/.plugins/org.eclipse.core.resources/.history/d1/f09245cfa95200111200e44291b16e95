@@ -1,0 +1,6 @@
+package com.example.bizx.ics.UserEntity;
+
+public enum Role {
+
+	ADMIN, MANAGER, EMPLOYEE
+}

@@ -1,0 +1,355 @@
+package com.example.bizx.ics.UserRepository;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.example.bizx.ics.UserEntity.LoginEntity;
+
+public interface LoginRepository extends JpaRepository<LoginEntity, Integer> {
+
+	LoginEntity findByUsername(String username);
+
+}
+
+
+nd 
+package com.example.bizx.ics.service.impl;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.example.bizx.ics.UserEntity.LoginEntity;
+import com.example.bizx.ics.UserRepository.LoginRepository;
+import com.example.bizx.ics.dto.LoginRequestDTO;
+import com.example.bizx.ics.dto.LoginResponseDTO;
+import com.example.bizx.ics.exception.InvalidCredentialsException;
+import com.example.bizx.ics.exception.UserNotFoundException;
+import com.example.bizx.ics.service.UserService;
+
+@Service
+public class UserServiceImpl implements UserService {
+
+	@Autowired
+	private LoginRepository repo;
+
+	@Override
+	public List<LoginEntity> getAllUsers() {
+		return repo.findAll();
+	}
+
+	@Override
+	public LoginEntity getByUsername(String username) {
+		return repo.findByUsername(username);
+	}
+
+	@Override
+	public LoginEntity getById(Integer id) {
+		return repo.findById(id).orElseThrow(() -> new UserNotFoundException("User not found"));
+	}
+
+	@Override
+	public LoginResponseDTO register(LoginEntity user) {
+
+		if (repo.findByUsername(user.getUsername()) != null) {
+			throw new IllegalArgumentException("Username already exists");
+		}
+
+		repo.save(user);
+		return new LoginResponseDTO("Registration Successful");
+	}
+
+	@Override
+	public LoginResponseDTO login(LoginRequestDTO dto) {
+
+		LoginEntity user = repo.findByUsername(dto.getUsername());
+
+		if (user == null) {
+			throw new UserNotFoundException("User not found");
+		}
+
+		if (dto.getPassword() == null || !user.getPassword().equals(dto.getPassword())) {
+			throw new InvalidCredentialsException("Invalid credentials");
+		}
+
+		return new LoginResponseDTO("Login Successful");
+	}
+
+	@Override
+	public LoginResponseDTO resetPassword(LoginRequestDTO dto) {
+
+		LoginEntity user = repo.findByUsername(dto.getUsername());
+
+		if (user == null) {
+			throw new UserNotFoundException("User not found");
+		}
+
+		user.setPassword(dto.getPassword());
+		repo.save(user);
+
+		return new LoginResponseDTO("Password reset successful");
+	}
+}
+nd 
+
+package com.example.bizx.ics.service;
+
+import java.util.List;
+
+import com.example.bizx.ics.UserEntity.LoginEntity;
+import com.example.bizx.ics.dto.LoginRequestDTO;
+import com.example.bizx.ics.dto.LoginResponseDTO;
+
+public interface UserService {
+
+	List<LoginEntity> getAllUsers();
+
+	LoginEntity getByUsername(String username);
+
+	LoginEntity getById(Integer id);
+
+	LoginResponseDTO register(LoginEntity user);
+
+	LoginResponseDTO login(LoginRequestDTO dto);
+
+	LoginResponseDTO resetPassword(LoginRequestDTO dto);
+}
+nd
+package com.example.bizx.ics.exception;
+
+public class UserNotFoundException extends RuntimeException {
+	public UserNotFoundException(String message) {
+		super(message);
+	}
+}
+nd
+package com.example.bizx.ics.exception;
+
+public class UserAlreadyExistsException extends RuntimeException {
+    public UserAlreadyExistsException(String message) {
+        super(message);
+    }
+}
+nd
+package com.example.bizx.ics.exception;
+
+public class InvalidCredentialsException extends RuntimeException {
+    public InvalidCredentialsException(String message) {
+        super(message);
+    }
+}
+nd
+package com.example.bizx.ics.exception;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+@RestControllerAdvice
+public class GlobalExceptionHandler {
+
+	@ExceptionHandler(UserNotFoundException.class)
+	public ResponseEntity<String> handleUserNotFound(UserNotFoundException ex) {
+		return new ResponseEntity<>(ex.getMessage(), HttpStatus.NOT_FOUND);
+	}
+
+	@ExceptionHandler(InvalidCredentialsException.class)
+	public ResponseEntity<String> handleInvalidCredentials(InvalidCredentialsException ex) {
+		return new ResponseEntity<>(ex.getMessage(), HttpStatus.UNAUTHORIZED);
+	}
+
+	@ExceptionHandler(Exception.class)
+	public ResponseEntity<String> handleGeneral(Exception ex) {
+		return new ResponseEntity<>(ex.getMessage(), HttpStatus.INTERNAL_SERVER_ERROR);
+	}
+}
+nd
+
+package com.example.bizx.ics.dto;
+
+public class RegisterRequestDTO {
+    private String firstname;
+    private String lastname;
+    private String username;
+    private String password;
+    private String email;
+    private String phone;
+
+    public String getFirstname() { return firstname; }
+    public void setFirstname(String firstname) { this.firstname = firstname; }
+
+    public String getLastname() { return lastname; }
+    public void setLastname(String lastname) { this.lastname = lastname; }
+
+    public String getUsername() { return username; }
+    public void setUsername(String username) { this.username = username; }
+
+    public String getPassword() { return password; }
+    public void setPassword(String password) { this.password = password; }
+
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+
+    public String getPhone() { return phone; }
+    public void setPhone(String phone) { this.phone = phone; }
+}
+nd
+package com.example.bizx.ics.dto;
+
+public class LoginResponseDTO {
+
+	private String message;
+	private Integer userId;
+	private String username;
+
+	public LoginResponseDTO() {
+	}
+
+	public LoginResponseDTO(String message) {
+		this.message = message;
+	}
+
+	public LoginResponseDTO(String message, Integer userId, String username) {
+		this.message = message;
+		this.userId = userId;
+		this.username = username;
+	}
+
+	public String getMessage() {
+		return message;
+	}
+
+	public void setMessage(String message) {
+		this.message = message;
+	}
+
+	public Integer getUserId() {
+		return userId;
+	}
+
+	public void setUserId(Integer userId) {
+		this.userId = userId;
+	}
+
+	public String getUsername() {
+		return username;
+	}
+
+	public void setUsername(String username) {
+		this.username = username;
+	}
+}
+
+
+nd
+package com.example.bizx.ics.dto;
+
+public class LoginRequestDTO {
+
+	private String username;
+	private String password;
+
+	public LoginRequestDTO() {
+	}
+
+	public LoginRequestDTO(String username, String password) {
+		this.username = username;
+		this.password = password;
+	}
+
+	public String getUsername() {
+		return username;
+	}
+
+	public void setUsername(String username) {
+		this.username = username;
+	}
+
+	public String getPassword() {
+		return password;
+	}
+
+	public void setPassword(String password) {
+		this.password = password;
+	}
+}
+
+nd
+
+package com.example.bizx.ics.controller;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.example.bizx.ics.UserEntity.LoginEntity;
+import com.example.bizx.ics.dto.LoginRequestDTO;
+import com.example.bizx.ics.dto.LoginResponseDTO;
+import com.example.bizx.ics.service.UserService;
+
+@CrossOrigin(origins = "http://localhost:3000")
+@RestController
+@RequestMapping("/users")
+public class UserController {
+
+	@Autowired
+	private UserService service;
+
+	@GetMapping
+	public List<LoginEntity> getAllUsers() {
+		return service.getAllUsers();
+	}
+
+	@GetMapping("/username/{username}")
+	public LoginEntity getByUsername(@PathVariable String username) {
+		return service.getByUsername(username);
+	}
+
+	@GetMapping("/id/{id}")
+	public LoginEntity getById(@PathVariable Integer id) {
+		return service.getById(id);
+	}
+
+	@PostMapping("/register")
+	public LoginResponseDTO register(@RequestBody LoginEntity user) {
+		return service.register(user);
+	}
+
+	@PostMapping("/login")
+	public LoginResponseDTO login(@RequestBody LoginRequestDTO dto) {
+		return service.login(dto);
+	}
+
+	@PutMapping("/resetpassword")
+	public LoginResponseDTO resetPassword(@RequestBody LoginRequestDTO dto) {
+		return service.resetPassword(dto);
+	}
+}
+
+nd
+
+package com.example.bizx.ics.config;
+
+import org.springframework.context.annotation.Configuration;
+import org.springframework.web.servlet.config.annotation.CorsRegistry;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+
+@Configuration
+public class WebConfig implements WebMvcConfigurer {
+
+	@Override
+	public void addCorsMappings(CorsRegistry registry) {
+
+		registry.addMapping("/**").allowedOrigins("http://localhost:3000")
+				.allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS").allowedHeaders("*").allowCredentials(true);
+	}
+}

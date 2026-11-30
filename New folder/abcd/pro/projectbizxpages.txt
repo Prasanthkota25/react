@@ -1,0 +1,2308 @@
+package com.example.bizx.ics.config;
+
+import org.springframework.context.annotation.Configuration;
+import org.springframework.web.servlet.config.annotation.CorsRegistry;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+
+@Configuration
+public class WebConfig implements WebMvcConfigurer {
+
+	@Override
+	public void addCorsMappings(CorsRegistry registry) {
+
+		registry.addMapping("/**").allowedOrigins("http://localhost:3000")
+				.allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS").allowedHeaders("*").allowCredentials(true);
+	}
+}
+nd
+
+package com.example.bizx.ics.controller;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.example.bizx.ics.LeaveEntity.LeaveRequest;
+import com.example.bizx.ics.dto.LeaveRequestDTO;
+import com.example.bizx.ics.service.LeaveService;
+
+@RestController
+@RequestMapping("/leave")
+@CrossOrigin(origins = "http://localhost:3000")
+public class LeaveController {
+
+	@Autowired
+	private LeaveService service;
+
+	@PostMapping("/apply")
+	public String apply(@RequestBody LeaveRequestDTO dto) {
+		return service.applyLeave(dto);
+	}
+
+	@GetMapping("/my/{username}")
+	public List<LeaveRequest> myLeaves(@PathVariable String username) {
+		return service.getMyLeaves(username);
+	}
+
+	@GetMapping("/team/{managerId}")
+	public List<LeaveRequest> teamLeaves(@PathVariable Integer managerId) {
+		return service.getTeamLeaves(managerId);
+	}
+
+	@PutMapping("/approve/{id}")
+	public String approve(@PathVariable Long id) {
+		return service.approveLeave(id);
+	}
+
+	@PutMapping("/reject/{id}")
+	public String reject(@PathVariable Long id) {
+		return service.rejectLeave(id);
+	}
+
+	@PutMapping("/cancel/{id}")
+	public String cancelLeave(@PathVariable Long id) {
+	    return service.cancelLeave(id);
+	}
+}
+nd
+package com.example.bizx.ics.controller;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.example.bizx.ics.UserEntity.LoginEntity;
+import com.example.bizx.ics.dto.LoginRequestDTO;
+import com.example.bizx.ics.dto.LoginResponseDTO;
+import com.example.bizx.ics.dto.RegisterRequestDTO;
+import com.example.bizx.ics.service.UserService;
+import com.example.bizx.ics.dto.RegisterRequestDTO;
+
+@CrossOrigin(origins = "http://localhost:3000")
+@RestController
+@RequestMapping("/users")
+public class UserController {
+
+	@Autowired
+	private UserService service;
+
+	@GetMapping
+	public List<LoginEntity> getAllUsers() {
+		return service.getAllUsers();
+	}
+
+	@GetMapping("/username/{username}")
+	public LoginEntity getByUsername(@PathVariable String username) {
+		return service.getByUsername(username);
+	}
+
+	@GetMapping("/id/{id}")
+	public LoginEntity getById(@PathVariable Integer id) {
+		return service.getById(id);
+	}
+
+//	@PostMapping("/register")
+//	public LoginResponseDTO register(@RequestBody LoginEntity user) {
+//		return service.register(user);
+//	}
+
+	@PostMapping("/register")
+	public LoginResponseDTO register(@RequestBody RegisterRequestDTO dto) {
+
+		LoginEntity user = new LoginEntity();
+
+		user.setFirstname(dto.getFirstname());
+		user.setLastname(dto.getLastname());
+		user.setUsername(dto.getUsername());
+		user.setPassword(dto.getPassword());
+		user.setEmail(dto.getEmail());
+		user.setPhone(dto.getPhone());
+
+		return service.register(user);
+	}
+
+	@PostMapping("/login")
+	public LoginResponseDTO login(@RequestBody LoginRequestDTO dto) {
+		return service.login(dto);
+	}
+
+	@PutMapping("/resetpassword")
+	public LoginResponseDTO resetPassword(@RequestBody LoginRequestDTO dto) {
+		return service.resetPassword(dto);
+	}
+}
+
+nd
+package com.example.bizx.ics.dto;
+
+import java.time.LocalDate;
+
+public class LeaveRequestDTO {
+
+	private String approverRemarks;
+	private String username;
+
+	private String leaveType;
+
+	private LocalDate fromDate;
+
+	private LocalDate toDate;
+
+	private String dayType;
+
+	private String reason;
+
+	// ================= GETTERS & SETTERS =================
+
+	public String getUsername() {
+		return username;
+	}
+
+	public void setUsername(String username) {
+		this.username = username;
+	}
+
+	public String getLeaveType() {
+		return leaveType;
+	}
+
+	public void setLeaveType(String leaveType) {
+		this.leaveType = leaveType;
+	}
+
+	public LocalDate getFromDate() {
+		return fromDate;
+	}
+
+	public void setFromDate(LocalDate fromDate) {
+		this.fromDate = fromDate;
+	}
+
+	public LocalDate getToDate() {
+		return toDate;
+	}
+
+	public void setToDate(LocalDate toDate) {
+		this.toDate = toDate;
+	}
+
+	public String getDayType() {
+		return dayType;
+	}
+
+	public void setDayType(String dayType) {
+		this.dayType = dayType;
+	}
+
+	public String getReason() {
+		return reason;
+	}
+
+	public void setReason(String reason) {
+		this.reason = reason;
+	}
+
+	public String getApproverRemarks() {
+		return approverRemarks;
+	}
+
+	public void setApproverRemarks(String approverRemarks) {
+		this.approverRemarks = approverRemarks;
+	}
+
+}
+
+nd
+package com.example.bizx.ics.dto;
+
+public class LoginRequestDTO {
+
+	private String username;
+	private String password;
+
+	public LoginRequestDTO() {
+	}
+
+	public LoginRequestDTO(String username, String password) {
+		this.username = username;
+		this.password = password;
+	}
+
+	public String getUsername() {
+		return username;
+	}
+
+	public void setUsername(String username) {
+		this.username = username;
+	}
+
+	public String getPassword() {
+		return password;
+	}
+
+	public void setPassword(String password) {
+		this.password = password;
+	}
+}
+nd
+package com.example.bizx.ics.dto;
+
+public class LoginResponseDTO {
+
+	private String message;
+	private Integer userId;
+	private String username;
+
+	public LoginResponseDTO() {
+	}
+
+	public LoginResponseDTO(String message) {
+		this.message = message;
+	}
+
+	public LoginResponseDTO(String message, Integer userId, String username) {
+		this.message = message;
+		this.userId = userId;
+		this.username = username;
+	}
+
+	public String getMessage() {
+		return message;
+	}
+
+	public void setMessage(String message) {
+		this.message = message;
+	}
+
+	public Integer getUserId() {
+		return userId;
+	}
+
+	public void setUserId(Integer userId) {
+		this.userId = userId;
+	}
+
+	public String getUsername() {
+		return username;
+	}
+
+	public void setUsername(String username) {
+		this.username = username;
+	}
+}
+nd
+
+package com.example.bizx.ics.dto;
+
+public class RegisterRequestDTO {
+    private String firstname;
+    private String lastname;
+    private String username;
+    private String password;
+    private String email;
+    private String phone;
+
+    public String getFirstname() { return firstname; }
+    public void setFirstname(String firstname) { this.firstname = firstname; }
+
+    public String getLastname() { return lastname; }
+    public void setLastname(String lastname) { this.lastname = lastname; }
+
+    public String getUsername() { return username; }
+    public void setUsername(String username) { this.username = username; }
+
+    public String getPassword() { return password; }
+    public void setPassword(String password) { this.password = password; }
+
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+
+    public String getPhone() { return phone; }
+    public void setPhone(String phone) { this.phone = phone; }
+}
+
+nd
+
+package com.example.bizx.ics.exception;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+@RestControllerAdvice
+public class GlobalExceptionHandler {
+
+	@ExceptionHandler(UserNotFoundException.class)
+	public ResponseEntity<String> handleUserNotFound(UserNotFoundException ex) {
+		return new ResponseEntity<>(ex.getMessage(), HttpStatus.NOT_FOUND);
+	}
+
+	@ExceptionHandler(InvalidCredentialsException.class)
+	public ResponseEntity<String> handleInvalidCredentials(InvalidCredentialsException ex) {
+		return new ResponseEntity<>(ex.getMessage(), HttpStatus.UNAUTHORIZED);
+	}
+
+	@ExceptionHandler(Exception.class)
+	public ResponseEntity<String> handleGeneral(Exception ex) {
+		return new ResponseEntity<>(ex.getMessage(), HttpStatus.INTERNAL_SERVER_ERROR);
+	}
+}
+
+nd
+
+package com.example.bizx.ics.exception;
+
+public class InvalidCredentialsException extends RuntimeException {
+    public InvalidCredentialsException(String message) {
+        super(message);
+    }
+}
+
+nd
+package com.example.bizx.ics.exception;
+
+public class UserAlreadyExistsException extends RuntimeException {
+    public UserAlreadyExistsException(String message) {
+        super(message);
+    }
+}
+
+nd
+
+package com.example.bizx.ics.exception;
+
+public class UserNotFoundException extends RuntimeException {
+	public UserNotFoundException(String message) {
+		super(message);
+	}
+}
+
+nd
+package com.example.bizx.ics.LeaveEntity;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+
+@Entity
+public class LeaveRequest {
+
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private Long id;
+
+	// Employee ID
+	private Integer userId;
+
+	// Manager ID
+	private Integer managerId;
+
+	private String leaveType;
+
+	private LocalDate fromDate;
+
+	private LocalDate toDate;
+
+	private double days;
+
+	private String dayType;
+
+	private String reason;
+
+	private String status;
+
+	// New Field
+	private String approverRemarks;
+
+	private LocalDateTime appliedOn;
+
+	// ================= GETTERS & SETTERS =================
+
+	public Long getId() {
+		return id;
+	}
+
+	public void setId(Long id) {
+		this.id = id;
+	}
+
+	public Integer getUserId() {
+		return userId;
+	}
+
+	public void setUserId(Integer userId) {
+		this.userId = userId;
+	}
+
+	public Integer getManagerId() {
+		return managerId;
+	}
+
+	public void setManagerId(Integer managerId) {
+		this.managerId = managerId;
+	}
+
+	public String getLeaveType() {
+		return leaveType;
+	}
+
+	public void setLeaveType(String leaveType) {
+		this.leaveType = leaveType;
+	}
+
+	public LocalDate getFromDate() {
+		return fromDate;
+	}
+
+	public void setFromDate(LocalDate fromDate) {
+		this.fromDate = fromDate;
+	}
+
+	public LocalDate getToDate() {
+		return toDate;
+	}
+
+	public void setToDate(LocalDate toDate) {
+		this.toDate = toDate;
+	}
+
+	public double getDays() {
+		return days;
+	}
+
+	public void setDays(double days) {
+		this.days = days;
+	}
+
+	public String getDayType() {
+		return dayType;
+	}
+
+	public void setDayType(String dayType) {
+		this.dayType = dayType;
+	}
+
+	public String getReason() {
+		return reason;
+	}
+
+	public void setReason(String reason) {
+		this.reason = reason;
+	}
+
+	public String getStatus() {
+		return status;
+	}
+
+	public void setStatus(String status) {
+		this.status = status;
+	}
+
+	public String getApproverRemarks() {
+		return approverRemarks;
+	}
+
+	public void setApproverRemarks(String approverRemarks) {
+		this.approverRemarks = approverRemarks;
+	}
+
+	public LocalDateTime getAppliedOn() {
+		return appliedOn;
+	}
+
+	public void setAppliedOn(LocalDateTime appliedOn) {
+		this.appliedOn = appliedOn;
+	}
+}
+
+nd
+
+package com.example.bizx.ics.LeaveRepository;
+
+import java.util.List;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.example.bizx.ics.LeaveEntity.LeaveRequest;
+
+public interface LeaveRepository extends JpaRepository<LeaveRequest, Long> {
+
+	List<LeaveRequest> findByUserId(Integer userId);
+
+	List<LeaveRequest> findByManagerId(Integer managerId);
+}
+
+nd
+
+package com.example.bizx.ics.service;
+
+import java.util.List;
+
+import com.example.bizx.ics.LeaveEntity.LeaveRequest;
+import com.example.bizx.ics.dto.LeaveRequestDTO;
+
+public interface LeaveService {
+	String cancelLeave(Long id);
+
+	String applyLeave(LeaveRequestDTO dto);
+
+	List<LeaveRequest> getMyLeaves(String username);
+
+	List<LeaveRequest> getTeamLeaves(Integer managerId);
+
+	String approveLeave(Long id);
+
+	String rejectLeave(Long id);
+}
+
+nd
+
+package com.example.bizx.ics.service;
+
+import java.util.List;
+
+import com.example.bizx.ics.UserEntity.LoginEntity;
+import com.example.bizx.ics.dto.LoginRequestDTO;
+import com.example.bizx.ics.dto.LoginResponseDTO;
+
+public interface UserService {
+
+	List<LoginEntity> getAllUsers();
+
+	LoginEntity getByUsername(String username);
+
+	LoginEntity getById(Integer id);
+
+	LoginResponseDTO register(LoginEntity user);
+
+	LoginResponseDTO login(LoginRequestDTO dto);
+
+	LoginResponseDTO resetPassword(LoginRequestDTO dto);
+}
+
+nd
+
+package com.example.bizx.ics.service.impl;
+
+import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.example.bizx.ics.LeaveEntity.LeaveRequest;
+import com.example.bizx.ics.LeaveRepository.LeaveRepository;
+import com.example.bizx.ics.UserEntity.LoginEntity;
+import com.example.bizx.ics.UserRepository.LoginRepository;
+import com.example.bizx.ics.dto.LeaveRequestDTO;
+import com.example.bizx.ics.service.LeaveService;
+
+@Service
+public class LeaveServiceImpl implements LeaveService {
+
+	@Autowired
+	private LeaveRepository leaveRepo;
+
+	@Autowired
+	private LoginRepository userRepo;
+
+	// =========================
+	// APPLY LEAVE
+	// =========================
+	@Override
+	public String applyLeave(LeaveRequestDTO dto) {
+
+		System.out.println("========== APPLY LEAVE ==========");
+		System.out.println("Username: " + dto.getUsername());
+		System.out.println("Leave Type: " + dto.getLeaveType());
+		System.out.println("From Date: " + dto.getFromDate());
+		System.out.println("To Date: " + dto.getToDate());
+
+		LoginEntity user = userRepo.findByUsername(dto.getUsername());
+
+		System.out.println("User Found: " + user);
+
+		if (user == null) {
+			throw new RuntimeException("User not found");
+		}
+
+		System.out.println("User Id: " + user.getId());
+		System.out.println("Manager Id: " + user.getManagerId());
+
+		double days = calculateDays(dto);
+
+		LeaveRequest lr = new LeaveRequest();
+
+		lr.setUserId(user.getId());
+		lr.setManagerId(user.getManagerId());
+
+		lr.setLeaveType(dto.getLeaveType());
+		lr.setFromDate(dto.getFromDate());
+		lr.setToDate(dto.getToDate());
+
+		lr.setDays(days);
+		lr.setDayType(dto.getDayType());
+		lr.setReason(dto.getReason());
+
+		lr.setStatus("PENDING");
+		lr.setAppliedOn(LocalDateTime.now());
+
+		leaveRepo.save(lr);
+
+		return "Leave Applied Successfully";
+	}
+
+	// =========================
+	// CALCULATE DAYS
+	// =========================
+	private double calculateDays(LeaveRequestDTO dto) {
+
+		long diff = ChronoUnit.DAYS.between(dto.getFromDate(), dto.getToDate()) + 1;
+
+		if (diff == 1) {
+			if ("FULL".equals(dto.getDayType())) {
+				return 1;
+			} else {
+				return 0.5;
+			}
+		}
+
+		return diff;
+	}
+
+	// =========================
+	// MY LEAVES (EMPLOYEE)
+	// =========================
+	@Override
+	public List<LeaveRequest> getMyLeaves(String username) {
+
+		LoginEntity user = userRepo.findByUsername(username);
+
+		if (user == null) {
+			throw new RuntimeException("User not found");
+		}
+
+		return leaveRepo.findByUserId(user.getId());
+	}
+
+	// =========================
+	// TEAM LEAVES (MANAGER)
+	// =========================
+	@Override
+	public List<LeaveRequest> getTeamLeaves(Integer managerId) {
+
+		System.out.println("========== TEAM LEAVES ==========");
+		System.out.println("Manager ID Received = " + managerId);
+
+		List<LeaveRequest> leaves = leaveRepo.findByManagerId(managerId);
+
+		System.out.println("Leaves Found = " + leaves.size());
+
+		return leaves;
+	}
+
+	// =========================
+	// APPROVE LEAVE
+	// =========================
+	@Override
+	public String approveLeave(Long id) {
+
+		LeaveRequest leave = leaveRepo.findById(id).orElseThrow(() -> new RuntimeException("Leave not found"));
+
+		leave.setStatus("APPROVED");
+		leave.setApproverRemarks("Approved by Manager");
+
+		leaveRepo.save(leave);
+
+		return "Leave Approved Successfully";
+	}
+
+	// =========================
+	// REJECT LEAVE
+	// =========================
+	@Override
+	public String rejectLeave(Long id) {
+
+		LeaveRequest leave = leaveRepo.findById(id).orElseThrow(() -> new RuntimeException("Leave not found"));
+
+		leave.setStatus("REJECTED");
+		leave.setApproverRemarks("Rejected by Manager");
+
+		leaveRepo.save(leave);
+
+		return "Leave Rejected Successfully";
+	}
+
+	@Override
+	public String cancelLeave(Long id) {
+
+		LeaveRequest leave = leaveRepo.findById(id).orElseThrow(() -> new RuntimeException("Leave not found"));
+
+		leave.setStatus("CANCELLED");
+		leave.setApproverRemarks("Cancelled by Employee");
+
+		leaveRepo.save(leave);
+
+		return "Leave Cancelled Successfully";
+	}
+}
+
+nd
+
+package com.example.bizx.ics.service.impl;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.example.bizx.ics.UserEntity.LoginEntity;
+import com.example.bizx.ics.UserRepository.LoginRepository;
+import com.example.bizx.ics.dto.LoginRequestDTO;
+import com.example.bizx.ics.dto.LoginResponseDTO;
+import com.example.bizx.ics.exception.InvalidCredentialsException;
+import com.example.bizx.ics.exception.UserNotFoundException;
+import com.example.bizx.ics.service.UserService;
+
+@Service
+public class UserServiceImpl implements UserService {
+
+	@Autowired
+	private LoginRepository repo;
+
+	@Override
+	public List<LoginEntity> getAllUsers() {
+		return repo.findAll();
+	}
+
+	@Override
+	public LoginEntity getByUsername(String username) {
+		return repo.findByUsername(username);
+	}
+
+	@Override
+	public LoginEntity getById(Integer id) {
+		return repo.findById(id).orElseThrow(() -> new UserNotFoundException("User not found"));
+	}
+
+//	@Override
+//	public LoginResponseDTO register(LoginEntity user) {
+//
+//		if (repo.findByUsername(user.getUsername()) != null) {
+//			throw new IllegalArgumentException("Username already exists");
+//		}
+//
+//		repo.save(user);
+//		return new LoginResponseDTO("Registration Successful");
+//	}
+
+	@Override
+	public LoginResponseDTO register(LoginEntity user) {
+
+		if (repo.findByUsername(user.getUsername()) != null) {
+			throw new IllegalArgumentException("Username already exists");
+		}
+
+		// Default values for newly registered users
+		user.setRole("EMPLOYEE");
+		user.setStatus("ACTIVE");
+
+		repo.save(user);
+
+		return new LoginResponseDTO("Registration Successful");
+	}
+
+	@Override
+	public LoginResponseDTO login(LoginRequestDTO dto) {
+
+		LoginEntity user = repo.findByUsername(dto.getUsername());
+
+		if (user == null) {
+			throw new UserNotFoundException("User not found");
+		}
+
+		if (dto.getPassword() == null || !user.getPassword().equals(dto.getPassword())) {
+			throw new InvalidCredentialsException("Invalid credentials");
+		}
+
+		return new LoginResponseDTO("Login Successful");
+	}
+
+	@Override
+	public LoginResponseDTO resetPassword(LoginRequestDTO dto) {
+
+		LoginEntity user = repo.findByUsername(dto.getUsername());
+
+		if (user == null) {
+			throw new UserNotFoundException("User not found");
+		}
+
+		user.setPassword(dto.getPassword());
+		repo.save(user);
+
+		return new LoginResponseDTO("Password reset successful");
+	}
+}
+
+nd
+
+package com.example.bizx.ics.UserEntity;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "users")
+public class LoginEntity {
+
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private int id;
+
+	private String firstname;
+	private String lastname;
+
+	@Column(unique = true)
+	private String username;
+
+	private String password;
+
+	@Column(unique = true)
+	private String email;
+
+	private String phone;
+
+	private String role;
+
+	private String bu;
+
+	@Column(name = "bu_head")
+	private String buHead;
+
+	private String cubical;
+
+	private String designation;
+
+	private String extension;
+
+	private String location;
+
+	public String getRole() {
+		return role;
+	}
+
+	public void setRole(String role) {
+		this.role = role;
+	}
+
+	public String getBu() {
+		return bu;
+	}
+
+	public void setBu(String bu) {
+		this.bu = bu;
+	}
+
+	public String getBuHead() {
+		return buHead;
+	}
+
+	public void setBuHead(String buHead) {
+		this.buHead = buHead;
+	}
+
+	public String getCubical() {
+		return cubical;
+	}
+
+	public void setCubical(String cubical) {
+		this.cubical = cubical;
+	}
+
+	public String getDesignation() {
+		return designation;
+	}
+
+	public void setDesignation(String designation) {
+		this.designation = designation;
+	}
+
+	public String getExtension() {
+		return extension;
+	}
+
+	public void setExtension(String extension) {
+		this.extension = extension;
+	}
+
+	public String getLocation() {
+		return location;
+	}
+
+	public void setLocation(String location) {
+		this.location = location;
+	}
+
+	public String getManager() {
+		return manager;
+	}
+
+	public void setManager(String manager) {
+		this.manager = manager;
+	}
+
+	public String getSbu() {
+		return sbu;
+	}
+
+	public void setSbu(String sbu) {
+		this.sbu = sbu;
+	}
+
+	public String getSbuHead() {
+		return sbuHead;
+	}
+
+	public void setSbuHead(String sbuHead) {
+		this.sbuHead = sbuHead;
+	}
+
+	public String getStatus() {
+		return status;
+	}
+
+	public void setStatus(String status) {
+		this.status = status;
+	}
+
+	public Integer getManagerId() {
+		return managerId;
+	}
+
+	public void setManagerId(Integer managerId) {
+		this.managerId = managerId;
+	}
+
+	private String manager;
+
+	private String sbu;
+
+	@Column(name = "sbu_head")
+	private String sbuHead;
+
+	private String status;
+
+	@Column(name = "manager_id")
+	private Integer managerId;
+
+	public LoginEntity() {
+
+	}
+
+	public LoginEntity(String firstname, String lastname, String username, String password, String phone,
+			String email) {
+
+		this.firstname = firstname;
+		this.lastname = lastname;
+		this.username = username;
+		this.password = password;
+		this.phone = phone;
+		this.email = email;
+	}
+
+	public int getId() {
+		return id;
+	}
+
+	public void setId(int id) {
+		this.id = id;
+	}
+
+	public String getFirstname() {
+		return firstname;
+	}
+
+	public void setFirstname(String firstname) {
+		this.firstname = firstname;
+	}
+
+	public String getLastname() {
+		return lastname;
+	}
+
+	public void setLastname(String lastname) {
+		this.lastname = lastname;
+	}
+
+	public String getUsername() {
+		return username;
+	}
+
+	public void setUsername(String username) {
+		this.username = username;
+	}
+
+	public String getPassword() {
+		return password;
+	}
+
+	public void setPassword(String password) {
+		this.password = password;
+	}
+
+	public String getPhone() {
+		return phone;
+	}
+
+	public void setPhone(String phone) {
+		this.phone = phone;
+	}
+
+	public String getEmail() {
+		return email;
+	}
+
+	public void setEmail(String email) {
+		this.email = email;
+	}
+
+}
+
+
+nd
+
+package com.example.bizx.ics.UserRepository;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.example.bizx.ics.UserEntity.LoginEntity;
+
+public interface LoginRepository extends JpaRepository<LoginEntity, Integer> {
+
+	LoginEntity findByUsername(String username);
+
+}
+
+
+
+this is my backend
+
+
+nd 
+now 
+
+
+import { useState, useEffect } from 'react';
+import Layout from '../components/Layout';
+import API from '../api/api';
+import '../styles/leave.css';
+
+const currentMonth = new Date().getMonth() + 1;
+
+const DEFAULT_BALANCES = {
+  'Privilege Leave': currentMonth * 2,
+  'Casual / Sick Leave': currentMonth * 1,
+  'Adoption Leave': currentMonth * 1,
+  'Bereavement Leave': currentMonth * 1,
+  'Paternity Leave': currentMonth * 2,
+  'LOP': 999,
+};
+
+// ── Calculate working days skipping Sat & Sun ──────────────
+function calculateDays(from, to, session) {
+  if (!from || !to) return 0;
+
+  const start = new Date(from);
+  const end = new Date(to);
+
+  if (start > end) return 0;
+
+  let count = 0;
+  let cur = new Date(start);
+
+  while (cur <= end) {
+    const d = cur.getDay();
+    if (d !== 0 && d !== 6) count++; // skip Sunday(0) and Saturday(6)
+    cur.setDate(cur.getDate() + 1);
+  }
+
+  // ✅ Half day only when exactly 1 working day selected
+  if (count === 1 && (session === 'FIRST_HALF' || session === 'SECOND_HALF')) {
+    return 0.5;
+  }
+
+  return count;
+}
+
+function ApplyLeave() {
+  const [leaveType, setLeaveType] = useState('');
+  const [history, setHistory] = useState([]);
+  const [days, setDays] = useState(0);
+  const [balances, setBalances] = useState({ ...DEFAULT_BALANCES });
+
+  const [form, setForm] = useState({
+    fromDate: '',
+    toDate: '',
+    address: '',
+    reason: '',
+    session: 'FULL',
+  });
+
+  const [user, setUser] = useState({
+    username: '',
+    manager: '',
+    phone: '',
+  });
+
+  const leaveTypes = Object.keys(DEFAULT_BALANCES);
+
+  // ── Load user + balances + history on mount ───────────────
+  useEffect(() => {
+    const username = localStorage.getItem('username');
+    if (!username) return;
+
+    const stored = localStorage.getItem(`leave_balances_${username}`);
+    if (stored) {
+      setBalances(JSON.parse(stored));
+    } else {
+      localStorage.setItem(
+        `leave_balances_${username}`,
+        JSON.stringify(DEFAULT_BALANCES)
+      );
+      setBalances({ ...DEFAULT_BALANCES });
+    }
+
+    const fetchHistory = async (uname) => {
+      try {
+        const res = await API.get(`/leave/my/${uname}`);
+        setHistory(res.data || []);
+      } catch (err) {
+        console.error(err);
+      }
+    };
+
+    const fetchUser = async () => {
+      try {
+        const { data } = await API.get(`/users/username/${username}`);
+        setUser({
+          username: data?.username || '',
+          manager: data?.manager || '',
+          phone: data?.phone || '',
+        });
+        fetchHistory(data.username);
+      } catch (err) {
+        console.error(err);
+      }
+    };
+
+    fetchUser();
+  }, []);
+
+  // ── Save balances to localStorage ─────────────────────────
+  const saveBalances = (uname, b) => {
+    localStorage.setItem(`leave_balances_${uname}`, JSON.stringify(b));
+    setBalances({ ...b });
+  };
+
+  // ── Recalculate days whenever dates or session changes ─────
+  // Helper to count working days
+  const getWorkingDaysCount = (from, to) => {
+    if (!from || !to) return 0;
+
+    const start = new Date(from);
+    const end = new Date(to);
+
+    if (start > end) return 0;
+
+    let count = 0;
+    let current = new Date(start);
+
+    while (current <= end) {
+      const day = current.getDay();
+
+      if (day !== 0 && day !== 6) {
+        count++;
+      }
+
+      current.setDate(current.getDate() + 1);
+    }
+
+    return count;
+  };
+
+  // Session enabled only for one working day
+  const isSingleWorkingDay =
+    getWorkingDaysCount(
+      form.fromDate,
+      form.toDate
+    ) === 1;
+
+  // Recalculate leave days
+  useEffect(() => {
+
+    const calculatedDays = calculateDays(
+      form.fromDate,
+      form.toDate,
+      form.session
+    );
+
+    setDays(calculatedDays);
+
+    const workingDays = getWorkingDaysCount(
+      form.fromDate,
+      form.toDate
+    );
+
+    // Reset session only if leave spans multiple working days
+    if (
+      workingDays !== 1 &&
+      form.session !== 'FULL'
+    ) {
+      setForm(prev => ({
+        ...prev,
+        session: 'FULL'
+      }));
+    }
+
+  }, [
+    form.fromDate,
+    form.toDate,
+    form.session
+  ]);
+
+
+  // ── Get leave balance to display ──────────────────────────
+  const getLeaveBalance = () => {
+    if (!leaveType) return 0;
+    const val = balances[leaveType];
+    if (val === undefined) return 0;
+    return val === 999 ? 'Unlimited' : val;
+  };
+
+  // ── Submit ─────────────────────────────────────────────────
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    if (!leaveType || !form.fromDate || !form.toDate || !form.reason) {
+      alert('Please fill all required fields');
+      return;
+    }
+
+    if (days === 0) {
+      alert('Selected dates fall on a weekend. Please choose working days.');
+      return;
+    }
+
+    const currentBal = balances[leaveType];
+
+    if (leaveType !== 'LOP' && days > currentBal) {
+      alert(`Insufficient ${leaveType} balance. Available: ${currentBal}`);
+      return;
+    }
+
+    try {
+      await API.post('/leave/apply', {
+        username: user.username,
+        leaveType,
+        fromDate: form.fromDate,
+        toDate: form.toDate,
+        reason: form.reason,
+        dayType: form.session,
+      });
+
+      if (leaveType !== 'LOP') {
+        const updated = {
+          ...balances,
+          [leaveType]: parseFloat((currentBal - days).toFixed(1)),
+        };
+        saveBalances(user.username, updated);
+      }
+
+      alert('Leave Applied Successfully');
+
+      setLeaveType('');
+      setForm({ fromDate: '', toDate: '', address: '', reason: '', session: 'FULL' });
+      setDays(0);
+
+      const res = await API.get(`/leave/my/${user.username}`);
+      setHistory(res.data || []);
+
+    } catch (err) {
+      console.error(err);
+      alert('Failed to apply leave');
+    }
+  };
+
+  // ── Reset ──────────────────────────────────────────────────
+  const handleReset = () => {
+    setLeaveType('');
+    setForm({ fromDate: '', toDate: '', address: '', reason: '', session: 'FULL' });
+    setDays(0);
+  };
+
+  const handleCancel = async (id) => {
+
+  if (!window.confirm('Are you sure you want to cancel this leave?')) {
+    return;
+  }
+
+  try {
+
+    await API.put(`/leave/cancel/${id}`);
+
+    setHistory(prev =>
+      prev.map(item =>
+        item.id === id
+          ? {
+              ...item,
+              status: 'CANCELLED',
+              approverRemarks: 'Cancelled by Employee'
+            }
+          : item
+      )
+    );
+
+    alert('Leave Cancelled Successfully');
+
+  } catch (err) {
+    console.error(err);
+    alert('Failed to cancel leave');
+  }
+};
+
+  return (
+    <Layout>
+      <div className="leave-page">
+        <div className="leave-card">
+
+          <div className="page-header">
+            <h2>Apply Leave</h2>
+            <button type="button" className="back-btn" onClick={() => window.history.back()}>
+              <i className="bi bi-chevron-double-left"></i> Back
+            </button>
+          </div>
+
+          <form onSubmit={handleSubmit}>
+            <div className="row">
+
+              <div className="col-md-3 mb-4">
+                <label className="form-label">Employee Name *</label>
+                <input
+                  type="text"
+                  className="form-control"
+                  value={user.username}
+                  readOnly
+                />
+              </div>
+
+              <div className="col-md-3 mb-4">
+                <label className="form-label">Leave Type *</label>
+                <select
+                  className="form-select"
+                  value={leaveType}
+                  onChange={(e) => setLeaveType(e.target.value)}
+                  required
+                >
+                  <option value="">Select Leave Type</option>
+                  {leaveTypes.map((l) => (
+                    <option key={l} value={l}>{l}</option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="col-md-3 mb-4">
+                <label className="form-label">Leave Balance</label>
+                <input
+                  type="text"
+                  className="form-control"
+                  value={getLeaveBalance()}
+                  readOnly
+                />
+              </div>
+
+              <div className="col-md-3 mb-4">
+                <label className="form-label">From Date *</label>
+                <input
+                  type="date"
+                  className="form-control"
+                  value={form.fromDate}
+                  onChange={(e) => setForm({ ...form, fromDate: e.target.value })}
+                  required
+                />
+              </div>
+
+              <div className="col-md-3 mb-4">
+                <label className="form-label">To Date *</label>
+                <input
+                  type="date"
+                  className="form-control"
+                  value={form.toDate}
+                  onChange={(e) => setForm({ ...form, toDate: e.target.value })}
+                  required
+                />
+              </div>
+
+              {/* ✅ Session — only enabled when exactly 1 working day */}
+              <div className="col-md-3 mb-4">
+                <label className="form-label">
+                  Session
+                  {!isSingleWorkingDay && form.fromDate && form.toDate && (
+                    <small className="text-muted ms-2">(only for single day)</small>
+                  )}
+                </label>
+                <select
+                  className="form-select"
+                  value={form.session}
+                  disabled={!isSingleWorkingDay}
+                  onChange={(e) =>
+                    setForm({
+                      ...form,
+                      session: e.target.value
+                    })
+                  }
+                >
+                  <option value="FULL">Full Day</option>
+
+                  {isSingleWorkingDay && (
+                    <>
+                      <option value="FIRST_HALF">First Half</option>
+                      <option value="SECOND_HALF">Second Half</option>
+                    </>
+                  )}
+                </select>
+              </div>
+
+              {/* ✅ Days — shows 0 with warning if only weekends selected */}
+              <div className="col-md-3 mb-4">
+                <label className="form-label">Days of Leave *</label>
+                <input
+                  type="number"
+                  className="form-control"
+                  value={days}
+                  readOnly
+                />
+                {days === 0 && form.fromDate && form.toDate && (
+                  <small className="text-danger">
+                    Selected dates are weekends/holidays
+                  </small>
+                )}
+              </div>
+
+              <div className="col-md-3 mb-4">
+                <label className="form-label">Approver *</label>
+                <input
+                  type="text"
+                  className="form-control"
+                  value={user.manager}
+                  readOnly
+                />
+              </div>
+
+              <div className="col-md-3 mb-4">
+                <label className="form-label">Contact Address *</label>
+                <textarea
+                  className="form-control"
+                  rows="2"
+                  value={form.address}
+                  onChange={(e) => setForm({ ...form, address: e.target.value })}
+                />
+              </div>
+
+              <div className="col-md-3 mb-4">
+                <label className="form-label">Contact Number *</label>
+                <input
+                  type="tel"
+                  className="form-control"
+                  value={user.phone}
+                  readOnly
+                />
+              </div>
+
+              <div className="col-md-3 mb-4">
+                <label className="form-label">Reason for Leave *</label>
+                <textarea
+                  className="form-control"
+                  rows="2"
+                  value={form.reason}
+                  onChange={(e) => setForm({ ...form, reason: e.target.value })}
+                  maxLength={250}
+                  required
+                />
+                <small className="text-muted">{form.reason.length}/250</small>
+              </div>
+
+            </div>
+
+            <div className="btn-area">
+              <button type="button" className="reset-btn" onClick={handleReset}>
+                Reset
+              </button>
+              <button type="submit" className="submit-btn">
+                Submit
+              </button>
+            </div>
+          </form>
+
+          <div className="history-title">Leave History</div>
+
+          <div className="table-responsive">
+            <table className="table custom-table">
+
+              <thead>
+                <tr>
+                  <th>Leave Type</th>
+                  <th>From Date</th>
+                  <th>To Date</th>
+                  <th>Status</th>
+                  <th>Request Type</th>
+                  <th>No. of Days</th>
+                  <th>Reason</th>
+                  <th>Approver Remarks</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+
+              <tbody>
+
+                {history.length === 0 ? (
+                  <tr>
+                    <td colSpan="9" className="text-center no-data">
+                      No data found...
+                    </td>
+                  </tr>
+                ) : (
+                  history.map((item) => (
+                    <tr key={item.id}>
+
+                      <td>{item.leaveType}</td>
+
+                      <td>{item.fromDate}</td>
+
+                      <td>{item.toDate}</td>
+
+                      <td>
+                        <span
+                          className={`badge ${item.status === 'APPROVED'
+                              ? 'bg-success'
+                              : item.status === 'REJECTED'
+                                ? 'bg-danger'
+                                : 'bg-warning text-dark'
+                            }`}
+                        >
+                          {item.status}
+                        </span>
+                      </td>
+
+                      <td>{item.dayType}</td>
+
+                      <td>{item.days}</td>
+
+                      <td>{item.reason}</td>
+
+                      <td>
+                        {item.approverRemarks || '-'}
+                      </td>
+
+                     <td>
+  {item.status === 'PENDING' ? (
+    <button
+      className="btn btn-sm btn-danger"
+      onClick={() => handleCancel(item.id)}
+    >
+      Cancel
+    </button>
+  ) : (
+    "-"
+  )}
+</td>
+
+                    </tr>
+                  ))
+                )}
+
+              </tbody>
+
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+    </Layout>
+  );
+}
+
+export default ApplyLeave;
+
+nd
+
+import { useState, useEffect } from 'react';
+import Layout from '../components/Layout';
+import API from '../api/api';
+import '../styles/leave.css';
+
+function MyTeamLeave() {
+
+  const [leaves, setLeaves] = useState([]);
+  const [filtered, setFiltered] = useState([]);
+  const [statusFilter, setStatusFilter] = useState('');
+  const [search, setSearch] = useState('');
+  const [isManager, setIsManager] = useState(false);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+
+    const username = localStorage.getItem('username');
+
+    console.log("Logged Username:", username);
+
+    if (!username) {
+      setLoading(false);
+      return;
+    }
+
+    const fetchData = async () => {
+
+      try {
+
+        const userResponse =
+          await API.get(`/users/username/${username}`);
+
+        const user = userResponse.data;
+
+        console.log("User Details:", user);
+
+        if (!user) {
+          setLoading(false);
+          return;
+        }
+
+        if (
+          user.role &&
+          user.role.trim().toUpperCase() === 'MANAGER'
+        ) {
+
+          setIsManager(true);
+
+          console.log("Manager ID:", user.id);
+
+          const leaveResponse =
+            await API.get(`/leave/team/${user.id}`);
+
+          console.log("Team Leaves:", leaveResponse.data);
+
+          setLeaves(leaveResponse.data || []);
+          setFiltered(leaveResponse.data || []);
+
+        } else {
+
+          console.log("Logged user is not a manager");
+
+          setLeaves([]);
+          setFiltered([]);
+          setIsManager(false);
+        }
+
+      } catch (error) {
+
+        console.error("Error loading team leaves", error);
+
+      } finally {
+
+        setLoading(false);
+      }
+    };
+
+    fetchData();
+
+  }, []);
+
+  useEffect(() => {
+
+    let data = [...leaves];
+
+    if (statusFilter) {
+      data = data.filter(
+        (leave) => leave.status === statusFilter
+      );
+    }
+
+    if (search.trim().length >= 3) {
+
+      const q = search.toLowerCase();
+
+      data = data.filter(
+        (leave) =>
+          String(leave.userId).includes(q) ||
+          leave.leaveType?.toLowerCase().includes(q) ||
+          leave.reason?.toLowerCase().includes(q)
+      );
+    }
+
+    setFiltered(data);
+
+  }, [statusFilter, search, leaves]);
+
+  const handleApprove = async (id) => {
+
+    if (!window.confirm('Approve this leave?')) {
+      return;
+    }
+
+    try {
+
+      await API.put(`/leave/approve/${id}`);
+
+      setLeaves((prev) =>
+        prev.map((leave) =>
+          leave.id === id
+            ? { ...leave, status: 'APPROVED' }
+            : leave
+        )
+      );
+
+    } catch (error) {
+
+      console.error(error);
+      alert('Failed to approve leave');
+    }
+  };
+
+  const handleReject = async (id) => {
+
+    if (!window.confirm('Reject this leave?')) {
+      return;
+    }
+
+    try {
+
+      await API.put(`/leave/reject/${id}`);
+
+      setLeaves((prev) =>
+        prev.map((leave) =>
+          leave.id === id
+            ? { ...leave, status: 'REJECTED' }
+            : leave
+        )
+      );
+
+    } catch (error) {
+
+      console.error(error);
+      alert('Failed to reject leave');
+    }
+  };
+
+  return (
+    <Layout>
+
+      <div className="leave-page">
+        <div className="leave-card">
+
+          <h2 className="page-title">
+            MY TEAM LEAVE
+          </h2>
+
+          <div className="mb-3">
+            <strong>Total Records: {filtered.length}</strong>
+          </div>
+
+          <div className="table-header myteam-header">
+
+            <select
+              className="form-select status-select"
+              value={statusFilter}
+              onChange={(e) => setStatusFilter(e.target.value)}
+            >
+              <option value="">All Status</option>
+              <option value="PENDING">Pending</option>
+              <option value="APPROVED">Approved</option>
+              <option value="REJECTED">Rejected</option>
+            </select>
+
+            <div className="search-box-area search-width">
+              <input
+                type="text"
+                className="form-control"
+                placeholder="Type min 3 characters"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+              />
+            </div>
+
+          </div>
+
+          <div className="table-responsive">
+
+            <table className="table custom-table">
+
+              <thead>
+                <tr>
+                  <th>Employee ID</th>
+                  <th>Applied On</th>
+                  <th>Leave Type</th>
+                  <th>From</th>
+                  <th>To</th>
+                  <th>Days</th>
+                  <th>Session</th>
+                  <th>Reason</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+
+              <tbody>
+
+                {loading ? (
+
+                  <tr>
+                    <td colSpan="10" className="text-center">
+                      Loading...
+                    </td>
+                  </tr>
+
+                ) : filtered.length === 0 ? (
+
+                  <tr>
+                    <td colSpan="10" className="text-center no-data">
+                      No data found...
+                    </td>
+                  </tr>
+
+                ) : (
+
+                  filtered.map((item) => (
+
+                    <tr key={item.id}>
+
+                      <td>{item.userId}</td>
+                      <td>{item.appliedOn?.split('T')[0]}</td>
+                      <td>{item.leaveType}</td>
+                      <td>{item.fromDate}</td>
+                      <td>{item.toDate}</td>
+                      <td>{item.days}</td>
+                      <td>{item.dayType}</td>
+                      <td>{item.reason}</td>
+
+                      <td>
+                        <span
+                          className={`badge ${
+                            item.status === 'APPROVED'
+                              ? 'bg-success'
+                              : item.status === 'REJECTED'
+                              ? 'bg-danger'
+                              : 'bg-warning text-dark'
+                          }`}
+                        >
+                          {item.status}
+                        </span>
+                      </td>
+
+                      <td>
+
+                        {item.status === 'PENDING' &&
+                        isManager ? (
+
+                          <div className="d-flex gap-2">
+
+                            <button
+                              className="btn btn-sm btn-success"
+                              onClick={() =>
+                                handleApprove(item.id)
+                              }
+                            >
+                              Approve
+                            </button>
+
+                            <button
+                              className="btn btn-sm btn-danger"
+                              onClick={() =>
+                                handleReject(item.id)
+                              }
+                            >
+                              Reject
+                            </button>
+
+                          </div>
+
+                        ) : (
+
+                          <span>-</span>
+
+                        )}
+
+                      </td>
+
+                    </tr>
+
+                  ))
+
+                )}
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+        </div>
+      </div>
+
+    </Layout>
+  );
+}
+
+export default MyTeamLeave;
+
+nd
+
+import { useState, useEffect } from 'react';
+import Layout from '../components/Layout';
+import API from '../api/api';
+import '../styles/leave.css';
+
+// ✅ Fixed — month-based balances same as ApplyLeave
+const currentMonth = new Date().getMonth() + 1;
+
+const DEFAULT_BALANCES = {
+  'Privilege Leave':     currentMonth * 2,
+  'Casual / Sick Leave': currentMonth * 1,
+  'Adoption Leave':      currentMonth * 1,
+  'Bereavement Leave':   currentMonth * 1,
+  'Paternity Leave':     currentMonth * 2,
+  'LOP':                 999,
+};
+
+function LeaveBalance() {
+  const [year, setYear]         = useState(String(new Date().getFullYear()));
+  const [history, setHistory]   = useState([]);
+  const [balances, setBalances] = useState({});
+
+  useEffect(() => {
+    const username = localStorage.getItem('username');
+    if (!username) return;
+
+    const stored = localStorage.getItem(`leave_balances_${username}`);
+    setBalances(stored ? JSON.parse(stored) : { ...DEFAULT_BALANCES });
+
+    const fetchHistory = async () => {
+      try {
+        const { data } = await API.get(`/leave/my/${username}`);
+        setHistory(data || []);
+      } catch (err) {
+        console.error(err);
+      }
+    };
+
+    fetchHistory();
+  }, []);
+
+  const getStats = (leaveType) => {
+    const filtered = history.filter(
+      (l) => l.leaveType === leaveType && l.fromDate?.startsWith(year)
+    );
+
+    const applied = filtered
+      .reduce((sum, l) => sum + (l.days || 0), 0);
+
+    const approved = filtered
+      .filter((l) => l.status === 'APPROVED')
+      .reduce((sum, l) => sum + (l.days || 0), 0);
+
+    const cancelled = filtered
+      .filter((l) => l.status === 'REJECTED')
+      .reduce((sum, l) => sum + (l.days || 0), 0);
+
+    const pending = filtered
+      .filter((l) => l.status === 'PENDING')
+      .reduce((sum, l) => sum + (l.days || 0), 0);
+
+    const opening   = leaveType === 'LOP' ? '∞' : (DEFAULT_BALANCES[leaveType] ?? 0);
+    const available = leaveType === 'LOP' ? '∞' : (balances[leaveType] ?? DEFAULT_BALANCES[leaveType] ?? 0);
+
+    return { opening, applied, approved, cancelled, pending, available };
+  };
+
+  const leaveTypes = Object.keys(DEFAULT_BALANCES);
+
+  return (
+    <Layout>
+      <div className="leave-page">
+        <div className="leave-card">
+
+          <h2 className="page-title">LEAVE BALANCE SUMMARY</h2>
+
+          <div className="year-select">
+            <label>Select Year</label>
+            <select
+              className="form-select year-dropdown"
+              value={year}
+              onChange={(e) => setYear(e.target.value)}
+            >
+              {[2026, 2025, 2024].map((y) => (
+                <option key={y} value={String(y)}>{y}</option>
+              ))}
+            </select>
+          </div>
+
+          <div className="table-responsive">
+            <table className="table custom-table leave-balance-table">
+              <thead>
+                <tr>
+                  <th>Leave Type</th>
+                  <th>Opening Balance</th>
+                  <th>Applied</th>
+                  <th>Approved</th>
+                  <th>Pending</th>
+                  <th>Cancelled / Rejected</th>
+                  <th>Available Balance</th>
+                </tr>
+              </thead>
+              <tbody>
+                {leaveTypes.map((type) => {
+                  const { opening, applied, approved, cancelled, pending, available } = getStats(type);
+                  return (
+                    <tr key={type}>
+                      <td>{type}</td>
+                      <td>{opening}</td>
+                      <td>{applied}</td>
+                      <td>{approved}</td>
+                      <td>{pending}</td>
+                      <td>{cancelled}</td>
+                      <td>
+                        <strong style={{ color: available === 0 ? 'red' : 'green' }}>
+                          {available}
+                        </strong>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+      </div>
+    </Layout>
+  );
+}
+
+export default LeaveBalance;
+
+
+nd
+
+import { useEffect, useState } from 'react';
+import Layout from '../components/Layout';
+import API from '../api/api';
+import '../styles/profile.css';
+
+function Profile() {
+
+  const [user, setUser] = useState({
+    id: '',
+    firstname: '',
+    lastname: '',
+    email: '',
+    bu: '',
+    sbu: '',
+    buHead: '',
+    sbuHead: '',
+    manager: '',
+    phone: '',
+    extension: '',
+    location: '',
+    designation: '',
+    status: '',
+    cubical: ''
+  });
+
+  useEffect(() => {
+
+    const username = localStorage.getItem('username');
+
+    if (!username) {
+      console.error('Username not found in localStorage');
+      return;
+    }
+
+    const fetchUser = async () => {
+
+      try {
+
+        const response = await API.get(
+          `/users/username/${username}`
+        );
+
+        console.log('Profile Data:', response.data);
+
+        setUser(response.data);
+
+      } catch (error) {
+
+        console.error(
+          'Error fetching profile:',
+          error.response?.data || error.message
+        );
+
+      }
+    };
+
+    fetchUser();
+
+  }, []);
+
+  return (
+    <Layout>
+
+      <div className="profile-page">
+
+        <div className="profile-container">
+
+          {/* HEADER */}
+          <div className="profile-header">
+            <h2>PROFILE</h2>
+          </div>
+
+          {/* PROFILE CARD */}
+          <div className="profile-card">
+
+            {/* LEFT */}
+            <div className="profile-left">
+
+              <div className="profile-image">
+                <i className="bi bi-person-fill"></i>
+              </div>
+
+              <h3>
+                {user.firstname} {user.lastname}
+              </h3>
+
+            </div>
+
+            {/* RIGHT */}
+            <div className="profile-right">
+
+              <div className="profile-grid">
+
+                <div className="profile-item">
+                  <label>Employee No</label>
+                  <p>{user.id || '-'}</p>
+                </div>
+
+                <div className="profile-item">
+                  <label>Full Name</label>
+                  <p>
+                    {user.firstname} {user.lastname}
+                  </p>
+                </div>
+
+                <div className="profile-item">
+                  <label>Office Email Id</label>
+                  <p>{user.email || '-'}</p>
+                </div>
+
+                <div className="profile-item">
+                  <label>BU</label>
+                  <p>{user.bu || '-'}</p>
+                </div>
+
+                <div className="profile-item">
+                  <label>SBU</label>
+                  <p>{user.sbu || '-'}</p>
+                </div>
+
+                <div className="profile-item">
+                  <label>BU Head Name</label>
+                  <p>{user.buHead || '-'}</p>
+                </div>
+
+                <div className="profile-item">
+                  <label>SBU Head Name</label>
+                  <p>{user.sbuHead || '-'}</p>
+                </div>
+
+                <div className="profile-item">
+                  <label>Reporting Manager</label>
+                  <p>{user.manager || '-'}</p>
+                </div>
+
+                <div className="profile-item">
+                  <label>Phone Number</label>
+                  <p>{user.phone || '-'}</p>
+                </div>
+
+                <div className="profile-item">
+                  <label>Extension Number</label>
+                  <p>{user.extension || '-'}</p>
+                </div>
+
+                <div className="profile-item">
+                  <label>Physical Location</label>
+                  <p>{user.location || '-'}</p>
+                </div>
+
+                <div className="profile-item">
+                  <label>Designation</label>
+                  <p>{user.designation || '-'}</p>
+                </div>
+
+                <div className="profile-item">
+                  <label>Employee Status</label>
+                  <p
+                    className={
+                      user.status === 'Active'
+                        ? 'active-status'
+                        : ''
+                    }
+                  >
+                    {user.status || '-'}
+                  </p>
+                </div>
+
+                <div className="profile-item">
+                  <label>Cubical Number</label>
+                  <p>{user.cubical || '-'}</p>
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </Layout>
+  );
+}
+
+export default Profile;

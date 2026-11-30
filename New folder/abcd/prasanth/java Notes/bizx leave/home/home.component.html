@@ -1,0 +1,91 @@
+<div class="example-container" [@routerTransition]>
+    <div class="example-loading-shade" *ngIf="!modules">
+        <mat-spinner *ngIf="!modules"></mat-spinner>
+    </div>
+    <mat-card class="dashBG">
+        <mat-card-content class="classforieedge" *ngIf="!isVendorType && !isLoadingResults">
+            <div class="row">
+                <div class="col-md-2">
+
+                    <ng-container *ngIf="entityShortName == 'IN'">
+                        <mat-card-title class="iptile"><h4 class="SubHeadLinks">HR Partner</h4></mat-card-title>
+                        <div class="contactMain hrPartner" style="font-size:11px;margin-bottom: 12px;padding: 2px 0;">
+                            <p><span class="hrLbl">HR Partner Name  :</span><span class="hrValu">{{BuHrName}} ({{BuHrEmpNo}})</span></p>
+                        </div>
+
+                        <ng-container *ngIf="BuddyName">
+                            <mat-card-title class="iptile"><h4 class="SubHeadLinks">Buddy</h4></mat-card-title>
+                            <div class="contactMain hrPartner" style="font-size:11px;margin-bottom: 12px;padding: 2px 0;">
+                                <p><span class="hrLbl">Buddy Name  :</span><span class="hrValu">{{BuddyName}} ({{BuddyEmployeeNo}})</span></p>
+                            </div>
+                        </ng-container>
+
+                    </ng-container>
+
+                    <ng-container *ngIf="tenantMasterId != 7 && tenantMasterId != 13">
+                        <mat-card-title class="iptile"><h4 class="SubHeadLinks">Popular Links</h4></mat-card-title>
+                        <mat-spinner *ngIf="isLoadingPopularLinks"></mat-spinner>
+                        <ul class="list-group ipLinks" *ngIf="!isLoadingPopularLinks">
+                            <li *ngFor="let pl of popularLinks" class="list-group-item">
+                                <a href="{{pl.href}}" target="_blank">{{pl.name}}</a>
+                            </li>
+                            <li class="list-group-item" *ngIf="popularlinktype === 'popularLinkszyter'">
+                                <a (click)="openZyterHolidayList()">Zyter India Holidays</a>
+                            </li>
+                        </ul>
+                    </ng-container>
+
+                </div>
+                <div class="col-md-7 home_cont_area cont_area">
+                    <ng-container *ngFor="let module of modules;trackBy: trackByFn">
+                        <div class="col-sm-2 col-md-2 flp-div mod-{{module.id}}" *ngIf="module.submodules.length > 0 && module.relativeUrl != 'raisehand'"
+                             style="padding:0;">
+                            <div class="flip-container flip">
+                                <div class="flipper card" (click)="redirectModuleByName(module.relativeUrl,module.id,module.moduleName,module.iconPath,module.bgColorClass)" matTooltip="{{module.moduleDescription}}" [ngClass]="actModule == module.id ? 'activebox mod-'+module.id :''">
+                                    <ng-container *ngIf="currentTheme == 'StyleSheet' || currentTheme == 'StyleSheet-dark'">
+                                        <img width="70" height="55" src="{{this._bizxrooturi.bindBaseURL() + '/dist/assets/images/module_images/purplewhite/' + module.moduleName}}.png" />
+                                    </ng-container>
+                                    <ng-container *ngIf="currentTheme == 'StyleSheet-blue'">
+                                        <img width="70" height="55" src="{{this._bizxrooturi.bindBaseURL() + '/dist/assets/images/module_images/purplewhite/' + module.moduleName}}.png" />
+                                    </ng-container>
+                                    <ng-container *ngIf="currentTheme == 'StyleSheet-darkBlue'">
+                                        <img width="70" height="55" src="{{this._bizxrooturi.bindBaseURL() + '/dist/assets/images/module_images/purple/' + module.moduleName}}.png" />
+                                    </ng-container>
+                                    <h4 class="core-mod-title" ngClass="{{module.id}}">{{module.moduleName}}</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </ng-container>
+                </div>
+
+                <div class="col-md-3" *ngIf="actModule && submodules.length > 0" ngClass="{{animatedArea}}">
+                    <mat-card-title class="iptile">
+                        <h4 class="SubModHeadLinks" ngClass="{{ 'mod-'+ actModule}}">
+                            <img src="{{this._bizxrooturi.bindBaseURL() + '/dist/assets/images/module_images/purplewhite/' + titleName }}.png"
+                                 style="width: 20px;margin-right: 16px" />{{titleName}}
+                        </h4>
+                    </mat-card-title>
+                    <ul class="list-group moduleLinks">
+                        <li class="list-group-item" *ngFor="let module of submodules;trackBy: trackByFn">
+                            <a ngClass="{{module.id}}" (click)="redirectSubModuleByName(module.subModuleRelativeUrl,module.subModuleName,module.id,module.iconClass)">{{module.subModuleName}}</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <sg-employee-information *ngIf="selectedTenantName == 'SG'" [InputEmployeeNumber]="employeeUID"></sg-employee-information>
+
+        </mat-card-content>
+    </mat-card>
+    <!-- Your Flip End-->
+</div>
+
+<div class="loading-shade"
+     *ngIf="isLoadingResults">
+    <mat-spinner *ngIf="isLoadingResults"></mat-spinner>
+</div>
+
+
+
+
+

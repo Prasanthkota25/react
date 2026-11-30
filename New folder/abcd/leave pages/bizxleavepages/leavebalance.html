@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="aqua">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Leave Balance Summary</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.5/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+
+
+
+        :root {
+
+          --bg: linear-gradient(180deg, #264653, #4f7c82);
+
+          --card: rgba(255, 255, 255, 0.14);
+
+          --nav: #1d3557;
+
+          --text: #ffffff;
+
+          --panel: rgba(255, 255, 255, 0.14);
+
+          --option: rgba(255, 255, 255, 0.18);
+
+
+
+          --btn: #ffffff;
+
+          --btn-hover: #e7ecef;
+
+          --btn-text: #000000;
+
+
+
+          --border: rgba(255, 255, 255, 0.2);
+
+          --shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+
+        }
+
+
+
+        [data-theme="light"] {
+
+          --bg: linear-gradient(180deg, #f5f7fb, #e9edf5);
+
+          --card: #ffffff;
+
+          --nav: #6a5acd;
+
+          --text: #111827;
+
+          --panel: #ffffff;
+
+          --option: #f3f4f6;
+
+
+
+          --btn: #6a5acd;
+
+          --btn-hover: #5848c2;
+
+          --btn-text: #ffffff;
+
+
+
+          --border: #dbe2ea;
+
+          --shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+
+        }
+
+
+
+        [data-theme="misty"] {
+
+          --bg: linear-gradient(180deg, #2e1f47, #5a4b81);
+
+          --card: #7e8190;
+
+          --nav: #2e1f47;
+
+          --text: #ffffff;
+
+          --panel: #9498a6;
+
+          --option: #c9ccd4;
+
+
+
+          --btn: #2e1f47;
+
+          --btn-hover: #211532;
+
+          --btn-text: #ffffff;
+
+
+
+          --border: #737782;
+
+        }
+
+
+
+        [data-theme="mustang"] {
+
+          --bg: linear-gradient(180deg, #f5f7fb, #e9edf5);
+
+          --card: #ffffff;
+
+          --nav: #6a5acd;
+
+          --text: #111827;
+
+          --panel: #ffffff;
+
+          --option: #eef1f7;
+
+
+
+          --btn: #6a5acd;
+
+          --btn-hover: #5647c2;
+
+          --btn-text: #ffffff;
+
+
+
+          --border: #dbe2ea;
+
+        }
+
+
+
+        * {
+
+          margin: 0;
+
+          padding: 0;
+
+          box-sizing: border-box;
+
+        }
+
+
+
+        body {
+
+          min-height: 100vh;
+
+          background: var(--bg);
+
+          color: var(--text);
+
+          font-family: Arial, sans-serif;
+
+          transition: 0.3s ease;
+
+        }
+
+
+
+        .navbar {
+
+          background: var(--nav) !important;
+
+          padding: 10px 10px;
+
+          box-shadow: var(--shadow);
+
+        }
+
+
+
+        .navbar .nav-link,
+
+        .navbar .dropdown-toggle,
+
+        .navbar span {
+
+          /* color: var(--text) !important; */
+
+          font-weight: 600;
+
+        }
+
+
+
+        .navbar .nav-link {
+
+          position: relative;
+
+          padding-bottom: 6px;
+
+        }
+
+
+
+        form.d-flex {
+
+          align-items: center;
+
+        }
+
+
+
+        .form-control {
+
+          border-radius: 8px;
+
+          border: 1px solid var(--border);
+
+          padding: 8px 12px;
+
+          min-width: 220px;
+
+          transition: 0.3s;
+
+        }
+
+
+
+        .form-control:focus {
+
+          border-color: var(--btn);
+
+          box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.2);
+
+        }
+
+
+
+        .btn-search {
+
+          border: 2px solid var(--btn);
+
+          background: transparent;
+
+          color: var(--btn);
+
+          border-radius: 8px;
+
+          padding: 7px 16px;
+
+          font-weight: 600;
+
+          transition: 0.3s;
+
+        }
+
+
+
+        .btn-search:hover {
+
+          background: var(--btn);
+
+          color: var(--btn-text);
+
+        }
+
+
+
+        [data-theme="aqua"] .form-control,
+
+        [data-theme="misty"] .form-control {
+
+          background: rgba(255, 255, 255, 0.95);
+
+          color: #000;
+
+        }
+
+
+
+        .dropdown-menu {
+
+          border: none;
+
+          border-radius: 12px;
+
+          overflow: hidden;
+
+          box-shadow: var(--shadow);
+
+        }
+
+
+
+        .dropdown-item {
+
+          padding: 10px 16px;
+
+          transition: 0.3s;
+
+        }
+
+
+
+        .dropdown-item:hover {
+
+          background: var(--btn);
+
+          color: var(--btn-text);
+
+        }
+
+
+
+        .active-theme {
+
+          background: var(--btn) !important;
+
+          color: var(--btn-text) !important;
+
+        }
+
+
+
+        .main-container {
+
+          display: flex;
+
+          justify-content: center;
+
+          align-items: center;
+
+          padding: 40px 20px;
+
+          min-height: calc(100vh - 90px);
+
+        }
+
+
+
+        .dashboard {
+
+          width: 100%;
+
+          max-width: 1100px;
+
+          display: flex;
+
+          gap: 20px;
+
+          flex-wrap: wrap;
+
+        }
+
+
+
+        .center-panel {
+
+          flex: 1;
+
+          min-width: 300px;
+
+        }
+
+
+
+        .card-box,
+
+        .center-panel {
+
+          background: var(--card);
+
+          border: 1px solid var(--border);
+
+          border-radius: 5px;
+
+          padding: 0px;
+
+          box-shadow: var(--shadow);
+
+          transition: 0.3s;
+
+        }
+
+
+
+        .SubHead {
+
+          font-size: 22px;
+
+          font-weight: 600;
+
+          display: flex;
+
+          justify-content: space-between;
+
+          align-items: center;
+
+          margin-bottom: 25px;
+
+          border-bottom: 1px solid var(--border);
+
+          padding-bottom: 15px;
+
+          color: var(--text);
+
+        }
+
+
+
+        .spgeBack {
+
+          font-size: 14px;
+
+          cursor: pointer;
+
+          color: var(--option);
+
+          display: flex;
+
+          align-items: center;
+
+          gap: 6px;
+
+          text-decoration: none;
+
+        }
+
+
+
+        .spgeBack:hover {
+
+          color: var(--btn);
+
+        }
+
+
+
+        label {
+
+          display: block;
+
+          margin-bottom: 5px;
+
+          color: var(--text);
+
+          font-weight: 600;
+
+        }
+
+
+
+select.form-control,
+    select.form-select {
+
+      width: auto;
+
+      min-width: 220px;
+
+      padding: 8px 12px;
+
+      border-radius: 8px;
+
+      border: 1px solid var(--border);
+
+      font-size: 14px;
+
+      background: var(--option);
+
+      color: var(--text);
+
+    }
+
+
+
+    [data-theme="aqua"] select.form-control,
+    [data-theme="aqua"] select.form-select,
+    [data-theme="misty"] select.form-control,
+    [data-theme="misty"] select.form-select {
+
+          background: rgba(255, 255, 255, 0.95);
+
+          color: #000;
+
+        }
+
+
+
+        .table-container {
+
+          margin-top: 25px;
+
+        }
+
+
+
+        .table {
+
+          width: 100%;
+
+          margin-top: 18px;
+
+          border-collapse: separate;
+
+          border-spacing: 0;
+
+          overflow: hidden;
+
+          border-radius: 8px;
+
+          --bs-table-bg: transparent !important;
+
+          --bs-table-color: var(--text) !important;
+
+        }
+
+
+
+        .table thead th {
+
+          background-color: #3f4f67;
+
+          color: #ffffff;
+
+          font-size: 14px;
+
+          font-weight: 600;
+
+          padding: 14px;
+
+          border-bottom: 2px solid var(--border);
+
+          text-align: center;
+
+        }
+
+
+
+        .table tbody tr {
+
+          background-color: var(--card);
+
+          transition: 0.2s;
+
+        }
+
+
+
+        .table tbody tr:hover {
+
+          background-color: var(--option);
+
+        }
+
+
+
+        .table tbody td {
+
+          padding: 14px;
+
+          font-size: 14px;
+
+          border-bottom: 1px solid var(--border);
+
+          color: var(--text);
+
+          background-color: var(--card);
+
+          text-align: center;
+
+        }
+
+
+
+        .table tbody td:first-child {
+
+          font-weight: 600;
+
+          text-align: left;
+
+        }
+
+
+
+        .table tbody tr:last-child td {
+
+          border-bottom: none;
+
+        }
+
+
+
+        footer {
+
+          width: 100%;
+
+          background: #111827;
+
+          color: #ffffff;
+
+          text-align: center;
+
+          padding: 10px;
+
+          margin-top: 30px;
+
+        }
+
+
+
+        /** RESPOSIVE **/
+
+        @media(max-width:992px) {
+
+          .dashboard {
+
+            flex-direction: column;
+
+          }
+
+          .center-panel {
+
+            width: 100%;
+
+          }
+
+        }
+
+
+
+        @media(max-width:576px) {
+
+          .form-control {
+
+            min-width: 140px;
+
+          }
+
+          .main-container {
+
+            padding: 20px 10px;
+
+          }
+
+        }
+
+        .dropdown-item.active-theme {
+
+          background: var(--btn) !important;
+
+          color: var(--btn-text) !important;
+
+        }
+
+    </style>
+
+    <style>
+        :root {
+          --bg: linear-gradient(180deg, #28435d, #5f7f9a);
+          --nav: #13243c;
+          --card: rgba(255, 255, 255, 0.12);
+          --border: rgba(255, 255, 255, 0.15);
+          --text: #ffffff;
+          --tile: #2e466c;
+          --tile-hover: #45618f;
+          --link-bg: rgba(255, 255, 255, 0.12);
+          --shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+        }
+
+        [data-theme="misty"] {
+          --bg: linear-gradient(180deg, #2f2146, #5f5185);
+          --nav: #241735;
+          --card: rgba(255, 255, 255, 0.10);
+          --tile: #666d8f;
+          --tile-hover: #8088ad;
+          --text: #ffffff;
+          --link-bg: rgba(255, 255, 255, 0.10);
+        }
+
+        [data-theme="mustang"] {
+          --bg: linear-gradient(180deg, #f4f6fb, #e9edf5);
+          --nav: #6a5acd;
+          --card: #ffffff;
+          --tile: #6a5acd;
+          --tile-hover: #5445bf;
+          --text: #111827;
+          --link-bg: #eef1f7;
+          --border: #dbe2ea;
+        }
+
+        * {
+          font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+          min-height: 100vh;
+          background: var(--bg);
+          color: var(--text);
+          transition: 0.3s;
+          font-size: 14px;
+        }
+
+        .navbar {
+          background: var(--nav) !important;
+          padding: 8px 18px;
+          box-shadow: var(--shadow);
+        }
+
+        .navbar-brand {
+          color: #fff !important;
+          font-size: 18px;
+          font-weight: 700;
+        }
+
+        .navbar .nav-link,
+        .navbar .dropdown-toggle,
+        .navbar span {
+          /* color: #fff !important; */
+          font-size: 14px;
+          font-weight: 500;
+        }
+
+        /* .search-box {
+          width: 260px;
+          border-radius: 8px;
+          font-size: 13px;
+          height: 38px;
+          background: rgba(255, 255, 255, 0.97);
+          border: 1px solid var(--border);
+        } */
+
+
+             .search-box {
+            width: 220px;
+            border-radius: 6px;
+            font-size: 13px;
+            height: 36px;
+        }
+        .dropdown-menu {
+          border: none;
+          border-radius: 12px;
+          overflow: hidden;
+          box-shadow: var(--shadow);
+        }
+
+        .dropdown-item {
+          padding: 10px 16px;
+          transition: 0.3s;
+        }
+
+        .dropdown-item:hover {
+          background: var(--tile);
+          color: #fff;
+        }
+
+        .active-theme {
+          background: var(--tile) !important;
+          color: #fff !important;
+        }
+
+        .main-container {
+          width: 100%;
+          padding: 24px 18px 32px;
+        }
+
+        .dashboard {
+          width: 100%;
+          max-width: 1200px;
+          margin: 0 auto;
+        }
+
+        .card-box {
+          background: var(--card);
+          border: 1px solid var(--border);
+          border-radius: 5px;
+          overflow: hidden;
+          backdrop-filter: blur(4px);
+          box-shadow: var(--shadow);
+        }
+
+        .page-title {
+          font-size: 24px;
+          font-weight: 700;
+          margin-bottom: 18px;
+          color: var(--text);
+        }
+
+        .year-section label {
+          display: block;
+          margin-bottom: 8px;
+          font-weight: 600;
+          color: var(--text);
+        }
+
+        select.form-select {
+          width: auto;
+          min-width: 220px;
+          padding: 8px 12px;
+          border-radius: 8px;
+          border: 1px solid var(--border);
+          background: rgba(255, 255, 255, 0.95);
+          color: #111827;
+        }
+
+        .table-container {
+          margin-top: 8px;
+        }
+
+        .table {
+          width: 100%;
+          border-collapse: separate;
+          border-spacing: 0;
+          overflow: hidden;
+          border-radius: 10px;
+          --bs-table-bg: transparent;
+          --bs-table-color: var(--text);
+        }
+
+        .table thead th {
+          background-color: #3f4f67;
+          color: #fff;
+          font-size: 14px;
+          font-weight: 700;
+          padding: 14px;
+          border-bottom: 2px solid var(--border);
+          text-align: center;
+        }
+
+        .table tbody tr {
+          background-color: var(--card);
+          transition: 0.2s;
+        }
+
+        .table tbody tr:hover {
+          background-color: var(--link-bg);
+        }
+
+        .table tbody td {
+          padding: 14px;
+          font-size: 14px;
+          border-bottom: 1px solid var(--border);
+          color: var(--text);
+          background-color: rgba(255, 255, 255, 0.02);
+          text-align: center;
+        }
+
+        .table tbody td:first-child {
+          font-weight: 700;
+          text-align: left;
+        }
+
+        .table tbody tr:last-child td {
+          border-bottom: none;
+        }
+
+        footer {
+          background: #111827;
+          color: #fff;
+          text-align: center;
+          padding: 14px;
+          margin-top: 24px;
+          font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+          .navbar {
+            padding: 8px 12px;
+          }
+
+          .search-box {
+            width: 100%;
+            min-width: 180px;
+          }
+
+          .page-title {
+            font-size: 20px;
+          }
+
+          .main-container {
+            padding: 20px 12px 28px;
+          }
+        }
+    </style>
+
+</head>
+
+<body>
+
+
+
+
+
+
+
+
+
+  <nav class="navbar navbar-expand-lg">
+
+    <div class="container-fluid">
+
+      <a class="navbar-brand"  href="home1.html">
+            <img src="Logo-white.png" alt="" width="60" height="25" class="logo">
+       
+      </a>
+
+
+      <div class="d-flex align-items-center gap-3">
+
+        <input class="form-control search-box" type="search" placeholder="Search Employee Profile">
+
+        <div class="dropdown">
+                    <button id="themeButton" class="btn btn-light dropdown-toggle" type="button"
+                        data-bs-toggle="dropdown">
+                        Aqua Theme
+                    </button>
+
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li>
+                            <button id="theme-aqua" class="dropdown-item active-theme" onclick="setTheme('aqua')">
+                                Aqua Theme
+                            </button>
+                        </li>
+                        <li>
+                            <button id="theme-misty" class="dropdown-item" onclick="setTheme('misty')">
+                                Misty Theme
+                            </button>
+                        </li>
+                        <li>
+                            <button id="theme-mustang" class="dropdown-item" onclick="setTheme('mustang')">
+                                Mustang Theme
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+
+        <div class="dropdown">
+
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+            <i class="bi bi-person-circle"></i>
+            <span id="usernameDisplay">Account</span>
+          </a>
+
+          <ul class="dropdown-menu dropdown-menu-end">
+
+            <li>
+              <a class="dropdown-item" href="profile.html">
+                Profile
+              </a>
+            </li>
+
+            <li>
+              <a class="dropdown-item" href="loginpage.html">
+                Logout
+              </a>
+            </li>
+
+          </ul>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </nav>
+
+
+
+  <div class="main-container">
+
+    <div class="dashboard">
+
+      <div class="center-panel">
+
+        <div class="card-box p-4">
+
+          <h2 class="page-title">Leave Balance Summary</h2>
+
+          <div class="year-section mb-3">
+
+            <label class="mb-2">Select Year</label>
+
+            <select id="yearSelect" class="form-select" onchange="calculateSummary()">
+
+              <option value="">Select</option>
+
+              <option value="2024">2024</option>
+
+              <option value="2025">2025</option>
+
+              <option value="2026" selected>2026</option>
+
+            </select>
+
+          </div>
+
+          <div class="table-container">
+
+            <table class="table table-hover">
+
+              <thead>
+
+                <tr>
+
+                  <th>Leave Type</th>
+
+                  <th>Opening Balance</th>
+
+                  <th>Earned</th>
+
+                  <th>Applied</th>
+
+                  <th>Approved</th>
+
+                  <th>Cancelled</th>
+
+                  <th>Available Leave Balance</th>
+
+                </tr>
+
+              </thead>
+
+              <tbody id="balanceTable"></tbody>
+
+            </table>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+
+
+
+
+    <script>
+        const defaultBalances = {
+    privilege: 10,
+    sick: 5,
+    compOff: 4
+};
+
+let currentUser = null;
+
+/* =========================
+   STORAGE KEYS
+========================= */
+
+function balanceKey(user) {
+    return `leave_balances_${user}`;
+}
+
+function historyKey(user) {
+    return `leave_history_${user}`;
+}
+
+/* =========================
+   LOAD USER
+========================= */
+
+async function loadUser() {
+
+    const username = localStorage.getItem("username");
+
+    if (!username) {
+        alert("Login required");
+        window.location.href = "loginpage.html";
+        return;
+    }
+
+    try {
+
+        const res = await fetch(
+            `http://localhost:2525/users/username/${username}`
+        );
+
+        const user = await res.json();
+
+        currentUser = user;
+
+        // IMPORTANT: joining date fix
+        currentUser.joiningDate = new Date(user.joiningDate || "2026-01-01");
+
+        document.getElementById("usernameDisplay").innerText =
+            user.username || "Account";
+
+        calculateSummary();
+
+    } catch (err) {
+        console.error(err);
+        alert("Failed to load user");
+    }
+}
+
+/* =========================
+   DEFAULT BALANCE BY YEAR
+========================= */
+
+function getDefaultBalances(year) {
+
+    const joiningYear = new Date(currentUser.joiningDate).getFullYear();
+
+    if (year < joiningYear) {
+        return { privilege: 0, sick: 0, compOff: 0 };
+    }
+
+    return { privilege: 10, sick: 5, compOff: 4 };
+}
+
+/* =========================
+   GET BALANCES
+========================= */
+
+function getBalances(year) {
+
+    if (!currentUser) return { privilege: 0, sick: 0, compOff: 0 };
+
+    const stored = localStorage.getItem(
+        balanceKey(currentUser.username)
+    );
+
+    return stored
+        ? JSON.parse(stored)
+        : getDefaultBalances(year);
+}
+
+/* =========================
+   GET HISTORY
+========================= */
+
+function getHistory() {
+
+    if (!currentUser) return [];
+
+    return JSON.parse(
+        localStorage.getItem(historyKey(currentUser.username))
+    ) || [];
+}
+
+/* =========================
+   CALCULATE SUMMARY
+========================= */
+
+function calculateSummary() {
+
+    const selectedYear = parseInt(
+        document.getElementById("yearSelect").value
+    );
+
+    const joiningYear = new Date(currentUser.joiningDate).getFullYear();
+
+    // BLOCK BEFORE JOINING YEAR
+    if (selectedYear < joiningYear) {
+        renderEmptyTable();
+        return;
+    }
+
+    const balances = getBalances(selectedYear);
+    const history = getHistory();
+
+    let applied = { privilege: 0, sick: 0, compOff: 0 };
+    let approved = { privilege: 0, sick: 0, compOff: 0 };
+    let cancelled = { privilege: 0, sick: 0, compOff: 0 };
+
+    history.forEach(item => {
+
+        const itemYear = item.fromDate
+            ? new Date(item.fromDate).getFullYear()
+            : null;
+
+        if (selectedYear && itemYear !== selectedYear) return;
+
+        const days = parseFloat(item.noOfDays) || 0;
+
+        if (item.leaveType === "Privilege") {
+
+            applied.privilege += days;
+
+            if (item.status === "Approved") approved.privilege += days;
+            else if (item.status === "Cancelled") cancelled.privilege += days;
+        }
+
+        else if (item.leaveType === "Sick") {
+
+            applied.sick += days;
+
+            if (item.status === "Approved") approved.sick += days;
+            else if (item.status === "Cancelled") cancelled.sick += days;
+        }
+
+        else if (item.leaveType === "Comp-Off Leave") {
+
+            applied.compOff += days;
+
+            if (item.status === "Approved") approved.compOff += days;
+            else if (item.status === "Cancelled") cancelled.compOff += days;
+        }
+    });
+
+    renderTable(balances, applied, approved, cancelled);
+}
+
+/* =========================
+   EMPTY TABLE (FOR 2025 etc)
+========================= */
+
+function renderEmptyTable() {
+    document.getElementById("balanceTable").innerHTML = `
+        <tr>
+            <td>Privilege Leave</td>
+            <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td>
+        </tr>
+        <tr>
+            <td>Sick Leave</td>
+            <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td>
+        </tr>
+    `;
+}
+
+/* =========================
+   RENDER TABLE
+========================= */
+
+function renderTable(balances, applied, approved, cancelled) {
+
+    document.getElementById("balanceTable").innerHTML = `
+
+    <tr>
+        <td>Privilege Leave</td>
+        <td>10</td>
+        <td>0</td>
+        <td>${applied.privilege}</td>
+        <td>${approved.privilege}</td>
+        <td>${cancelled.privilege}</td>
+        <td>${balances.privilege}</td>
+    </tr>
+
+    <tr>
+        <td>Sick Leave</td>
+        <td>5</td>
+        <td>0</td>
+        <td>${applied.sick}</td>
+        <td>${approved.sick}</td>
+        <td>${cancelled.sick}</td>
+        <td>${balances.sick}</td>
+    </tr>
+    `;
+}
+
+/* =========================
+   THEME
+========================= */
+
+const themes = {
+    aqua: "Aqua Theme",
+    misty: "Misty Theme",
+    mustang: "Mustang Theme"
+};
+
+function applyTheme(theme) {
+    const key = (theme || "aqua").trim().toLowerCase();
+    const validKey = Object.prototype.hasOwnProperty.call(themes, key) ? key : "aqua";
+
+    document.documentElement.setAttribute("data-theme", validKey);
+    localStorage.setItem("theme", validKey);
+
+    const btn = document.getElementById("themeButton");
+    if (btn) btn.textContent = themes[validKey];
+
+    document.querySelectorAll(".dropdown-item").forEach(function(el) {
+        el.classList.remove("active-theme");
+    });
+
+    const activeBtn = document.getElementById("theme-" + validKey);
+    if (activeBtn) activeBtn.classList.add("active-theme");
+}
+
+window.setTheme = applyTheme;
+
+/* =========================
+   INIT
+========================= */
+
+window.onload = async function () {
+    let savedTheme = localStorage.getItem("theme");
+    if (!savedTheme) {
+        savedTheme = "aqua";
+        localStorage.setItem("theme", savedTheme);
+    }
+
+    applyTheme(savedTheme);
+    await loadUser();
+};
+    </script>
+  <footer>
+
+    <div>Version 1.0.7</div>
+
+    <div>
+      Copyright © 2026 |
+      All Rights Reserved |
+      Infinite Computer Solutions
+    </div>
+
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

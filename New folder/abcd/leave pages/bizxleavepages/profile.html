@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="aqua">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Profile</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.5/font/bootstrap-icons.min.css"
+        rel="stylesheet">
+
+
+        <link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <!-- <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        :root {
+            --bg: linear-gradient(180deg, #28435d, #5f7f9a);
+            --nav: #13243c;
+            --card: rgba(255, 255, 255, 0.12);
+            --border: rgba(255, 255, 255, 0.15);
+            --text: #ffffff;
+            --tile: #2e466c;
+            --tile-hover: #45618f;
+            --link-bg: rgba(255, 255, 255, 0.12);
+            --shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+        }
+
+        [data-theme="misty"] {
+            --bg: linear-gradient(180deg, #2f2146, #5f5185);
+            --nav: #241735;
+            --card: rgba(255, 255, 255, 0.10);
+            --tile: #666d8f;
+            --tile-hover: #8088ad;
+            --text: #ffffff;
+            --link-bg: rgba(255, 255, 255, 0.10);
+        }
+
+        [data-theme="mustang"] {
+            --bg: linear-gradient(180deg, #f4f6fb, #e9edf5);
+            --nav: #6a5acd;
+            --card: #ffffff;
+            --tile: #6a5acd;
+            --tile-hover: #5445bf;
+            --text: #111827;
+            --link-bg: #eef1f7;
+            --border: #dbe2ea;
+        }
+
+        body {
+            min-height: 100vh;
+            background: var(--bg);
+            color: var(--text);
+            font-size: 14px;
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar {
+            background: var(--nav) !important;
+            padding: 8px 18px;
+            box-shadow: var(--shadow);
+        }
+
+        .navbar-brand {
+            color: #fff !important;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .navbar .nav-link,
+        .navbar span {
+            color: #fff !important;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .search-box {
+            width: 220px;
+            border-radius: 6px;
+            font-size: 13px;
+            height: 36px;
+        }
+
+        .main-container {
+            padding: 18px;
+            flex: 1 0 auto;
+        }
+
+        /* .profile-container {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            overflow: hidden;
+            backdrop-filter: blur(4px);
+            box-shadow: var(--shadow);
+            padding: 24px 28px;
+            margin: 38px;
+            background: rgba(255, 255, 255, 0.85);
+
+        } */
+
+
+        .profile-container {
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 5px;
+    overflow: hidden;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+    padding: 24px 28px;
+    margin: 38px;
+    color: #111827;
+}
+
+        /* .profile-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text);
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .profile-left {
+            text-align: center;
+        }
+
+        .profile-icon {
+            font-size: 70px;
+            color: #fff;
+        }
+
+        .emp-name {
+            margin-top: 12px;
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .label {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text);
+            opacity: 0.85;
+        }
+
+        .value {
+            font-size: 15px;
+            margin-top: 4px;
+            color: var(--text);
+            font-weight: 500;
+        } */
+
+
+
+        .profile-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #111827;
+    border-bottom: 1px solid #d1d5db;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.emp-name {
+    margin-top: 12px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #111827;
+}
+
+/* .profile-icon {
+    font-size: 70px;
+    color: #6a5acd;
+} */
+
+.profile-icon i {
+    font-size: 6.3em;
+    color: rgb(197, 197, 197);
+}
+.label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+    opacity: 1;
+}
+
+.value {
+    font-size: 15px;
+    margin-top: 4px;
+    color: #111827;
+    font-weight: 500;
+}
+
+        #themeButton {
+            background: #fff;
+            color: #111827;
+            border: 0;
+            font-weight: 600;
+        }
+
+        .dropdown-menu {
+            border: none;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .dropdown-item {
+            padding: 10px 16px;
+            transition: 0.3s;
+        }
+
+        .dropdown-item:hover {
+            background: var(--tile);
+            color: #fff;
+        }
+
+        .dropdown-item.active-theme {
+            background: rgba(255, 255, 255, 0.18) !important;
+            color: #fff !important;
+        }
+
+        footer {
+            background: #111827;
+            color: #fff;
+            text-align: center;
+            padding: 14px;
+            font-size: 14px;
+            width: 100%;
+            margin-top: auto;
+        }
+
+        @media(max-width: 768px) {
+            .search-box {
+                width: 180px;
+            }
+
+            .profile-container {
+                padding: 20px 16px;
+            }
+        }
+
+        @media(max-width: 480px) {
+            .search-box {
+                width: 130px;
+            }
+
+            .profile-icon {
+                font-size: 56px;
+            }
+        }
+    </style> -->
+
+
+    <style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+:root {
+    --bg: linear-gradient(180deg, #28435d, #5f7f9a);
+    --nav: #13243c;
+    --card: rgba(255, 255, 255, 0.9);
+    --border: rgba(0, 0, 0, 0.08);
+    --text: #111827;
+    --tile: #2e466c;
+    --tile-hover: #45618f;
+    --shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* THEMES */
+[data-theme="misty"] {
+    --bg: linear-gradient(180deg, #2f2146, #5f5185);
+    --nav: #241735;
+}
+
+[data-theme="mustang"] {
+    --bg: linear-gradient(180deg, #f4f6fb, #e9edf5);
+    --nav: #6a5acd;
+}
+
+/* BODY */
+body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+}
+
+/* NAVBAR */
+.navbar {
+    background: var(--nav) !important;
+    padding: 10px 18px;
+    box-shadow: var(--shadow);
+}
+
+.navbar-brand img {
+    object-fit: contain;
+}
+
+.navbar .nav-link,
+.navbar span {
+    color: #fff !important;
+    font-weight: 500;
+}
+
+.search-box {
+    width: 220px;
+    height: 38px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+/* PROFILE CONTAINER */
+.profile-container {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 30px;
+    margin: 40px;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
+}
+
+/* TITLE */
+.profile-title {
+    font-size: 20px;
+    font-weight: 300;
+    color: #111827;
+    border-bottom: 1px solid #d1d5db;
+    padding-bottom: 12px;
+    margin-bottom: 30px;
+}
+
+/* LEFT SIDE */
+.profile-left {
+    text-align: center;
+    border-right: 1px solid #e5e7eb;
+}
+
+.profile-icon {
+    margin-bottom: 15px;
+}
+
+.profile-icon i {
+    font-size: 6rem;
+    color: #c5c5c5;
+  
+    border-radius: 50%;
+    padding: 25px;
+    width: 140px;
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: auto;
+}
+
+/* EMPLOYEE NAME */
+.emp-name {
+    font-size: 20px;
+    font-weight: 700;
+    color: #111827;
+    margin-top: 15px;
+}
+
+/* LABELS */
+.label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #6b7280;
+    margin-bottom: 5px;
+}
+
+/* VALUES */
+.value {
+    font-size: 15px;
+    font-weight: 500;
+    color: #111827;
+    word-break: break-word;
+}
+
+/* STATUS */
+#status {
+    font-weight: 700;
+    color: #16a34a;
+}
+
+/* THEME BUTTON */
+#themeButton {
+    background: #fff;
+    color: #111827;
+    border: none;
+    font-weight: 600;
+}
+
+/* DROPDOWN */
+.dropdown-menu {
+    border: none;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+.dropdown-item {
+    padding: 10px 16px;
+    transition: 0.3s;
+}
+
+.dropdown-item:hover {
+    background: var(--tile);
+    color: #fff;
+}
+
+.active-theme {
+    background: var(--tile);
+    color: #fff !important;
+}
+
+/* FOOTER */
+footer {
+    background: #111827;
+    color: #fff;
+    text-align: center;
+    padding: 14px;
+    margin-top: auto;
+    font-size: 14px;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+
+    .profile-container {
+        margin: 20px;
+        padding: 20px;
+    }
+
+    .profile-left {
+        border-right: none;
+        border-bottom: 1px solid #e5e7eb;
+        padding-bottom: 20px;
+        margin-bottom: 20px;
+    }
+
+    .search-box {
+        width: 160px;
+    }
+
+    .profile-icon i {
+        width: 110px;
+        height: 110px;
+        font-size: 4rem;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .search-box {
+        width: 120px;
+    }
+
+    .profile-title {
+        font-size: 20px;
+    }
+
+    .emp-name {
+        font-size: 18px;
+    }
+}
+    </style>
+
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+
+            <a class="navbar-brand" href="home1.html">
+                <img src="Logo-white.png" alt="" width="60" height="25" class="logo">
+
+            </a>
+
+
+            <div class="d-flex align-items-center gap-3">
+
+                <input class="form-control search-box" type="search" placeholder="Search Employee Profile">
+
+                <div class="dropdown">
+                    <button id="themeButton" class="btn btn-light dropdown-toggle" type="button"
+                        data-bs-toggle="dropdown">
+                        Aqua Theme
+                    </button>
+
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li>
+                            <button id="theme-aqua" class="dropdown-item active-theme" onclick="setTheme('aqua')">
+                                Aqua Theme
+                            </button>
+                        </li>
+
+                        <li>
+                            <button id="theme-misty" class="dropdown-item" onclick="setTheme('misty')">
+                                Misty Theme
+                            </button>
+                        </li>
+
+                        <li>
+                            <button id="theme-mustang" class="dropdown-item" onclick="setTheme('mustang')">
+                                Mustang Theme
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                        <i class="bi bi-person-circle"></i>
+                        <span id="usernameDisplay">Account</span>
+                    </a>
+
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li>
+                            <a class="dropdown-item" href="profile.html">Profile</a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item" href="#" onclick="logout()">
+                                Logout
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+        </div>
+    </nav>
+
+    <!-- PROFILE -->
+    <div class="profile-container">
+
+        <div class="profile-title">PROFILE</div>
+
+        <div class="row">
+
+            <!-- LEFT -->
+            <!-- <div class="col-md-3 profile-left">
+                <div class="profile-icon">👤</div>
+                <div class="emp-name" id="empName">Loading...</div>
+            </div> -->
+
+
+            <div class="col-md-3 profile-left">
+   <div class="profile-icon">
+    <i class="fa fa-user"></i>
+</div>
+
+    <div class="emp-name" id="empName">Loading...</div>
+</div>
+
+            <!-- RIGHT -->
+            <div class="col-md-9">
+
+                <div class="row mb-4">
+                    <div class="col-md-3">
+                        <div class="label">Employee No</div>
+                        <div class="value" id="empId"></div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="label">Full Name</div>
+                        <div class="value" id="fullName"></div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="label">Office Email Id</div>
+                        <div class="value" id="email"></div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="label">BU</div>
+                        <div class="value" id="bu"></div>
+                    </div>
+                </div>
+
+                <div class="row mb-4">
+                    <div class="col-md-3">
+                        <div class="label">SBU</div>
+                        <div class="value" id="sbu"></div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="label">BU Head Name</div>
+                        <div class="value" id="buHead"></div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="label">SBU Head Name</div>
+                        <div class="value" id="sbuHead"></div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="label">Reporting Manager</div>
+                        <div class="value" id="manager"></div>
+                    </div>
+                </div>
+
+                <div class="row mb-4">
+                    <div class="col-md-3">
+                        <div class="label">Phone Number</div>
+                        <div class="value" id="phone"></div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="label">Extension Number</div>
+                        <div class="value" id="extension"></div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="label">Physical Location</div>
+                        <div class="value" id="location"></div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="label">Designation</div>
+                        <div class="value" id="designation"></div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="label">Employee Status</div>
+                        <div class="value text-success" id="status"></div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="label">Cubical Number</div>
+                        <div class="value" id="cubical"></div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <footer>
+        <div>Version 1.0.7</div>
+        <div>Copyright © 2026 | All Rights Reserved | Infinite Computer Solutions</div>
+    </footer>
+
+    <script>
+
+        window.addEventListener("DOMContentLoaded", async () => {
+
+            const username = localStorage.getItem("username");
+
+            if (!username) {
+                alert("Login required");
+                window.location.href = "loginpage.html";
+                return;
+            }
+
+            // DISPLAY USERNAME IN NAVBAR
+            const userDisplay = document.getElementById("usernameDisplay");
+            if (userDisplay) {
+                userDisplay.innerText = username;
+            }
+
+            try {
+                const res = await fetch(`http://localhost:2525/users/username/${username}`);
+                const user = await res.json();
+
+                document.getElementById("empName").innerText =
+                    `${user.firstname || ""} ${user.lastname || ""}`;
+
+                document.getElementById("empId").innerText = user.id || "";
+                document.getElementById("fullName").innerText =
+                    `${user.firstname || ""} ${user.lastname || ""}`;
+
+                document.getElementById("email").innerText = user.email || "";
+                document.getElementById("phone").innerText = user.phone || "";
+
+                document.getElementById("bu").innerText = user.bu || "";
+                document.getElementById("sbu").innerText = user.sbu || "";
+                document.getElementById("buHead").innerText = user.buHead || "";
+                document.getElementById("sbuHead").innerText = user.sbuHead || "";
+                document.getElementById("manager").innerText = user.manager || "";
+                document.getElementById("extension").innerText = user.extension || "";
+                document.getElementById("location").innerText = user.location || "";
+                document.getElementById("designation").innerText = user.designation || "";
+                document.getElementById("status").innerText = user.status || "";
+                document.getElementById("cubical").innerText = user.cubical || "";
+            } catch (err) {
+                console.error(err);
+                alert("Error loading profile data");
+            }
+
+        });
+
+    </script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const themes = {
+                aqua: "Aqua Theme",
+                misty: "Misty Theme",
+                mustang: "Mustang Theme"
+            };
+
+            function applyTheme(theme) {
+                document.documentElement.setAttribute("data-theme", theme);
+                localStorage.setItem("theme", theme);
+
+                const btn = document.getElementById("themeButton");
+                if (btn) btn.innerText = themes[theme];
+
+                document.querySelectorAll(".dropdown-item").forEach(el => {
+                    el.classList.remove("active-theme");
+                });
+
+                const activeBtn = document.getElementById(`theme-${theme}`);
+                if (activeBtn) activeBtn.classList.add("active-theme");
+            }
+
+            window.setTheme = applyTheme;
+
+            let savedTheme = localStorage.getItem("theme");
+            if (!savedTheme) {
+                savedTheme = "aqua";
+                localStorage.setItem("theme", savedTheme);
+            }
+
+            applyTheme(savedTheme);
+        });
+
+         window.logout = function () {
+        localStorage.removeItem("username");
+        window.location.href = "loginpage.html";
+    };
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- 
+    <div class="footer">
+        <div>Version 1.0.7</div>
+        <div>Copyright © 2026 | All Rights Reserved | Infinite Computer Solutions</div>
+    </div> -->
+</body>
+
+</html>

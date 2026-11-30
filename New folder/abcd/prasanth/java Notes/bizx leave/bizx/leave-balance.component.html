@@ -1,0 +1,80 @@
+<mat-card [@routerTransition]>
+  <mat-card-title>
+    <div class="row SubHead">
+      <div class="col-xs-12 col-md-3 title-div">
+        <h4>
+          Leave Balance Summary
+        </h4>
+      </div>
+      <div class="col-xs-12 col-md-9 search-header-div" *ngIf="IsEmployee">
+        <div class="col-xs-12 col-md-3 p-0">
+          <mat-form-field class="leave-form-field search-field" appearance="outline">
+            <button class="user-button" matPrefix>
+              <i class="fa-kit fa-solid-user-tie-magnifying-glass fa-lg"></i>
+            </button>
+            <input matInput type="text" autocomplete="off" style="text-transform: none;"
+                   placeholder="Search Employee" [(ngModel)]="employee" (keyup)="filterCoreHREmployee(employee,-1)">
+          </mat-form-field>
+          <div class="suggestions" *ngIf="filtered_EmployeeList.length > 0" style="top: 100%;">
+            <ul>
+              <li *ngFor="let item of filtered_EmployeeList">
+                <a (click)="selectEmployee(item);">{{item.fullName}}-{{item.employeeNo}}</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </mat-card-title>
+
+  <div class="row">
+    <div class="col-xs-12 col-md-2">
+      <mat-label>Select Year</mat-label>
+      <mat-form-field class="leave-form-field" appearance="outline">
+        <mat-select [(ngModel)]="Year" placeholder="Select Year" (ngModelChange)="getLeaveBalanceSummaryByYear(Year)">
+          <mat-option *ngFor="let x of yearList" [value]="x">{{x}}</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+  </div>
+
+  <div>
+    <table class="itemRows-tble">
+      <thead>
+        <tr>
+          <th>Leave Type </th>
+          <th>Opening Balance</th>
+          <th>Earned</th>
+          <th>Applied</th>
+          <th>Approved</th>
+          <th>Cancelled</th>
+          <th>Available Leave Balance</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let leave of LeaveBalanceSummary;let id=index">
+          <td>
+            <a class="link-text" (click)="viewLeaveSummaryDetails(leave.id)"> {{leave.leaveType}}</a>
+          </td>
+          <td>{{leave.openingBalance}}</td>
+          <td>
+            <a class="link-text" (click)="viewLeaveGrantedDetails(leave.id)">
+              {{leave.granted}}
+            </a>
+          </td>
+          <td>{{leave.applied}}</td>
+          <td>{{leave.availed}}</td>
+          <td>{{leave.cancelled}}</td>
+          <td>{{leave.availableBalance}}</td>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="LeaveBalanceSummary.length === 0 ">
+    <h2 class="text-center m-4 w-100 d-inline-block">No records found...</h2>
+  </div>
+</mat-card>
+<div class="loading-shade"
+     *ngIf="isLoadingResults">
+  <mat-spinner *ngIf="isLoadingResults"></mat-spinner>
+</div>

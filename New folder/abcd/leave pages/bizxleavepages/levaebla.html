@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="aqua">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Leave Balance Summary</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+
+
+
+        :root {
+
+          --bg: linear-gradient(180deg, #264653, #4f7c82);
+
+          --card: rgba(255, 255, 255, 0.14);
+
+          --nav: #1d3557;
+
+          --text: #ffffff;
+
+          --panel: rgba(255, 255, 255, 0.14);
+
+          --option: rgba(255, 255, 255, 0.18);
+
+
+
+          --btn: #ffffff;
+
+          --btn-hover: #e7ecef;
+
+          --btn-text: #000000;
+
+
+
+          --border: rgba(255, 255, 255, 0.2);
+
+          --shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+
+        }
+
+
+
+        [data-theme="light"] {
+
+          --bg: linear-gradient(180deg, #f5f7fb, #e9edf5);
+
+          --card: #ffffff;
+
+          --nav: #6a5acd;
+
+          --text: #111827;
+
+          --panel: #ffffff;
+
+          --option: #f3f4f6;
+
+
+
+          --btn: #6a5acd;
+
+          --btn-hover: #5848c2;
+
+          --btn-text: #ffffff;
+
+
+
+          --border: #dbe2ea;
+
+          --shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+
+        }
+
+
+
+        [data-theme="misty"] {
+
+          --bg: linear-gradient(180deg, #2e1f47, #5a4b81);
+
+          --card: #7e8190;
+
+          --nav: #2e1f47;
+
+          --text: #ffffff;
+
+          --panel: #9498a6;
+
+          --option: #c9ccd4;
+
+
+
+          --btn: #2e1f47;
+
+          --btn-hover: #211532;
+
+          --btn-text: #ffffff;
+
+
+
+          --border: #737782;
+
+        }
+
+
+
+        [data-theme="mustang"] {
+
+          --bg: linear-gradient(180deg, #f5f7fb, #e9edf5);
+
+          --card: #ffffff;
+
+          --nav: #6a5acd;
+
+          --text: #111827;
+
+          --panel: #ffffff;
+
+          --option: #eef1f7;
+
+
+
+          --btn: #6a5acd;
+
+          --btn-hover: #5647c2;
+
+          --btn-text: #ffffff;
+
+
+
+          --border: #dbe2ea;
+
+        }
+
+
+
+        * {
+
+          margin: 0;
+
+          padding: 0;
+
+          box-sizing: border-box;
+
+        }
+
+
+
+        body {
+
+          min-height: 100vh;
+
+          background: var(--bg);
+
+          color: var(--text);
+
+          font-family: Arial, sans-serif;
+
+          transition: 0.3s ease;
+
+        }
+
+
+
+        .navbar {
+
+          background: var(--nav) !important;
+
+          padding: 10px 10px;
+
+          box-shadow: var(--shadow);
+
+        }
+
+
+
+        .navbar .nav-link,
+
+        .navbar .dropdown-toggle,
+
+        .navbar span {
+
+          color: var(--text) !important;
+
+          font-weight: 600;
+
+        }
+
+
+
+        .navbar .nav-link {
+
+          position: relative;
+
+          padding-bottom: 6px;
+
+        }
+
+
+
+        form.d-flex {
+
+          align-items: center;
+
+        }
+
+
+
+        .form-control {
+
+          border-radius: 8px;
+
+          border: 1px solid var(--border);
+
+          padding: 8px 12px;
+
+          min-width: 220px;
+
+          transition: 0.3s;
+
+        }
+
+
+
+        .form-control:focus {
+
+          border-color: var(--btn);
+
+          box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.2);
+
+        }
+
+
+
+        .btn-search {
+
+          border: 2px solid var(--btn);
+
+          background: transparent;
+
+          color: var(--btn);
+
+          border-radius: 8px;
+
+          padding: 7px 16px;
+
+          font-weight: 600;
+
+          transition: 0.3s;
+
+        }
+
+
+
+        .btn-search:hover {
+
+          background: var(--btn);
+
+          color: var(--btn-text);
+
+        }
+
+
+
+        [data-theme="aqua"] .form-control,
+
+        [data-theme="misty"] .form-control {
+
+          background: rgba(255, 255, 255, 0.95);
+
+          color: #000;
+
+        }
+
+
+
+        .dropdown-menu {
+
+          border: none;
+
+          border-radius: 12px;
+
+          overflow: hidden;
+
+          box-shadow: var(--shadow);
+
+        }
+
+
+
+        .dropdown-item {
+
+          padding: 10px 16px;
+
+          transition: 0.3s;
+
+        }
+
+
+
+        .dropdown-item:hover {
+
+          background: var(--btn);
+
+          color: var(--btn-text);
+
+        }
+
+
+
+        .active-theme {
+
+          background: var(--btn) !important;
+
+          color: var(--btn-text) !important;
+
+        }
+
+
+
+        .main-container {
+
+          display: flex;
+
+          justify-content: center;
+
+          align-items: center;
+
+          padding: 40px 20px;
+
+          min-height: calc(100vh - 90px);
+
+        }
+
+
+
+        .dashboard {
+
+          width: 100%;
+
+          max-width: 1100px;
+
+          display: flex;
+
+          gap: 20px;
+
+          flex-wrap: wrap;
+
+        }
+
+
+
+        .center-panel {
+
+          flex: 1;
+
+          min-width: 300px;
+
+        }
+
+
+
+        .card-box,
+
+        .center-panel {
+
+          background: var(--card);
+
+          border: 1px solid var(--border);
+
+          border-radius: 16px;
+
+          padding: 20px;
+
+          box-shadow: var(--shadow);
+
+          transition: 0.3s;
+
+        }
+
+
+
+        .SubHead {
+
+          font-size: 22px;
+
+          font-weight: 600;
+
+          display: flex;
+
+          justify-content: space-between;
+
+          align-items: center;
+
+          margin-bottom: 25px;
+
+          border-bottom: 1px solid var(--border);
+
+          padding-bottom: 15px;
+
+          color: var(--text);
+
+        }
+
+
+
+        .spgeBack {
+
+          font-size: 14px;
+
+          cursor: pointer;
+
+          color: var(--option);
+
+          display: flex;
+
+          align-items: center;
+
+          gap: 6px;
+
+          text-decoration: none;
+
+        }
+
+
+
+        .spgeBack:hover {
+
+          color: var(--btn);
+
+        }
+
+
+
+        label {
+
+          display: block;
+
+          margin-bottom: 5px;
+
+          color: var(--text);
+
+          font-weight: 600;
+
+        }
+
+
+
+        select.form-control {
+
+          width: auto;
+
+          min-width: 220px;
+
+          padding: 8px 12px;
+
+          border-radius: 8px;
+
+          border: 1px solid var(--border);
+
+          font-size: 14px;
+
+          background: var(--option);
+
+          color: var(--text);
+
+        }
+
+
+
+        [data-theme="aqua"] select.form-control,
+
+        [data-theme="misty"] select.form-control {
+
+          background: rgba(255, 255, 255, 0.95);
+
+          color: #000;
+
+        }
+
+
+
+        .table-container {
+
+          margin-top: 25px;
+
+        }
+
+
+
+        .table {
+
+          width: 100%;
+
+          margin-top: 18px;
+
+          border-collapse: separate;
+
+          border-spacing: 0;
+
+          overflow: hidden;
+
+          border-radius: 8px;
+
+          --bs-table-bg: transparent !important;
+
+          --bs-table-color: var(--text) !important;
+
+        }
+
+
+
+        .table thead th {
+
+          background-color: #3f4f67;
+
+          color: #ffffff;
+
+          font-size: 14px;
+
+          font-weight: 600;
+
+          padding: 14px;
+
+          border-bottom: 2px solid var(--border);
+
+          text-align: center;
+
+        }
+
+
+
+        .table tbody tr {
+
+          background-color: var(--card);
+
+          transition: 0.2s;
+
+        }
+
+
+
+        .table tbody tr:hover {
+
+          background-color: var(--option);
+
+        }
+
+
+
+        .table tbody td {
+
+          padding: 14px;
+
+          font-size: 14px;
+
+          border-bottom: 1px solid var(--border);
+
+          color: var(--text);
+
+          background-color: var(--card);
+
+          text-align: center;
+
+        }
+
+
+
+        .table tbody td:first-child {
+
+          font-weight: 600;
+
+          text-align: left;
+
+        }
+
+
+
+        .table tbody tr:last-child td {
+
+          border-bottom: none;
+
+        }
+
+
+
+        footer {
+
+          width: 100%;
+
+          background: #111827;
+
+          color: #ffffff;
+
+          text-align: center;
+
+          padding: 10px;
+
+          margin-top: 30px;
+
+        }
+
+
+
+        /** RESPOSIVE **/
+
+        @media(max-width:992px) {
+
+          .dashboard {
+
+            flex-direction: column;
+
+          }
+
+          .center-panel {
+
+            width: 100%;
+
+          }
+
+        }
+
+
+
+        @media(max-width:576px) {
+
+          .form-control {
+
+            min-width: 140px;
+
+          }
+
+          .main-container {
+
+            padding: 20px 10px;
+
+          }
+
+        }
+
+        .dropdown-item.active-theme {
+
+          background: var(--btn) !important;
+
+          color: var(--btn-text) !important;
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+
+
+
+
+
+
+
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+    <div class="container-fluid">
+
+      <ul class="nav nav-underline w-100 align-items-center">
+
+        <li class="nav-item">
+          <a class="nav-link active" href="home.html">BizX</a>
+        </li>
+
+        <li class="nav-item ms-auto me-3">
+          <form class="d-flex" role="search">
+            <input class="form-control form-control-sm me-2" type="search" placeholder="Search">
+            <!-- <button class="btn btn-outline-success btn-sm" type="submit">Search</button> -->
+          </form>
+        </li>
+
+      </ul>
+
+      <div class="dropdown ms-3">
+       <button id="themeButton" class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+  Themes
+</button>
+
+        <ul class="dropdown-menu">
+
+          <li>
+            <button id="theme-aqua"
+              class="dropdown-item active-theme"
+              onclick="setTheme('aqua')">
+              Aqua Theme
+            </button>
+          </li>
+
+          <li>
+            <button id="theme-misty"
+              class="dropdown-item"
+              onclick="setTheme('misty')">
+              Misty Theme
+            </button>
+          </li>
+
+          <li>
+            <button id="theme-mustang"
+              class="dropdown-item"
+              onclick="setTheme('mustang')">
+              Mustang Theme
+            </button>
+          </li>
+
+        </ul>
+
+      </div>
+
+      <ul class="nav">
+
+        <li class="nav-item dropdown">
+
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+
+            <svg xmlns="http://www.w3.org/2000/svg" width="25" height="18" fill="currentColor"
+              class="bi bi-person-square" viewBox="0 0 16 16">
+              <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0" />
+              <path
+                d="M2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2zm12 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1v-1c0-1-1-4-6-4s-6 3-6 4v1a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" />
+            </svg>
+            <span id="usernameDisplay">Account</span>
+
+          </a>
+
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li>
+              <a class="dropdown-item" href="profile.html">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                  class="bi bi-person me-2" viewBox="0 0 16 16">
+                  <path d="M8 8a3 3 0 1 0-3-3 3 3 0 0 0 3 3" />
+                  <path d="M14 14s-1-4-6-4-6 4-6 4h12" />
+                </svg>
+                Profile
+              </a>
+            </li>
+
+            <li>
+              <a class="dropdown-item" href="loginpage.html">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                  class="bi bi-box-arrow-right me-2" viewBox="0 0 16 16">
+                  <path fill-rule="evenodd"
+                    d="M6 3a1 1 0 0 0-1 1v2h1V4h8v8H6v-2H5v2a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1z" />
+                  <path fill-rule="evenodd"
+                    d="M.146 8.354a.5.5 0 0 1 0-.708L3.293 4.5l.707.707L1.707 7.5H10v1H1.707l2.293 2.293-.707.707z" />
+                </svg>
+                Logout
+              </a>
+            </li>
+          </ul>
+
+    </div>
+  </nav>
+
+
+
+  <div class="main-container">
+
+    <div class="dashboard">
+
+      <div class="center-panel">
+
+        <div class="card-box">
+
+          <h2>Leave Balance Summary</h2>
+
+          <br>
+
+          <div class="year-section mb-3">
+
+            <label class="mb-2">Select Year</label>
+
+            <select id="yearSelect" class="form-select" onchange="calculateSummary()">
+
+              <option value="">Select</option>
+
+              <option value="2024">2024</option>
+
+              <option value="2025">2025</option>
+
+              <option value="2026" selected>2026</option>
+
+            </select>
+
+          </div>
+
+          <div class="table-container">
+
+            <table class="table table-hover">
+
+              <thead>
+
+                <tr>
+
+                  <th>Leave Type</th>
+
+                  <th>Opening Balance</th>
+
+                  <th>Earned</th>
+
+                  <th>Applied</th>
+
+                  <th>Approved</th>
+
+                  <th>Cancelled</th>
+
+                  <th>Available Leave Balance</th>
+
+                </tr>
+
+              </thead>
+
+              <tbody id="balanceTable"></tbody>
+
+            </table>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+
+
+
+
+    <script>
+        const defaultBalances = {
+    privilege: 10,
+    sick: 5,
+    compOff: 4
+};
+
+let currentUser = null;
+
+/* =========================
+   STORAGE KEYS
+========================= */
+
+function balanceKey(user) {
+    return `leave_balances_${user}`;
+}
+
+function historyKey(user) {
+    return `leave_history_${user}`;
+}
+
+/* =========================
+   LOAD USER
+========================= */
+
+async function loadUser() {
+
+    const username = localStorage.getItem("username");
+
+    if (!username) {
+        alert("Login required");
+        window.location.href = "loginpage.html";
+        return;
+    }
+
+    try {
+
+        const res = await fetch(
+            `http://localhost:2525/users/username/${username}`
+        );
+
+        const user = await res.json();
+
+        currentUser = user;
+
+        // IMPORTANT: joining date fix
+        currentUser.joiningDate = new Date(user.joiningDate || "2026-01-01");
+
+        document.getElementById("usernameDisplay").innerText =
+            user.username || "Account";
+
+        calculateSummary();
+
+    } catch (err) {
+        console.error(err);
+        alert("Failed to load user");
+    }
+}
+
+/* =========================
+   DEFAULT BALANCE BY YEAR
+========================= */
+
+function getDefaultBalances(year) {
+
+    const joiningYear = new Date(currentUser.joiningDate).getFullYear();
+
+    if (year < joiningYear) {
+        return { privilege: 0, sick: 0, compOff: 0 };
+    }
+
+    return { privilege: 10, sick: 5, compOff: 4 };
+}
+
+/* =========================
+   GET BALANCES
+========================= */
+
+function getBalances(year) {
+
+    if (!currentUser) return { privilege: 0, sick: 0, compOff: 0 };
+
+    const stored = localStorage.getItem(
+        balanceKey(currentUser.username)
+    );
+
+    return stored
+        ? JSON.parse(stored)
+        : getDefaultBalances(year);
+}
+
+/* =========================
+   GET HISTORY
+========================= */
+
+function getHistory() {
+
+    if (!currentUser) return [];
+
+    return JSON.parse(
+        localStorage.getItem(historyKey(currentUser.username))
+    ) || [];
+}
+
+/* =========================
+   CALCULATE SUMMARY
+========================= */
+
+function calculateSummary() {
+
+    const selectedYear = parseInt(
+        document.getElementById("yearSelect").value
+    );
+
+    const joiningYear = new Date(currentUser.joiningDate).getFullYear();
+
+    // BLOCK BEFORE JOINING YEAR
+    if (selectedYear < joiningYear) {
+        renderEmptyTable();
+        return;
+    }
+
+    const balances = getBalances(selectedYear);
+    const history = getHistory();
+
+    let applied = { privilege: 0, sick: 0, compOff: 0 };
+    let approved = { privilege: 0, sick: 0, compOff: 0 };
+    let cancelled = { privilege: 0, sick: 0, compOff: 0 };
+
+    history.forEach(item => {
+
+        const itemYear = item.fromDate
+            ? new Date(item.fromDate).getFullYear()
+            : null;
+
+        if (selectedYear && itemYear !== selectedYear) return;
+
+        const days = parseFloat(item.noOfDays) || 0;
+
+        if (item.leaveType === "Privilege") {
+
+            applied.privilege += days;
+
+            if (item.status === "Approved") approved.privilege += days;
+            else if (item.status === "Cancelled") cancelled.privilege += days;
+        }
+
+        else if (item.leaveType === "Sick") {
+
+            applied.sick += days;
+
+            if (item.status === "Approved") approved.sick += days;
+            else if (item.status === "Cancelled") cancelled.sick += days;
+        }
+
+        else if (item.leaveType === "Comp-Off Leave") {
+
+            applied.compOff += days;
+
+            if (item.status === "Approved") approved.compOff += days;
+            else if (item.status === "Cancelled") cancelled.compOff += days;
+        }
+    });
+
+    renderTable(balances, applied, approved, cancelled);
+}
+
+/* =========================
+   EMPTY TABLE (FOR 2025 etc)
+========================= */
+
+function renderEmptyTable() {
+    document.getElementById("balanceTable").innerHTML = `
+        <tr>
+            <td>Privilege Leave</td>
+            <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td>
+        </tr>
+        <tr>
+            <td>Sick Leave</td>
+            <td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td>
+        </tr>
+    `;
+}
+
+/* =========================
+   RENDER TABLE
+========================= */
+
+function renderTable(balances, applied, approved, cancelled) {
+
+    document.getElementById("balanceTable").innerHTML = `
+
+    <tr>
+        <td>Privilege Leave</td>
+        <td>10</td>
+        <td>0</td>
+        <td>${applied.privilege}</td>
+        <td>${approved.privilege}</td>
+        <td>${cancelled.privilege}</td>
+        <td>${balances.privilege}</td>
+    </tr>
+
+    <tr>
+        <td>Sick Leave</td>
+        <td>5</td>
+        <td>0</td>
+        <td>${applied.sick}</td>
+        <td>${approved.sick}</td>
+        <td>${cancelled.sick}</td>
+        <td>${balances.sick}</td>
+    </tr>
+    `;
+}
+
+/* =========================
+   THEME
+========================= */
+
+function setTheme(theme) {
+    const themes = {
+        aqua: "Aqua Theme",
+        misty: "Misty Theme",
+        mustang: "Mustang Theme"
+    };
+
+    // normalize — clamp to a known key, fall back to aqua
+    const key = (theme || "aqua").trim().toLowerCase();
+    const validKey = Object.prototype.hasOwnProperty.call(themes, key) ? key : "aqua";
+
+    // apply to DOM
+    document.documentElement.setAttribute("data-theme", validKey);
+    localStorage.setItem("theme", validKey);
+
+    // update the dropdown button so it shows the current theme name
+    var btn = document.getElementById("themeButton");
+    if (btn) btn.textContent = themes[validKey];
+
+    // highlight the active item in the dropdown
+    document.querySelectorAll(".dropdown-item").forEach(function(el) {
+        el.classList.remove("active-theme");
+    });
+    var activeBtn = document.getElementById("theme-" + validKey);
+    if (activeBtn) activeBtn.classList.add("active-theme");
+}
+
+/* =========================
+   INIT
+========================= */
+
+window.onload = async function () {
+
+    const saved = localStorage.getItem("theme");
+
+    if (saved) {
+        document.documentElement.setAttribute("data-theme", saved);
+    }
+
+    await loadUser();
+};
+    </script>
+  <footer>
+    <div class="footer">
+      <div>Version 1.0.7</div>
+      <div>Copyright © 2026 | All Rights Reserved | Infinite Computer Solutions</div>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

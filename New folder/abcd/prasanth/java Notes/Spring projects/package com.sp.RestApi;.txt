@@ -1,0 +1,194 @@
+package com.sp.RestApi;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class SpringBootRestApiProjectApplication {
+
+	public static void main(String[] args) {
+		SpringApplication.run(SpringBootRestApiProjectApplication.class, args);
+	}
+
+}
+
+
+
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+package com.sp.RestApi.Usercontroller;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.sp.RestApi.Userentity.Student;
+import com.sp.RestApi.Userrespiratory.Studentrepository;
+
+@CrossOrigin(origins = "*")
+@RestController
+public class StudentController {
+
+	@Autowired
+	Studentrepository repo;
+
+	// get all the Students ...
+	// localhost:9090:students...
+
+	@GetMapping("/students")
+	public List<Student> getAllStudents() {
+		List<Student> studetns = repo.findAll();
+		return studetns;
+	}
+
+	@GetMapping("/students/{id}")
+	public Student getStudent(@PathVariable int id) {
+		Student student = repo.findById(id).orElse(null);
+		return student;
+	}
+
+	@PostMapping("/students")
+	@ResponseStatus(code = HttpStatus.CREATED)
+	public Student createStudent(@RequestBody Student student) {
+		return repo.save(student);
+	}
+
+	@PutMapping("/students/update/{id}")
+	public Student updateStudents(@PathVariable int id) {
+		Student student = repo.findById(id).get();
+		student.setName("Kl Rahul");
+		student.setPercentage(90);
+		repo.save(student);
+		return student;
+	}
+
+	@DeleteMapping("/student/delete/{id}")
+	public void removeStudent(@PathVariable int id) {
+		Student student = repo.findById(id).get();
+		repo.delete(student);
+	}
+}
+
+
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+
+package com.sp.RestApi.Userentity;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "Student")
+public class Student {
+
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private int rollnumber;
+	@Column
+	private String name;
+	@Column
+	private float percentage;
+	@Column
+	private String branch;
+
+	public Student() {
+
+	}
+
+	public Student(String name, float percentage, String branch) {
+		this.name = name;
+		this.percentage = percentage;
+		this.branch = branch;
+	}
+
+	public int getRollnumber() {
+		return rollnumber;
+	}
+
+	public void setRollnumber(int rollnumber) {
+		this.rollnumber = rollnumber;
+	}
+
+	public String getName() {
+		return name;
+	}
+
+	public void setName(String name) {
+		this.name = name;
+	}
+
+	public float getPercentage() {
+		return percentage;
+	}
+
+	public void setPercentage(float percentage) {
+		this.percentage = percentage;
+	}
+
+	public String getBranch() {
+		return branch;
+	}
+
+	public void setBranch(String branch) {
+		this.branch = branch;
+	}
+
+	@Override
+	public String toString() {
+		return "Student [rollnumber=" + rollnumber + ", name=" + name + ", percentage=" + percentage + ", branch="
+				+ branch + "]";
+	}
+
+}
+
+
+
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+package com.sp.RestApi.Userrespiratory;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.sp.RestApi.Userentity.Student;
+
+public interface Studentrepository extends JpaRepository<Student, Integer> {
+
+}
+
+
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+spring.application.name=SpringBootRestAPIProject
+
+spring.datasource.url=jdbc:mysql://localhost:3306/studentdatabase
+spring.datasource.username=root
+spring.datasource.password=Kota@252521
+
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+
+server.port=9090

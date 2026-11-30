@@ -1,0 +1,18 @@
+package com.sp.RestApi.Usercontroller;
+
+import java.util.List;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.sp.RestApi.Userentity.Student;
+
+@RestController
+public class StudentController {
+
+	// get all the Students ...
+	@GetMapping("/students")
+	public List<Student> getAllStudents() {
+		return null;
+	}
+}

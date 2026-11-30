@@ -1,0 +1,77 @@
+.sidebar {
+  background: var(--navy-sidebar);
+  border-right: 1px solid var(--navy-border);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+
+.partnerSection {
+  border-bottom: 1px solid var(--navy-border);
+}
+
+.sectionTitle {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: 0.5px;
+  padding: 14px 18px 10px;
+  background: var(--navy-dark);
+}
+
+.partnerInfo {
+  padding: 12px 18px 16px;
+}
+
+.partnerLabel {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.partnerName {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.linksSection {
+  flex: 1;
+}
+
+.linksList {
+  display: flex;
+  flex-direction: column;
+  padding: 6px 0;
+}
+
+.linkItem {
+  background: none;
+  border: none;
+  text-align: left;
+  padding: 9px 18px;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition);
+  border-left: 2px solid transparent;
+  line-height: 1.4;
+}
+
+.linkItem:hover {
+  background: var(--navy-mid);
+  color: var(--text-primary);
+  border-left-color: var(--accent-blue);
+}
+
+.linkItem.active {
+  background: var(--navy-mid);
+  color: var(--accent-blue);
+  border-left-color: var(--accent-blue);
+}

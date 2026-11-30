@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Reset Password</title>
+
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+	<style>
+		body {
+			height: 100vh;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			background: #f0f2f5;
+			font-family: Arial, sans-serif;
+		}
+
+		.reset-container {
+			width: 100%;
+			max-width: 400px;
+		}
+
+		.reset-form {
+			background: #fff;
+			padding: 30px;
+			border-radius: 20px;
+			box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+		}
+
+		label {
+			margin-top: 10px;
+			font-weight: 600;
+		}
+	</style>
+</head>
+
+<body>
+
+	<div class="reset-container">
+
+		<form class="reset-form">
+
+			<h3 class="text-center mb-4">Reset Password</h3>
+
+			<label>User Name</label>
+			<input type="text" name="username" class="form-control" required>
+
+			<label>New Password</label>
+			<input type="password" name="newPassword" class="form-control" required>
+
+			<label>Confirm Password</label>
+			<input type="password" name="confirmPassword" class="form-control" required>
+
+			<button type="submit" class="btn btn-primary w-100 mt-3">
+
+				Reset Password
+			</button>
+
+			<a href="loginpage.html" class="btn btn-primary w-100 mt-2">
+
+				Login
+			</a>
+
+		</form>
+
+	</div>
+	
+
+
+
+	<script>
+		document.querySelector("form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const username = document.querySelector("[name='username']").value.trim();
+    const newPassword = document.querySelector("[name='newPassword']").value;
+    const confirmPassword = document.querySelector("[name='confirmPassword']").value;
+
+    if (!username) {
+        alert("Username required");
+        return;
+    }
+
+    if (newPassword !== confirmPassword) {
+        alert("Passwords do not match");
+        return;
+    }
+
+    try {
+        const response = await fetch("http://localhost:2525/users/resetpassword", {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                username: username,
+                password: newPassword
+            })
+        });
+
+        const result = await response.text();
+
+        if (response.ok) {
+            alert(result);
+            window.location.href = "loginpage.html";
+        } else {
+            alert(result);   // SHOW REAL BACKEND ERROR
+        }
+
+    } catch (err) {
+        console.error(err);
+        alert("Backend not reachable (Spring Boot down?)");
+    }
+});
+	</script>
+
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

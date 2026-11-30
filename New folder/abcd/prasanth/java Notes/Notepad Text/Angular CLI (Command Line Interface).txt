@@ -1,0 +1,100 @@
+**Angular CLI (Command Line Interface)** is a powerful tool provided by the Angular team that helps you **create, build, test, and deploy Angular applications** easily through simple commands.
+
+---
+
+### 🧭 **Overview**
+
+Angular CLI automates many common development tasks, such as:
+
+* Creating a new Angular project
+* Generating components, services, directives, pipes, etc.
+* Building and serving the application
+* Running unit tests and end-to-end tests
+* Managing configurations for different environments
+
+---
+
+### ⚙️ **Installation**
+
+You need **Node.js** and **npm** installed on your system first.
+
+Check if they’re installed:
+
+```bash
+node -v
+npm -v
+```
+
+Then install Angular CLI globally:
+
+```bash
+npm install -g @angular/cli
+```
+
+Verify the installation:
+
+```bash
+ng version
+```
+
+---
+
+### 🚀 **Common Angular CLI Commands**
+
+| Command                                | Description                                                                                         |
+| -------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `ng new project-name`                  | Creates a new Angular project.                                                                      |
+| `cd project-name`                      | Moves into the project folder.                                                                      |
+| `ng serve`                             | Runs the application in development mode. (Default: [http://localhost:4200](http://localhost:4200)) |
+| `ng build`                             | Builds the application for production deployment.                                                   |
+| `ng test`                              | Runs unit tests using Karma.                                                                        |
+| `ng generate component component-name` | Generates a new component.                                                                          |
+| `ng generate service service-name`     | Generates a new service.                                                                            |
+| `ng generate module module-name`       | Generates a new module.                                                                             |
+| `ng add package-name`                  | Installs and configures a library (like Angular Material).                                          |
+| `ng lint`                              | Checks your code for syntax and style errors.                                                       |
+| `ng update`                            | Updates Angular dependencies.                                                                       |
+| `ng doc`                               | Opens the official Angular documentation in your browser.                                           |
+
+---
+
+### 🧩 **Example Workflow**
+
+```bash
+# Create a new project
+ng new my-app
+
+# Go into the project folder
+cd my-app
+
+# Run the app
+ng serve
+
+# Generate a component
+ng generate component login
+
+# Build for production
+ng build --prod
+```
+
+---
+
+VS _ CODE 
+
+CMD == code .. # to open the project in the vs-code  
+
+
+
+
+### 🧠 **Pro Tips**
+
+* You can shorten `ng generate` as `ng g`
+  👉 Example: `ng g c header` (creates a header component)
+* For serving on a different port:
+  👉 `ng serve --port 4500`
+* For automatic browser opening:
+  👉 `ng serve --open`
+
+---
+
+Would you like me to show you **how to fix the `'ng' is not recognized as an internal or external command`** error you got earlier?

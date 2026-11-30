@@ -1,0 +1,398 @@
+<!-- APPLY LEAVE FORM 
+<div class="apply-leave-container">
+
+  <h2>Apply Leave Back</h2>
+
+  <!-- Employee Name 
+  <label>Employee Name *</label>
+  <input type="text" placeholder="Employee Name" />
+
+  <!-- Leave Type 
+  <label>Leave Type *</label>
+  <div>{{ leav?.leaveName }}</div>
+
+  <!-- Comp Off Date -
+  <label>Comp-Off Date</label>
+  <div>
+    {{ leav?.dateOfWork | date:'dd MMM yyyy' }}
+  </div>
+
+  <!-- Leave Balance 
+  <label>Leave Balance (in Days) *</label>
+  <input type="number" placeholder="Leave Balance" />
+
+  <!-- From Date -
+  <label>From Date *</label>
+  <input type="date" />
+
+  <!-- To Date -
+  <label>To Date *</label>
+  <input type="date" />
+
+  <!-- Session -
+  <label>Session *</label>
+  <div class="radio-group">
+
+    <label>
+      <input type="radio" name="session" value="Full Day" />
+      Full Day
+    </label>
+
+    <label>
+      <input type="radio" name="session" value="First Half" />
+      Half Day (First Half)
+    </label>
+
+    <label>
+      <input type="radio" name="session" value="Second Half" />
+      Half Day (Second Half)
+    </label>
+
+  </div>
+
+ 
+  <label>Days of Leave *</label>
+  <input type="number" placeholder="Days of leave" />
+
+ 
+  <label>Approver *</label>
+  <input type="text" placeholder="Approver" />
+
+ 
+  <label>Contact Address *</label>
+
+  <textarea #Address maxlength="500"></textarea>
+
+  <div>
+    {{ Address.value ? Address.value.length : 0 }}/500
+  </div>
+
+  
+  <label>Contact Number *</label>
+  <input type="text" placeholder="Contact Number" />
+
+
+  <label>CC To</label>
+  <input type="text" placeholder="Type min 3 characters" />
+
+  <div *ngFor="let item of ccList">
+    {{ item?.fullName }} - {{ item?.employeeNo }}
+  </div>
+
+  
+  <label>Reason to Apply Leave *</label>
+
+  <textarea #Reason maxlength="250"></textarea>
+
+  <div>
+    {{ Reason.value ? Reason.value.length : 0 }}/250
+  </div>
+
+  Buttons 
+  <button type="button">Reset</button>
+
+  <button type="submit">
+    {{ ButtonText || 'Submit' }}
+  </button>
+
+</div>
+
+LEAVE HISTORY 
+<div class="leave-history">
+
+  <h2>Leave History</h2>
+
+  <button type="button">navigate_before</button>
+
+  <span>{{ leaveList ? leaveList.length : 0 }}</span>
+
+  <button type="button">navigate_next</button>
+
+  <div>
+    Current Page: {{ PageNumber || 1 }}
+  </div>
+
+  <table border="1">
+
+    <thead>
+      <tr>
+        <th>Leave Type</th>
+        <th>Comp-Off Date</th>
+        <th>From Date</th>
+        <th>To Date</th>
+        <th>Status</th>
+        <th>Request Type</th>
+        <th>No. of Days</th>
+        <th>Reason</th>
+        <th>Approver Remarks</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr *ngFor="let element of leaveList">
+
+        <td>{{ element?.leaveName }}</td>
+
+        <td>
+          {{ element?.compOffDate | date:'dd MMM yyyy' }}
+        </td>
+
+        <td>
+          {{ element?.leaveTransactionList?.[0]?.startDate | date:'dd MMM yyyy' }}
+        </td>
+
+        <td>
+          {{ element?.leaveTransactionList?.[0]?.endDate | date:'dd MMM yyyy' }}
+        </td>
+
+        <td>
+          {{ element?.leaveTransactionList?.[0]?.statusValue }}
+        </td>
+
+        <td>
+          {{
+            element?.leaveTransactionList?.[0]?.requestType === 'Leave Application'
+              ? 'Leave Request'
+              : 'Cancel Request'
+          }}
+        </td>
+
+        <td>
+          {{ element?.leaveTransactionList?.[0]?.noOfDays }}
+        </td>
+
+        <td>
+
+          {{
+            element?.showReason
+              ? element?.leaveTransactionList?.[0]?.employeeRemarks
+              : (element?.leaveTransactionList?.[0]?.employeeRemarks | slice:0:maxLength)
+          }}
+
+          <span *ngIf="element?.leaveTransactionList?.[0]?.employeeRemarks?.length > maxLength">
+            ...
+          </span>
+
+        </td>
+
+        <td>
+
+          {{
+            element?.showApproverRemarks
+              ? element?.leaveTransactionList?.[0]?.approvalRemarks
+              : (element?.leaveTransactionList?.[0]?.approvalRemarks | slice:0:maxLength)
+          }}
+
+          <span *ngIf="element?.leaveTransactionList?.[0]?.approvalRemarks?.length > maxLength">
+            ...
+          </span>
+
+        </td>
+
+        <td>
+          <button type="button">View</button>
+        </td>
+
+      </tr>
+
+      <tr *ngIf="!leaveList || leaveList.length === 0">
+        <td colspan="10">No data found...</td>
+      </tr>
+
+    </tbody>
+
+  </table>
+
+</div>
+
+
+-->
+
+
+
+<!-- ================= APPLY LEAVE FORM ================= -->
+<div class="apply-leave-container">
+
+  <h2>Apply Leave Back</h2>
+
+  <!-- Employee Name -->
+  <label>Employee Name *</label>
+  <input type="text" placeholder="Employee Name" />
+
+  <!-- Leave Type -->
+  <label>Leave Type *</label>
+  <div>{{ leav?.leaveName }}</div>
+
+  <!-- Comp-Off Date -->
+  <label>Comp-Off Date</label>
+  <div>
+    {{ leav?.dateOfWork | date:'dd MMM yyyy' }}
+  </div>
+
+  <!-- Leave Balance -->
+  <label>Leave Balance (in Days) *</label>
+  <input type="number" placeholder="Leave Balance" />
+
+  <!-- From Date -->
+  <label>From Date *</label>
+  <input type="date" />
+
+  <!-- To Date -->
+  <label>To Date *</label>
+  <input type="date" />
+
+  <!-- Session -->
+  <label>Session *</label>
+  <div class="radio-group">
+
+    <label>
+      <input type="radio" name="session" value="Full Day" />
+      Full Day
+    </label>
+
+    <label>
+      <input type="radio" name="session" value="First Half" />
+      Half Day (First Half)
+    </label>
+
+    <label>
+      <input type="radio" name="session" value="Second Half" />
+      Half Day (Second Half)
+    </label>
+
+  </div>
+
+  <!-- Days of Leave -->
+  <label>Days of Leave *</label>
+  <input type="number" placeholder="Days of leave" />
+
+  <!-- Approver -->
+  <label>Approver *</label>
+  <input type="text" placeholder="Approver" />
+
+  <!-- Contact Address -->
+  <label>Contact Address *</label>
+  <textarea #Address maxlength="500"></textarea>
+
+  <div>
+    {{ Address.value ? Address.value.length : 0 }}/500
+  </div>
+
+  <!-- Contact Number -->
+  <label>Contact Number *</label>
+  <input type="text" placeholder="Contact Number" />
+
+  <!-- CC To -->
+  <label>CC To</label>
+  <input type="text" placeholder="Type min 3 characters" />
+
+  <div *ngFor="let item of ccList">
+    {{ item.fullName }} - {{ item.employeeNo }}
+  </div>
+
+  <!-- Reason -->
+  <label>Reason to Apply Leave *</label>
+  <textarea #Reason maxlength="250"></textarea>
+
+  <div>
+    {{ Reason.value ? Reason.value.length : 0 }}/250
+  </div>
+
+  <!-- Buttons -->
+  <button type="button">Reset</button>
+  <button type="submit">{{ ButtonText || 'Submit' }}</button>
+
+</div>
+
+
+<!-- ================= LEAVE HISTORY ================= -->
+<div class="leave-history">
+
+  <h2>Leave History</h2>
+
+  <button type="button">navigate_before</button>
+
+  <span>{{ leaveList ? leaveList.length : 0 }}</span>
+
+  <button type="button">navigate_next</button>
+
+  <div>
+    Current Page: {{ PageNumber || 1 }}
+  </div>
+
+  <table border="1">
+
+    <thead>
+      <tr>
+        <th>Leave Type</th>
+        <th>Comp-Off Date</th>
+        <th>From Date</th>
+        <th>To Date</th>
+        <th>Status</th>
+        <th>Request Type</th>
+        <th>No. of Days</th>
+        <th>Reason</th>
+        <th>Approver Remarks</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr *ngFor="let element of leaveList">
+
+        <td>{{ element?.leaveName }}</td>
+
+        <td>{{ element?.compOffDate | date:'dd MMM yyyy' }}</td>
+
+        <td>{{ element?.leaveTransactionList?.[0]?.startDate | date:'dd MMM yyyy' }}</td>
+
+        <td>{{ element?.leaveTransactionList?.[0]?.endDate | date:'dd MMM yyyy' }}</td>
+
+        <td>{{ element?.leaveTransactionList?.[0]?.statusValue }}</td>
+
+        <td>
+          {{
+            element?.leaveTransactionList?.[0]?.requestType === 'Leave Application'
+              ? 'Leave Request'
+              : 'Cancel Request'
+          }}
+        </td>
+
+        <td>{{ element?.leaveTransactionList?.[0]?.noOfDays }}</td>
+
+        <td>
+          {{
+            element?.showReason
+              ? element?.leaveTransactionList?.[0]?.employeeRemarks
+              : (element?.leaveTransactionList?.[0]?.employeeRemarks | slice:0:maxLength) + '...'
+          }}
+        </td>
+
+        <td>
+          {{
+            element?.showApproverRemarks
+              ? element?.leaveTransactionList?.[0]?.approvalRemarks
+              : (element?.leaveTransactionList?.[0]?.approvalRemarks | slice:0:maxLength) + '...'
+          }}
+        </td>
+
+        <td>
+          <button type="button">View</button>
+        </td>
+
+      </tr>
+
+      <tr *ngIf="!leaveList || leaveList.length === 0">
+        <td colspan="10">No data found...</td>
+      </tr>
+
+    </tbody>
+
+  </table>
+
+</div>
+
+

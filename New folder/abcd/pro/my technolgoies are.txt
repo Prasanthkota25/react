@@ -1,0 +1,127 @@
+my technolgoies are 
+
+backend  : java (sts)
+frontend : react 
+database : MySQL 
+
+
+
+1:Registration page in that form i have this fields like  (First Name,Last Name,User Name, Password, Phone Number ,Email) nd buttons like (Register,login)
+                                                 and
+in the login page i have the   fields like (User Name, Password) nd buttons like forgot password ,login 
+                                                 and
+in the forgot password i have the   fields like (User Name, new password ,Confirm password nd buttons like login.
+
+
+
+here when ever the user is created  or Register then role column to automatically default to "employee" in MySQL
+
+
+
+
+2:Employee No
+ user ID
+
+Full Name
+
+(user name ) 
+
+Office Email Id
+
+
+BU
+ITS - TMH - Delivery
+
+SBU
+ITS - IMS
+
+BU Head Name
+Jai Gautam Mohan
+
+SBU Head Name
+Jai Gautam Mohan
+
+Reporting Manager
+
+
+Phone Number
+
+Extension Number
+
+Physical Location
+Bangalore - Campus
+
+Designation
+Associate Software  Engineer
+
+Employee Status
+Active
+
+Cubical Number
+
+
+3: home page is common for every user  .nd this navbar nd footer is common for every page like homepage,applyleave page ,leavebalance page, myteamleave page , profile page  
+		nd 
+in navbar the leftside is brnad name like (bizx ) in the right side search placeholder in that serach emply profile ,theme icon in the dropdown 3 options for the theme changes nd account nd dropdown of it in that options like profile,logout
+		nd 
+in the footer   Copyright © 2026 |  All Rights Reserved | Infinite Computer Solutions | Version 1.0.7
+
+
+
+4: in the home content there will be the 3 panel  like (left,center ,right)
+in the left panel i  have the hr details like name  in one box of it  nd also another box i have the name of popular links like corehr,rootz,Holiday Lists,Employee Referral Portal 
+					nd 
+in the center panel ihave one big box in that i have the leave button when ever the user (emply )click on it the rightside palne will appre in the home page 
+					nd 
+in the right side there will optis dropdown for the leave butoon like (applyleave,leavebalance,myteamleave )these are the pages of it  
+
+
+
+
+5: in the page of applyleave page  i have this fields like (Employee Name * as user name ,Leave Type *  there will be the dropdown like(( Privilege Leave,Casual / Sick Leave,LOP,Paternity Leave)) Leave Balance (in Days) * according to the leave types of the Leave Balance will be  nd From Date * nd 
+To Date * nd Days of Leave * nd Approver *(manager) nd Contact Address * nd Contact Number * (phone number )  nd CC To nd Reason to Apply Leave * 
+
+nd there will the buttons like rest nd submit
+ 
+in that form only there will table like Leave History  nd in that 
+i have this fields like this 
+
+Leave Type
+From Date
+To Date
+Status
+Request Type
+No. of Days
+Reason
+Approver Remarks
+Action
+
+
+
+ 6:in the page of  leavebalance i have this fields like select dropdown like year(2025,2026) 
+						nd 
+i have the table of it like leavebalance  i have this fields like
+
+Leave Type	Opening Balance	Earned	Applied	Approved	Cancelled	Available Leave Balance
+
+
+
+
+7: in the page of myteamleave page it have the table like my team leave 
+ i have this fields like
+
+Employee No.
+Employee Name
+Applied On
+Leave Type
+From Date
+To Date
+No. of Days
+Status
+Request Type
+Contact Number
+Reason
+Approver Remarks
+Action
+
+this data will  appear only for the emplys manager like according to the emply manager id nd this page will open by everyone for the emply it will shows like (no data found ) only for managers it apprear the data of there emply who apply the leqave here he can approve or reject of that leave of his teammates

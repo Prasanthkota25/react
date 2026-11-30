@@ -1,0 +1,8 @@
+package com.infinite.bizx.UserRepository;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.infinte.bizx.UserEntity.UserEntity;
+
+public interface UserRepository extends JpaRepository<UserEntity, long> {
+}

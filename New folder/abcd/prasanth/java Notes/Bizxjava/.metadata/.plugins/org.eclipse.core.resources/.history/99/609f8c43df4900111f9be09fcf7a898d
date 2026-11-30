@@ -1,0 +1,54 @@
+package com.infinite.bizx.UserController;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.infinite.bizx.UserEntity.UserEntity;
+import com.infinite.bizx.UserService.UserService;
+
+@CrossOrigin("*")
+@RestController
+@RequestMapping("/users")
+public class UserController {
+
+	@Autowired
+	UserService service;
+//
+//	@PostMapping
+//	public UserEntity createUser(@RequestBody UserEntity user) {
+//		return userService.saveUser(user);
+//	}
+//
+//	// localhost :2121
+//	@GetMapping("/users")
+//	public List<UserEntity> getAllUsers() {
+//		return userService.getAllUsers();
+//	}
+//
+//	@GetMapping("/users/{id}")
+//	public UserEntity getUser(@PathVariable Long id) {
+//		return userService.getUserById(id);
+//	}
+//
+//	@DeleteMapping("/users/{id}")
+//	public String deleteUser(@PathVariable Long id) {
+//		userService.deleteUser(id);
+//		return "User deleted successfully";
+//	}
+
+	@GetMapping("/users")
+	public List<UserEntity> getALLUserEntitys() {
+		List<UserEntity> userentity = service.findAll();
+	}
+
+	@GetMapping("/students")
+	public List<Student> getAllStudents() {
+		List<Student> studetns = repo.findAll();
+		return studetns;
+	}
+}

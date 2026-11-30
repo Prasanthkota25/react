@@ -1,0 +1,10 @@
+package com.sp.RestApi.Userentity;
+
+public class Student {
+
+	private int Rollnumber;
+	private String Name;
+	private float Percentage;
+	private String Branch;
+
+}

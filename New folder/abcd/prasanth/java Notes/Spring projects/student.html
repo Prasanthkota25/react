@@ -1,0 +1,134 @@
+<!--
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Students List</title>
+</head>
+<body>
+
+<h2>Students</h2>
+<div id="students"></div>
+<table border="1">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+    </tr>
+  </thead>
+  <tbody id="studentsTable"></tbody>
+</table>
+
+<script>
+fetch('http://localhost:9090/students')
+  .then(res => res.json())
+  .then(data => {
+    const table = document.getElementById("studentsTable");
+
+    data.forEach(student => {
+      const row = `
+        <tr>
+          <td>${student.id}</td>
+          <td>${student.name}</td>
+        </tr>
+      `;
+      table.innerHTML += row;
+    });
+  });
+</script>
+
+<!--
+<script>
+fetch('http://localhost:9090/students')
+  .then(response => response.json())
+  .then(data => {
+    const container = document.getElementById("students");
+
+    data.forEach(student => {
+      const div = document.createElement("div");
+      div.innerHTML = `
+        <p><b>ID:</b> ${student.id}</p>
+        <p><b>Name:</b> ${student.name}</p>
+        <hr/>
+      `;
+      container.appendChild(div);
+    });
+  })
+  .catch(error => console.error("Error:", error));
+</script>
+
+
+
+</body>
+</html>
+
+-->
+
+
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Student List</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 70%;
+            margin-top: 20px;
+        }
+
+        th,
+        td {
+            border: 1px solid black;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Students Data</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Roll Number</th>
+                <th>Name</th>
+                <th>Percentage</th>
+                <th>Branch</th>
+            </tr>
+        </thead>
+
+        <tbody id="studentTable">
+        </tbody>
+    </table>
+
+    <script>
+        fetch("http://localhost:9090/students")
+            .then(response => response.json())
+            .then(data => {
+                const table = document.getElementById("studentTable");
+
+                data.forEach(student => {
+                    const row = `
+                <tr>
+                    <td>${student.rollnumber}</td>
+                    <td>${student.name}</td>
+                    <td>${student.percentage}</td>
+                    <td>${student.branch}</td>
+                </tr>
+            `;
+                    table.innerHTML += row;
+                });
+            })
+            .catch(error => console.error("Error fetching students:", error));
+    </script>
+
+</body>
+
+</html>

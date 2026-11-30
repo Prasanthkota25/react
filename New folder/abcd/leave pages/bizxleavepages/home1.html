@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="aqua">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>BizX Dashboard</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.5/font/bootstrap-icons.min.css"
+    rel="stylesheet">
+
+  <style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* =========================================
+   ROOT THEME
+========================================= */
+
+:root {
+  --bg: linear-gradient(180deg, #28435d, #5f7f9a);
+  --nav: #13243c;
+  --card: rgba(255, 255, 255, 0.12);
+  --border: rgba(255, 255, 255, 0.15);
+  --text: #ffffff;
+  --tile: #2e466c;
+  --tile-hover: #45618f;
+  --link-bg: rgba(255, 255, 255, 0.12);
+  --shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+}
+
+/* =========================================
+   THEMES
+========================================= */
+
+[data-theme="misty"] {
+  --bg: linear-gradient(180deg, #2f2146, #5f5185);
+  --nav: #241735;
+  --card: rgba(255, 255, 255, 0.10);
+  --tile: #666d8f;
+  --tile-hover: #8088ad;
+  --text: #ffffff;
+  --link-bg: rgba(255, 255, 255, 0.10);
+}
+
+[data-theme="mustang"] {
+  --bg: linear-gradient(180deg, #f4f6fb, #e9edf5);
+  --nav: #6a5acd;
+  --card: #ffffff;
+  --tile: #6a5acd;
+  --tile-hover: #5445bf;
+  --text: #111827;
+  --link-bg: #eef1f7;
+  --border: #dbe2ea;
+}
+
+/* =========================================
+   BODY
+========================================= */
+
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+/* =========================================
+   NAVBAR
+========================================= */
+
+
+        .search-box {
+            width: 220px;
+            border-radius: 6px;
+            font-size: 13px;
+            height: 36px;
+        }
+.navbar {
+  background: var(--nav) !important;
+  padding: 8px 18px;
+  box-shadow: var(--shadow);
+}
+
+.navbar-brand {
+  color: #fff !important;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* =========================================
+   MAIN LAYOUT
+========================================= */
+
+.main-container {
+  padding: 15px;
+}
+
+.dashboard-layout {
+  display: grid;
+  grid-template-columns: 220px 1fr 240px;
+  gap: 15px;
+  align-items: start;
+}
+
+/* =========================================
+   LEFT PANEL (FIXED SPACING)
+========================================= */
+
+.left-panel {
+  width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px; /* increased gap between the two cards */
+}
+
+/* =========================================
+   CARD
+========================================= */
+
+.card-box,
+.right-panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  overflow: hidden;
+  backdrop-filter: blur(4px);
+  box-shadow: var(--shadow);
+}
+
+/* =========================================
+   SECTION TITLE
+========================================= */
+
+.section-title {
+  background: var(--nav);
+  color: #fff;
+  padding: 10px 10px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* =========================================
+   PROFILE
+========================================= */
+
+.profile-content {
+  padding: 5px 10px;
+}
+
+/* =========================================
+   LINKS
+========================================= */
+
+.link-item {
+  background: var(--link-bg);
+  padding: 5px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  cursor: pointer;
+  transition: 0.3s;
+  font-size: 13px;
+}
+
+.link-item:last-child {
+  border-bottom: none;
+}
+
+.link-item:hover {
+  background: #fff;
+  color: #000;
+  transform: translateX(3px);
+}
+
+/* /* =========================================
+   CENTER GRID / TILES
+========================================= */
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 14px;
+}
+
+
+
+    /* FIXED GRID */
+    .home_cont_area {
+      background: rgba(232, 239, 247, 0.35);
+      border: 1px solid #A4B3B6;
+      border-radius: 5px;
+      padding: 16px;
+      min-height: 500px;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(160px, 1fr));
+      gap: 14px;
+    }
+
+    .dashboard-tile {
+      background: var(--tile);
+      min-height: 100px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+      width:100px
+    }
+
+    .dashboard-tile:hover {
+      background: var(--tile-hover);
+      transform: translateY(-4px);
+    }
+
+    .dashboard-tile i {
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+
+/* =========================================
+   RIGHT PANEL
+========================================= */
+
+.right-panel {
+  width: 230px;
+  padding: 10px;
+  display: none;
+}
+
+
+h5, h5 {
+    font-size: 15px;
+}
+/* =========================================
+   OPTION LINKS
+========================================= */
+
+.option-link {
+  display: block;
+  text-decoration: none;
+  background: var(--tile);
+  color: #fff;
+  padding: 5px 10px;
+  margin-bottom: 10px;
+  border-radius: 6px;
+  transition: 0.3s;
+}
+
+.option-link:hover {
+  background: var(--tile-hover);
+  transform: translateX(4px);
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+  background: #111827;
+  color: #fff;
+  text-align: center;
+  padding: 5px 10px;
+  margin-top: 20px;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media(max-width:992px) {
+  .dashboard-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .left-panel,
+  .right-panel {
+    width: 100%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav class="navbar navbar-expand-lg">
+
+    <div class="container-fluid">
+
+      <a class="navbar-brand"  href="home1.html">
+            <img src="Logo-white.png" alt="" width="60" height="25" class="logo">
+       
+      </a>
+
+      <div class="d-flex align-items-center gap-3">
+        
+        <!-- SEARCH -->
+
+        <input class="form-control search-box" type="search" placeholder="Search Employee Profile">
+
+        <!-- THEME -->
+
+        <div class="dropdown">
+
+          <button id="themeButton" class="btn btn-light dropdown-toggle" type="button"
+            data-bs-toggle="dropdown">
+
+            Aqua Theme
+
+          </button>
+
+          <ul class="dropdown-menu dropdown-menu-end">
+
+            <li>
+              <button class="dropdown-item" onclick="setTheme('aqua')">
+                Aqua Theme
+              </button>
+            </li>
+
+            <li>
+              <button class="dropdown-item" onclick="setTheme('misty')">
+                Misty Theme
+              </button>
+            </li>
+
+            <li>
+              <button class="dropdown-item" onclick="setTheme('mustang')">
+                Mustang Theme
+              </button>
+            </li>
+
+          </ul>
+
+        </div>
+
+        <!-- USER -->
+
+        <div class="dropdown">
+
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+
+            <i class="bi bi-person-circle"></i>
+            <span id="usernameDisplay">Account</span>
+
+          </a>
+
+          <ul class="dropdown-menu dropdown-menu-end">
+
+            <li>
+              <a class="dropdown-item" href="profile.html">
+                Profile
+              </a>
+            </li>
+
+            <li>
+              <a class="dropdown-item" href="#" onclick="logout()">
+                Logout
+              </a>
+            </li>
+
+          </ul>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </nav>
+
+  <!-- MAIN -->
+
+  <div class="main-container">
+
+    <div class="dashboard-layout">
+
+      <!-- LEFT PANEL -->
+
+      <div class="left-panel">
+
+        <!-- HR -->
+
+        <div class="card-box">
+
+          <div class="section-title">
+            HR Partner
+          </div>
+
+          <div class="profile-content">
+
+            <p>HR Partner Name :</p>
+
+            <h5 >Shiva Sharma (1029189)</h5>
+
+          </div>
+
+        </div>
+
+        <!-- LINKS -->
+
+        <div class="card-box">
+
+          <div class="section-title">
+            Popular Links
+          </div>
+
+          <div class="link-item">Holiday Lists</div>
+          <div class="link-item">Leave Policy</div>
+          <div class="link-item">Rootz</div>
+          <div class="link-item">Create RIN (BrassRing)</div>
+          <div class="link-item">Create RIN (Zyter Employee)</div>
+          <div class="link-item">Employee Referral Portal</div>
+          <div class="link-item">Employee Referral Process</div>
+
+        </div>
+
+      </div>
+
+      <!-- DASHBOARD -->
+
+    <div class="home_cont_area">
+        <div class="dashboard-grid">
+
+          <div class="dashboard-tile" onclick="toggleRightPanel()">
+             <img src="Leave.png" alt="" class="tile-img">
+            <span>Leave</span>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- RIGHT PANEL -->
+
+      <div id="rightPanel" class="right-panel">
+
+        <h4 class="section-title">Leave </h4>
+
+        <a class="option-link" href="leavepage.html">
+          Apply Leave
+        </a>
+
+        <a class="option-link" href="leavebalance.html">
+          Leave Balance
+        </a>
+
+        <a class="option-link" href="myteamleave.html">
+          My Team Leave
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <div>Version 1.0.7</div>
+
+    <div>
+      Copyright © 2026 |
+      All Rights Reserved |
+      Infinite Computer Solutions
+    </div>
+
+  </footer>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    // =====================
+    // LOGIN CHECK
+    // =====================
+    const username = localStorage.getItem("username");
+
+    if (!username) {
+        window.location.href = "loginpage.html";
+        return;
+    }
+
+    const userDisplay = document.getElementById("usernameDisplay");
+    if (userDisplay) {
+        userDisplay.innerText = username;
+    }
+
+    // =====================
+    // THEME DATA
+    // =====================
+    const themes = {
+        aqua: "Aqua Theme",
+        misty: "Misty Theme",
+        mustang: "Mustang Theme"
+    };
+
+    function applyTheme(theme) {
+        // normalize the key (trim, lowercase) so any saved value works
+        const key = (theme || "aqua").trim().toLowerCase();
+
+        // validate — fall back to aqua if the key is not recognised
+        const validKey = Object.prototype.hasOwnProperty.call(themes, key) ? key : "aqua";
+
+        // apply to DOM
+        document.documentElement.setAttribute("data-theme", validKey);
+        localStorage.setItem("theme", validKey);
+
+        // update the dropdown button text to show the current theme name
+        const btn = document.getElementById("themeButton");
+        if (btn) btn.textContent = themes[validKey];
+
+        // active highlight on the matching dropdown item
+        document.querySelectorAll(".dropdown-item").forEach(el => {
+            el.classList.remove("active-theme");
+        });
+        const activeBtn = document.getElementById("theme-" + validKey);
+        if (activeBtn) activeBtn.classList.add("active-theme");
+    }
+
+    // expose function globally (for onclick in HTML)
+    window.setTheme = applyTheme;
+
+    // =====================
+    // LOAD THEME (DEFAULT = AQUA)
+    // =====================
+    let savedTheme = localStorage.getItem("theme");
+
+    if (!savedTheme) {
+        savedTheme = "aqua";
+        localStorage.setItem("theme", savedTheme);
+    }
+
+    applyTheme(savedTheme);
+
+    // =====================
+    // RIGHT PANEL TOGGLE
+    // =====================
+    window.toggleRightPanel = function () {
+        const panel = document.getElementById("rightPanel");
+        if (!panel) return;
+
+        panel.style.display =
+            panel.style.display === "block" ? "none" : "block";
+    };
+
+    // =====================
+    // LOGOUT
+    // =====================
+    window.logout = function () {
+        localStorage.removeItem("username");
+        window.location.href = "loginpage.html";
+    };
+
+});
+</script>
+
+  <!-- Bootstrap JS -->
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

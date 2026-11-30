@@ -1,0 +1,143 @@
+		Scanner sc = new Scanner(System.in);
+		System.out.println("Enter the number :");
+		int n = sc.nextInt();
+
+		int first = 0;
+		int secound = 1;
+		for (int i = 1; i <= n; i++) {
+			System.out.println(first + "");
+			int temp = first + secound;
+			first = secound;
+			secound = temp;
+
+#fibo...
+//////////////////////////////////////////////////////////////////////////////////////
+
+Scanner sc = new Scanner(System.in);
+		System.out.println("Enter the number :");
+		int n = sc.nextInt();
+
+		boolean isprime = true;
+
+		if (n <= 1) {
+			isprime = false;
+		} else {
+			for (int i = 2; i < n; i++) {
+				if (n % i == 0) {
+					isprime = false;
+				}
+			}
+		}
+		if (isprime) {
+			System.out.println(n + " is prime number");
+		} else {
+			System.out.println(n + " is not a prime number ");
+		}
+
+
+# prime number......
+///////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+		Scanner sc = new Scanner(System.in);
+		System.out.println("Enter the number :");
+		String s = sc.next();
+		String rev = "";
+		for (int i = s.length() - 1; i >= 0; i--) {
+			rev += s.charAt(i);
+		}
+		if (s.equals(rev)) {
+			System.out.println("is palindrome");
+		} else {
+			System.out.println("is not a palindrome ");
+		}
+
+#palindrome..................
+///////////////////////////////////////////////////////////////////////////////////////////////////////
+
+Scanner sc = new Scanner(System.in);
+		System.out.println("Enter the number A :");
+		int a = sc.nextInt();
+		System.out.println("Enter the number B :");
+		int b = sc.nextInt();
+
+		a = a + b;
+		b = a - b;
+		a = a - b;
+		System.out.println("A : " + a);
+		System.out.println("B : " + b);
+
+#swaping number...................
+/////////////////////////////////////////////////////////////////////////////////////////////////////
+Scanner sc = new Scanner(System.in);
+		System.out.println("Enter the number :");
+		int n = sc.nextInt();
+		long Factorial = 1;
+		for (int i = 1; i <= n; i++) {
+			Factorial = Factorial * i;
+		}
+		System.out.println(n + " Factorial number is :" + Factorial);
+
+
+#Factorial number  ................
+////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+Scanner sc = new Scanner(System.in);
+		System.out.println("Enter the number :");
+		int n = sc.nextInt();
+		int sum = 0;
+		int temp = n;
+		while (temp > 0) {
+			int digit = temp % 10;
+			sum += (digit * digit * digit);
+			temp /= 10;
+		}
+		if (sum == n) {
+			System.out.println("Amstrong number ");
+		} else {
+			System.out.println("not a Amstrong number ");
+		}
+
+
+#Amstrong number.....
+////////////////////////////////////////////////////////////////////////////////////////////
+
+
+Scanner sc = new Scanner(System.in);
+		System.out.println("Enter the number :");
+		int n = sc.nextInt();
+		int reversed = 0;
+		int temp = n;
+		while (temp != 0) {
+			int digit = temp % 10;
+			reversed = reversed * 10 + digit;
+			temp /= 10;
+		}
+		System.out.println("Reveresd : " + reversed);
+#reversed number ..................
+///////////////////////////////////////////////////////////////////////////////////////////
+
+
+
+
+		Scanner sc = new Scanner(System.in);
+		System.out.println("Enter the Number :");
+		String n = sc.next();
+		for (int i = n.length() - 1; i >= 0; i--) {
+			System.out.println(n.charAt(i));
+		}
+
+#reversed number of Printing Digits and separating Digits.....
+/////////////////////////////////////////////////////////////////////////////////////////
+
+Scanner sc = new Scanner(System.in);
+		System.out.println("Enter the Number :");
+		String n = sc.next();
+		for (int i = 0; i < n.length(); i++) {
+			System.out.println(n.charAt(i));
+		}
+
+
+#Printing Digits and separating Digits.....
+//////////////////////////////////////////////////////////////////////////////////////

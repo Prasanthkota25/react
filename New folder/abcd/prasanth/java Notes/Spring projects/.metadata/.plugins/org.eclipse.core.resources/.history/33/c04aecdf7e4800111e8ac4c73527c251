@@ -1,0 +1,5 @@
+package com.sp.RestApi.Userrespiratory;
+
+public interface Studentrespiratory extends to JPA {
+
+}

@@ -1,0 +1,560 @@
+
+
+    <script>
+
+        const defaultBalances = {
+            privilege: 10,
+            sick: 5,
+            compOff: 4
+        };
+
+        let balances = {};
+        let currentUser = null;
+        let selectedCC = [];
+
+        /* ======================
+           STORAGE KEYS
+        ====================== */
+        function balanceKey(user) {
+            return `leave_balances_${user}`;
+        }
+
+        function historyKey(user) {
+            return `leave_history_${user}`;
+        }
+
+        /* ======================
+           LOAD USER (REFRESH SAFE)
+        ====================== */
+        async function loadUser() {
+
+            const username = localStorage.getItem("username");
+
+            if (!username) {
+                alert("Login required");
+                window.location.href = "loginpage.html";
+                return;
+            }
+
+            const res = await fetch(`http://localhost:2121/users/username/${username}`);
+            const user = await res.json();
+
+            currentUser = user;
+
+            document.getElementById("fullName").value =
+                (user.firstname || "") + " " + (user.lastname || "");
+
+            loadBalances();
+            renderHistory();
+        }
+
+        /* ======================
+           BALANCES PER USER
+        ====================== */
+        function loadBalances() {
+
+            const key = balanceKey(currentUser.username);
+
+            const stored = localStorage.getItem(key);
+
+            balances = stored
+                ? JSON.parse(stored)
+                : structuredClone(defaultBalances);
+
+            saveBalances();
+            updateLeaveBalance();
+        }
+
+        function saveBalances() {
+            localStorage.setItem(
+                balanceKey(currentUser.username),
+                JSON.stringify(balances)
+            );
+        }
+
+        /* ======================
+           HISTORY PER USER
+        ====================== */
+        function loadHistory() {
+            return JSON.parse(
+                localStorage.getItem(historyKey(currentUser.username))
+            ) || [];
+        }
+
+        function saveHistory(data) {
+            localStorage.setItem(
+                historyKey(currentUser.username),
+                JSON.stringify(data)
+            );
+        }
+
+        /* ======================
+           LEAVE BALANCE DISPLAY
+        ====================== */
+        function updateLeaveBalance() {
+
+            const type = document.getElementById("leaveType").value;
+            const out = document.getElementById("leaveBalance");
+
+            if (type === "Privilege") out.value = balances.privilege;
+            else if (type === "Sick") out.value = balances.sick;
+            else if (type === "Comp-Off Leave") out.value = balances.compOff;
+            else if (type === "LOP") out.value = "Unlimited";
+            else out.value = "0";
+        }
+
+        /* ======================
+           CALCULATE DAYS (FIXED)
+        ====================== */
+        function calcDays() {
+
+            const s = document.getElementById("startDate").value;
+            const e = document.getElementById("endDate").value;
+            const session = document.getElementById("session");
+            const out = document.getElementById("noOfDays");
+
+            if (!s || !e) return;
+
+            let start = new Date(s);
+            let end = new Date(e);
+
+            if (start > end) {
+                alert("Invalid date range");
+                return;
+            }
+
+            let days = 0;
+            let cur = new Date(start);
+
+            while (cur <= end) {
+                let d = cur.getDay();
+                if (d !== 0 && d !== 6) days++;
+                cur.setDate(cur.getDate() + 1);
+            }
+
+            if (days === 1) {
+                session.disabled = false;
+
+                if (session.value === "firstHalf" ||
+                    session.value === "secondHalf") {
+                    days = 0.5;
+                }
+            } else {
+                session.disabled = true;
+                session.value = "full";
+            }
+
+            out.value = days;
+        }
+
+        /* ======================
+           RESET (FIXED USER ISSUE)
+        ====================== */
+        function resetForm() {
+
+            document.getElementById("leaveEntryForm").reset();
+
+            selectedCC = [];
+            document.getElementById("chipContainer").innerHTML = "";
+            document.getElementById("charCount").innerText = "0/250";
+
+            document.getElementById("noOfDays").value = "";
+            document.getElementById("leaveBalance").value = "0";
+            document.getElementById("session").disabled = true;
+
+            // 🔥 IMPORTANT FIX: restore correct logged-in user
+            if (currentUser) {
+                document.getElementById("fullName").value =
+                    (currentUser.firstname || "") + " " + (currentUser.lastname || "");
+            }
+
+            updateLeaveBalance();
+        }
+
+        /* ======================
+           APPLY LEAVE (FIXED)
+        ====================== */
+        document.getElementById("leaveEntryForm").onsubmit = function (e) {
+
+            e.preventDefault();
+
+            if (!currentUser) return alert("User not loaded");
+
+            const leaveType = document.getElementById("leaveType").value;
+            const fromDate = document.getElementById("startDate").value;
+            const toDate = document.getElementById("endDate").value;
+            const session = document.getElementById("session").value;
+            const noOfDays = parseFloat(document.getElementById("noOfDays").value);
+            const reason = document.getElementById("reasonArea").value.trim();
+
+            if (!leaveType || !fromDate || !toDate || !reason)
+                return alert("Fill all fields");
+
+            if (leaveType === "Privilege" && noOfDays > balances.privilege)
+                return alert("No Privilege balance");
+
+            if (leaveType === "Sick" && noOfDays > balances.sick)
+                return alert("No Sick balance");
+
+            if (leaveType === "Comp-Off Leave" && noOfDays > balances.compOff)
+                return alert("No CompOff balance");
+
+            // deduct balance
+            if (leaveType === "Privilege") balances.privilege -= noOfDays;
+            if (leaveType === "Sick") balances.sick -= noOfDays;
+            if (leaveType === "Comp-Off Leave") balances.compOff -= noOfDays;
+
+            saveBalances();
+
+            const leave = {
+                employeeName: document.getElementById("fullName").value,
+                username: currentUser.username,
+                leaveType,
+                fromDate,
+                toDate,
+                sessionDisplay: session,
+                noOfDays,
+                reason,
+                status: "Pending"
+            };
+
+            const history = loadHistory();
+            history.unshift(leave);
+
+            saveHistory(history);
+
+            renderHistory();
+
+            alert("Leave Applied Successfully!");
+            resetForm();
+        };
+
+        /* ======================
+           RENDER HISTORY (USER ONLY)
+        ====================== */
+        function renderHistory() {
+
+            const table = document.getElementById("historyBody");
+            table.innerHTML = "";
+
+            const data = loadHistory();
+
+            data.forEach((item, i) => {
+
+                const row = document.createElement("tr");
+
+                row.innerHTML = `
+            <td>${item.employeeName}</td>
+            <td>${item.leaveType}</td>
+            <td>${item.fromDate}</td>
+            <td>${item.toDate}</td>
+            <td>${item.sessionDisplay}</td>
+            <td>${item.noOfDays}</td>
+            <td>${item.reason}</td>
+            <td>${item.status}</td>
+            <td>
+                <i class="fa-solid fa-trash" onclick="deleteRow(${i})"></i>
+            </td>
+        `;
+
+                table.appendChild(row);
+            });
+        }
+
+        /* ======================
+           DELETE (FIXED PER USER)
+        ====================== */
+        function deleteRow(index) {
+
+            let data = loadHistory();
+            const item = data[index];
+
+            if (item.leaveType === "Privilege") balances.privilege += item.noOfDays;
+            if (item.leaveType === "Sick") balances.sick += item.noOfDays;
+            if (item.leaveType === "Comp-Off Leave") balances.compOff += item.noOfDays;
+
+            saveBalances();
+
+            data.splice(index, 1);
+            saveHistory(data);
+
+            renderHistory();
+            updateLeaveBalance();
+
+            alert("Deleted Successfully");
+        }
+
+        /* ======================
+           INIT (REFRESH SAFE)
+        ====================== */
+        window.onload = async function () {
+            await loadUser();
+        };
+
+
+
+
+
+
+        //themes 
+        function setTheme(theme) {
+            document.documentElement.setAttribute("data-theme", theme);
+            localStorage.setItem("theme", theme);
+        }
+
+        window.onload = function () {
+            const saved = localStorage.getItem("theme");
+            if (saved) {
+                document.documentElement.setAttribute("data-theme", saved);
+            }
+        };
+    </script>
+leave page -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+<script>
+
+const defaultBalances = {
+    privilege: 10,
+    sick: 5
+};
+
+let currentUser = null;
+
+/* =========================
+   STORAGE KEYS
+========================= */
+
+function balanceKey(user) {
+    return `leave_balances_${user}`;
+}
+
+function historyKey(user) {
+    return `leave_history_${user}`;
+}
+
+/* =========================
+   LOAD USER
+========================= */
+
+async function loadUser() {
+
+    const username = localStorage.getItem("username");
+
+    if (!username) {
+        alert("Login required");
+        window.location.href = "loginpage.html";
+        return;
+    }
+
+    try {
+
+        const res = await fetch(
+            `http://localhost:/users/username/${username}`
+        );
+
+        const user = await res.json();
+
+        currentUser = user;
+
+        calculateSummary();
+
+    } catch (err) {
+
+        console.error(err);
+        alert("Failed to load user");
+
+    }
+}
+
+/* =========================
+   GET BALANCES
+========================= */
+
+function getBalances() {
+
+    if (!currentUser)
+        return structuredClone(defaultBalances);
+
+    const stored = localStorage.getItem(
+        balanceKey(currentUser.username)
+    );
+
+    return stored
+        ? JSON.parse(stored)
+        : structuredClone(defaultBalances);
+}
+
+/* =========================
+   GET HISTORY
+========================= */
+
+function getHistory() {
+
+    if (!currentUser) return [];
+
+    return JSON.parse(
+        localStorage.getItem(
+            historyKey(currentUser.username)
+        )
+    ) || [];
+}
+
+/* =========================
+   CALCULATE SUMMARY
+========================= */
+
+function calculateSummary() {
+
+    const selectedYear = parseInt(
+        document.getElementById("yearSelect").value
+    );
+
+    const balances = getBalances();
+    const history = getHistory();
+
+    let applied = {
+        privilege: 0,
+        sick: 0
+    };
+
+    let approved = {
+        privilege: 0,
+        sick: 0
+    };
+
+    let cancelled = {
+        privilege: 0,
+        sick: 0
+    };
+
+    history.forEach(item => {
+
+        const itemYear = item.fromDate
+            ? new Date(item.fromDate).getFullYear()
+            : null;
+
+        if (selectedYear && itemYear !== selectedYear)
+            return;
+
+        /* =====================
+           PRIVILEGE
+        ===================== */
+
+        if (item.leaveType === "Privilege") {
+
+            applied.privilege++;
+
+            if (item.status === "Approved") {
+                approved.privilege++;
+            }
+
+            else if (item.status === "Cancelled") {
+                cancelled.privilege++;
+            }
+        }
+
+        /* =====================
+           SICK
+        ===================== */
+
+        else if (item.leaveType === "Sick") {
+
+            applied.sick++;
+
+            if (item.status === "Approved") {
+                approved.sick++;
+            }
+
+            else if (item.status === "Cancelled") {
+                cancelled.sick++;
+            }
+        }
+
+    });
+
+    renderTable(
+        balances,
+        applied,
+        approved,
+        cancelled
+    );
+}
+
+/* =========================
+   RENDER TABLE
+========================= */
+
+function renderTable(
+    balances,
+    applied,
+    approved,
+    cancelled
+) {
+
+    document.getElementById("balanceTable").innerHTML = `
+
+        <tr>
+            <td>Privilege Leave</td>
+            <td>10</td>
+            <td>0</td>
+            <td>${applied.privilege}</td>
+            <td>${approved.privilege}</td>
+            <td>${cancelled.privilege}</td>
+            <td>${balances.privilege}</td>
+        </tr>
+
+        <tr>
+            <td>Sick Leave</td>
+            <td>5</td>
+            <td>0</td>
+            <td>${applied.sick}</td>
+            <td>${approved.sick}</td>
+            <td>${cancelled.sick}</td>
+            <td>${balances.sick}</td>
+        </tr>
+
+    `;
+}
+
+/* =========================
+   PAGE LOAD
+========================= */
+
+window.onload = async function () {
+
+    await loadUser();
+
+};
+
+
+
+
+
+
+
+        function setTheme(theme) {
+            document.documentElement.setAttribute("data-theme", theme);
+            localStorage.setItem("theme", theme);
+        }
+
+        window.onload = function () {
+            const saved = localStorage.getItem("theme");
+            if (saved) {
+                document.documentElement.setAttribute("data-theme", saved);
+            }
+        };
+</script>
+
+leave Balance ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+

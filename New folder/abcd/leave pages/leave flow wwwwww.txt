@@ -1,0 +1,1184 @@
+import { useState, useEffect } from 'react';
+import Layout from '../components/Layout';
+import API from '../api/api';
+import '../styles/leave.css';
+
+function MyTeamLeave() {
+  const [leaves, setLeaves] = useState([]);
+  const [filtered, setFiltered] = useState([]);
+  const [statusFilter, setStatusFilter] = useState('');
+  const [search, setSearch] = useState('');
+  const [isManager, setIsManager] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize, setPageSize] = useState(100);
+
+  useEffect(() => {
+    const username = localStorage.getItem('username');
+    if (!username) {
+      setLoading(false);
+      return;
+    }
+
+    const fetchData = async () => {
+      try {
+        const userResponse = await API.get(`/users/username/${username}`);
+        const user = userResponse.data;
+
+        if (!user) {
+          setLoading(false);
+          return;
+        }
+
+        if (user.role && user.role.trim().toUpperCase() === 'MANAGER') {
+          setIsManager(true);
+          const leaveResponse = await API.get(`/leave/team/${user.id}`);
+          const sortedLeaves = (leaveResponse.data || []).sort((a, b) => b.id - a.id);
+          setLeaves(sortedLeaves);
+          setFiltered(sortedLeaves);
+        } else {
+          setLeaves([]);
+          setFiltered([]);
+          setIsManager(false);
+        }
+      } catch (error) {
+        console.error('Error loading team leaves', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchData();
+  }, []);
+
+  useEffect(() => {
+    let data = [...leaves];
+
+    if (statusFilter) {
+      data = data.filter((leave) => leave.status === statusFilter);
+    }
+
+    if (search.trim().length >= 3) {
+      const q = search.toLowerCase();
+      data = data.filter(
+        (leave) =>
+          String(leave.userId ?? '').toLowerCase().includes(q) ||
+          leave.leaveType?.toLowerCase().includes(q) ||
+          leave.reason?.toLowerCase().includes(q)
+      );
+    }
+
+    setFiltered(data);
+    setCurrentPage(1);
+  }, [statusFilter, search, leaves]);
+
+  const handleApprove = async (id) => {
+    if (!window.confirm('Approve this leave?')) return;
+
+    try {
+      await API.put(`/leave/approve/${id}`);
+      setLeaves((prev) =>
+        prev.map((leave) =>
+          leave.id === id ? { ...leave, status: 'APPROVED' } : leave
+        )
+      );
+    } catch (error) {
+      console.error(error);
+      alert('Failed to approve leave');
+    }
+  };
+
+  const handleReject = async (id) => {
+    if (!window.confirm('Reject this leave?')) return;
+
+    try {
+      await API.put(`/leave/reject/${id}`);
+      setLeaves((prev) =>
+        prev.map((leave) =>
+          leave.id === id ? { ...leave, status: 'REJECTED' } : leave
+        )
+      );
+    } catch (error) {
+      console.error(error);
+      alert('Failed to reject leave');
+    }
+  };
+
+  const formatDate = (value) => {
+    if (!value) return '-';
+    return value.split('T')[0];
+  };
+
+  const getStatusClass = (status) => {
+    if (status === 'APPROVED') return 'status-approved';
+    if (status === 'REJECTED') return 'status-rejected';
+    if (status === 'CANCELLED') return 'status-cancelled';
+    return 'status-pending';
+  };
+
+  return (
+    <Layout>
+      <div className="container-fluid projectAccounting leave-page">
+        <div className="leave-card">
+
+          <h2 className="page-title">My Team Leave</h2>
+          {/* 
+          <div className="tableListViewHeader myteam-toolbar">
+            <div className="toolbar-left LftPaginationArea">
+              <button type="button" className="paginator-btn" aria-label="Previous page">
+                <i className="bi bi-chevron-left"></i>
+              </button>
+              <select
+                className="form-select"
+                value={pageSize}
+                onChange={(e) => setPageSize(Number(e.target.value))}
+                style={{ width: '70px' }}
+              >
+                <option value={10}>10</option>
+                <option value={25}>25</option>
+                <option value={50}>50</option>
+                <option value={100}>100</option>
+              </select>
+              <button type="button" className="paginator-btn" aria-label="Next page">
+                <i className="bi bi-chevron-right"></i>
+              </button>
+            
+              <div className="toolbar-center page-indicator">
+  Current Page: {currentPage}
+</div>
+            </div>
+
+            <div className="toolbar-right RitFilterArea">
+              <select
+                className="form-select status-select"
+                value={statusFilter}
+                onChange={(e) => setStatusFilter(e.target.value)}
+              >
+                <option value="">Select Status</option>
+                <option value="PENDING">Pending</option>
+                <option value="APPROVED">Approved</option>
+                <option value="REJECTED">Rejected</option>
+                <option value="CANCELLED">Cancelled</option>
+              </select>
+
+              <input
+                type="text"
+                className="form-control search-input"
+                placeholder="Type min 3 characters"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+              />
+
+              <button type="button" className="toolbar-icon-btn" title="Search">
+                <i className="bi bi-search"></i>
+              </button>
+              <button type="button" className="toolbar-icon-btn" title="Export">
+                <i className="bi bi-file-earmark-excel"></i>
+              </button>
+            </div>
+          </div> */}
+<div className="tableListViewHeader myteam-toolbar">
+
+  {/* LEFT */}
+  <div className="toolbar-left">
+    <button className="paginator-btn">
+      <i className="bi bi-chevron-left"></i>
+    </button>
+
+    <select
+      className="form-select page-size-dropdown"
+      value={pageSize}
+      onChange={(e) => setPageSize(Number(e.target.value))}
+    >
+      <option value={10}>10</option>
+      <option value={25}>25</option>
+      <option value={50}>50</option>
+      <option value={100}>100</option>
+    </select>
+
+    <button className="paginator-btn">
+      <i className="bi bi-chevron-right"></i>
+    </button>
+
+    {/* ✅ PAGE TEXT IS NEXT TO DROPDOWN */}
+    <span className="page-indicator-box">
+      Current Page: {currentPage}
+    </span>
+  </div>
+
+  {/* RIGHT */}
+  <div className="toolbar-right">
+    <select
+      className="form-select status-select"
+      value={statusFilter}
+      onChange={(e) => setStatusFilter(e.target.value)}
+    >
+      <option value="">Select Status</option>
+      <option value="PENDING">Pending</option>
+      <option value="APPROVED">Approved</option>
+      <option value="REJECTED">Rejected</option>
+      <option value="CANCELLED">Cancelled</option>
+    </select>
+
+    <input
+      type="text"
+      className="form-control search-input"
+      placeholder="Type min 3 characters"
+      value={search}
+      onChange={(e) => setSearch(e.target.value)}
+    />
+
+    <button className="toolbar-icon-btn">
+      <i className="bi bi-search"></i>
+    </button>
+
+    <button className="toolbar-icon-btn">
+      <i className="bi bi-x"></i>
+    </button>
+  </div>
+
+</div>
+
+          <div className="table-responsive">
+            <table className="table custom-table bizx-table">
+              <thead>
+                <tr>
+                  <th>Employee No.</th>
+                  <th>Employee Name</th>
+                  <th>Applied On</th>
+                  <th>Leave Type</th>
+                  <th>From Date</th>
+                  <th>To Date</th>
+                  <th>No. of Days</th>
+                  <th>Status</th>
+                  <th>Request Type</th>
+                  <th>Contact Number</th>
+                  <th>Reason</th>
+                  <th>Approver Remarks</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                {loading ? (
+                  <tr>
+                    <td colSpan="13" className="text-center">Loading...</td>
+                  </tr>
+                ) : filtered.length === 0 ? (
+                  <tr>
+                    <td colSpan="13" className="no-data">No data found...</td>
+                  </tr>
+                ) : (
+                  filtered.map((item) => (
+                    <tr key={item.id}>
+                      <td>{item.userId || '-'}</td>
+                      <td>{item.employeeName || item.username || '-'}</td>
+                      <td>{formatDate(item.appliedOn)}</td>
+                      <td>{item.leaveType}</td>
+                      <td>{formatDate(item.fromDate)}</td>
+                      <td>{formatDate(item.toDate)}</td>
+                      <td>{item.days}</td>
+                      <td>
+                        <span className={getStatusClass(item.status)}>
+                          {item.status}
+                        </span>
+                      </td>
+                      <td>{item.dayType || 'FULL'}</td>
+                      <td>{item.contactNumber || item.phone || '-'}</td>
+                      <td>{item.reason || '-'}</td>
+                      <td>{item.approverRemarks || '-'}</td>
+                      <td>
+                        {item.status === 'PENDING' && isManager ? (
+                          <div className="d-flex gap-1 justify-content-center">
+                            <button
+                              type="button"
+                              className="btn btn-sm btn-success"
+                              onClick={() => handleApprove(item.id)}
+                            >
+                              Approve
+                            </button>
+                            <button
+                              type="button"
+                              className="btn btn-sm btn-danger"
+                              onClick={() => handleReject(item.id)}
+                            >
+                              Reject
+                            </button>
+                          </div>
+                        ) : (
+                          '-'
+                        )}
+                      </td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+      </div>
+    </Layout>
+  );
+}
+
+export default MyTeamLeave;
+
+nd 
+ import { useState, useEffect } from 'react';
+import Layout from '../components/Layout';
+import API from '../api/api';
+import '../styles/leave.css';
+import { DEFAULT_BALANCES } from '../config/leaveConfig';
+import { FaUndo, FaPaperPlane } from "react-icons/fa";
+
+
+
+
+// ── Calculate working days skipping Sat & Sun ──────────────
+function calculateDays(from, to, session) {
+  if (!from || !to) return 0;
+
+  const start = new Date(from);
+  const end = new Date(to);
+
+  if (isNaN(start.getTime()) || isNaN(end.getTime())) return 0;
+  if (start > end) return 0;
+
+  let count = 0;
+  let cur = new Date(start);
+
+  while (cur <= end) {
+    const d = cur.getDay();
+    if (d !== 0 && d !== 6) count++; // skip Sunday(0) and Saturday(6)
+    cur.setDate(cur.getDate() + 1);
+  }
+
+  // ✅ Half day only when exactly 1 working day selected
+  if (count === 1 && (session === 'FIRST_HALF' || session === 'SECOND_HALF')) {
+    return 0.5;
+  }
+
+  return count;
+}
+
+function ApplyLeave() {
+  const [leaveType, setLeaveType] = useState('');
+  const [history, setHistory] = useState([]);
+  const [days, setDays] = useState(0);
+
+
+  const [form, setForm] = useState({
+    fromDate: '',
+    toDate: '',
+    address: '',
+    reason: '',
+    session: 'FULL',
+  });
+
+  const [user, setUser] = useState({
+    username: '',
+    manager: '',
+    phone: '',
+  });
+
+  const leaveTypes = Object.keys(DEFAULT_BALANCES);
+
+  // ── Load user + balances + history on mount ───────────────
+
+
+  useEffect(() => {
+    const username = localStorage.getItem('username');
+    if (!username) return;
+
+    const fetchData = async () => {
+      try {
+        const userRes = await API.get(`/users/username/${username}`);
+        const histRes = await API.get(`/leave/my/${username}`);
+
+        setUser(userRes.data);
+        // const historyData = histRes.data || [];
+        // setHistory(historyData);
+
+
+        const historyData = (histRes.data || []).sort(
+          (a, b) => b.id - a.id
+        );
+
+        setHistory(historyData);
+
+
+      } catch (err) {
+        console.error(err);
+      }
+    };
+
+    fetchData();
+  }, []);
+
+
+  // Helper to count working days
+  const getWorkingDaysCount = (from, to) => {
+    if (!from || !to) return 0;
+
+    const start = new Date(from);
+    const end = new Date(to);
+
+    if (start > end) return 0;
+
+    let count = 0;
+    let current = new Date(start);
+
+    while (current <= end) {
+      const day = current.getDay();
+
+      if (day !== 0 && day !== 6) {
+        count++;
+      }
+
+      current.setDate(current.getDate() + 1);
+    }
+
+    return count;
+  };
+
+
+  const getUsedLeaves = (type) => {
+    if (!type) return 0;
+
+    return history
+      .filter(l =>
+        l.leaveType === type &&
+      (l.status === 'APPROVED')
+
+      )
+      .reduce((sum, l) => sum + Number(l.days || 0), 0);
+  };
+  // Session enabled only for one working day
+  const isSingleWorkingDay =
+    getWorkingDaysCount(
+      form.fromDate,
+      form.toDate
+    ) === 1;
+
+  // Recalculate leave days
+  useEffect(() => {
+
+    const calculatedDays = calculateDays(
+      form.fromDate,
+      form.toDate,
+      form.session
+    );
+
+    setDays(calculatedDays);
+
+    const workingDays = getWorkingDaysCount(
+      form.fromDate,
+      form.toDate
+    );
+
+    // Reset session only if leave spans multiple working days
+    if (
+      workingDays !== 1 &&
+      form.session !== 'FULL'
+    ) {
+      setForm(prev => ({
+        ...prev,
+        session: 'FULL'
+      }));
+    }
+
+  }, [
+    form.fromDate,
+    form.toDate,
+    form.session
+  ]);
+
+
+  // ── Get leave balance to display ──────────────────────────
+  const getLeaveBalance = () => {
+    if (!leaveType) return 0;
+
+    const opening = DEFAULT_BALANCES[leaveType] ?? 0;
+
+    if (opening === 999) return Infinity;
+
+    return Math.max(0, opening - getUsedLeaves(leaveType));
+  };
+
+  // ── Submit ─────────────────────────────────────────────────
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    if (!leaveType || !form.fromDate || !form.toDate || !form.reason) {
+      alert('Please fill all required fields');
+      return;
+    }
+
+    // ❌ Prevent duplicate leave for same date range
+    const isDuplicate = history.some(item =>
+      item.leaveType === leaveType &&
+      item.fromDate === form.fromDate &&
+      item.toDate === form.toDate &&
+      ['PENDING', 'APPROVED'].includes(item.status)
+    );
+
+    if (isDuplicate) {
+      alert('You already applied leave for the same date range.');
+      return;
+    }
+
+    if (days === 0) {
+      alert('Selected dates fall on a weekend. Please choose working days.');
+      return;
+    }
+
+
+    const currentBal =
+      DEFAULT_BALANCES[leaveType] === 999
+        ? Infinity
+        : Math.max(0, DEFAULT_BALANCES[leaveType] - getUsedLeaves(leaveType));
+
+    if (leaveType !== 'LOP' && days > currentBal) {
+      alert(`Insufficient ${leaveType} balance. Available: ${currentBal}`);
+      return;
+    }
+
+    const confirmApply = window.confirm("Are you sure you want to apply leave?");
+
+    if (!confirmApply) return;
+
+
+    const isOverlap = history.some(item => {
+
+      if (!['PENDING', 'APPROVED'].includes(item.status)) {
+        return false;
+      }
+
+      if (!item.fromDate || !item.toDate) return false;
+
+      const existingStart = new Date(item.fromDate);
+      const existingEnd = new Date(item.toDate);
+      const newStart = new Date(form.fromDate);
+      const newEnd = new Date(form.toDate);
+
+      return (
+        item.leaveType === leaveType &&
+        newStart <= existingEnd &&
+        newEnd >= existingStart
+      );
+    });
+
+
+
+
+    if (isOverlap) {
+      alert('You already have a PENDING/APPROVED leave in this date range.');
+      return;
+    }
+
+
+    try {
+      await API.post('/leave/apply', {
+        username: user.username,
+        leaveType,
+        fromDate: form.fromDate,
+        toDate: form.toDate,
+        reason: form.reason,
+        dayType: form.session,
+      });
+
+
+
+      alert('Leave Applied Successfully');
+
+      setLeaveType('');
+      setForm({
+        fromDate: '',
+        toDate: '',
+        address: '',
+        reason: '',
+        session: 'FULL'
+      });
+      setDays(0);
+
+
+      // const res = await API.get(`/leave/my/${user.username}`);
+      // setHistory(res.data || []);
+
+      const res = await API.get(`/leave/my/${user.username}`);
+
+      const sortedHistory = (res.data || []).sort(
+        (a, b) => b.id - a.id
+      );
+
+      setHistory(sortedHistory);
+
+    } catch (err) {
+      console.error(err);
+      alert('Failed to apply leave');
+    }
+  };
+
+  // ── Reset ──────────────────────────────────────────────────
+  const handleReset = () => {
+    setLeaveType('');
+    setForm({ fromDate: '', toDate: '', address: '', reason: '', session: 'FULL' });
+    setDays(0);
+  };
+
+const handleCancel = async (id) => {
+  if (!window.confirm('Request leave cancellation?')) return;
+
+  try {
+    await API.put(`/leave/request-cancel/${id}`);
+
+    setHistory(prev =>
+      prev.map(item =>
+        item.id === id
+          ? {
+              ...item,
+              status: 'CANCEL_REQUESTED',
+              approverRemarks: 'Cancellation Requested'
+            }
+          : item
+      )
+    );
+
+    alert('Cancellation Request Sent');
+
+  } catch (err) {
+    console.error(err);
+    alert('Failed to request cancellation');
+  }
+};
+  const formatDate = (value) => {
+    if (!value) return '-';
+    return value.split('T')[0];
+  };
+
+  return (
+    <Layout>
+      <div className="container-fluid projectAccounting leave-page">
+        <div className="leave-card">
+
+          <div className="page-header">
+            <h2>Apply Leave</h2>
+            <button type="button" className="back-btn" onClick={() => window.history.back()}>
+              <i className="bi bi-chevron-double-left"></i> Back
+            </button>
+          </div>
+
+          <form onSubmit={handleSubmit} className="form cust-from">
+            <div className="row">
+
+              <div className="col-md-3 mb-3">
+                <label className="form-label">Employee Name <span className="required">*</span></label>
+                <input
+                  type="text"
+                  className="form-control"
+                  value={user.username}
+                  readOnly
+                />
+              </div>
+
+              <div className="col-md-3 mb-3">
+                <label className="form-label">Leave Type <span className="required">*</span></label>
+                <select
+                  className="form-select"
+                  value={leaveType}
+                  onChange={(e) => setLeaveType(e.target.value)}
+                  required
+                >
+                  <option value="">Select Leave Type</option>
+                  {leaveTypes.map((l) => (
+                    <option key={l} value={l}>{l}</option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="col-md-3 mb-3">
+                <label className="form-label">Leave Balance (in Days)</label>
+                <input
+                  type="text"
+                  className="form-control"
+                  value={getLeaveBalance()}
+                  readOnly
+                />
+              </div>
+
+              <div className="col-md-3 mb-3">
+                <label className="form-label">From Date <span className="required">*</span></label>
+                <input
+                  type="date"
+                  className="form-control"
+                  value={form.fromDate}
+                  onChange={(e) => setForm({ ...form, fromDate: e.target.value })}
+                  required
+                />
+              </div>
+
+              <div className="col-md-3 mb-3">
+                <label className="form-label">To Date <span className="required">*</span></label>
+                <input
+                  type="date"
+                  className="form-control"
+                  value={form.toDate}
+                  onChange={(e) => setForm({ ...form, toDate: e.target.value })}
+                  required
+                />
+              </div>
+
+              {/* ✅ Session — only enabled when exactly 1 working day */}
+              <div className="col-md-3 mb-3">
+                <label className="form-label">
+                  Session
+                  {!isSingleWorkingDay && form.fromDate && form.toDate && (
+                    <small className="text-muted ms-2">(only for single day)</small>
+                  )}
+                </label>
+                <select
+                  className="form-select"
+                  value={form.session}
+                  disabled={!isSingleWorkingDay}
+                  onChange={(e) =>
+                    setForm({
+                      ...form,
+                      session: e.target.value
+                    })
+                  }
+                >
+                  <option value="FULL">Full Day</option>
+
+                  {isSingleWorkingDay && (
+                    <>
+                      <option value="FIRST_HALF">First Half</option>
+                      <option value="SECOND_HALF">Second Half</option>
+                    </>
+                  )}
+                </select>
+              </div>
+
+              {/* ✅ Days — shows 0 with warning if only weekends selected */}
+              <div className="col-md-3 mb-3">
+                <label className="form-label">Days of Leave <span className="required">*</span></label>
+                <input
+                  type="number"
+                  className="form-control"
+                  value={days}
+                  readOnly
+                />
+                {days === 0 && form.fromDate && form.toDate && (
+                  <small className="text-danger">
+                    Selected dates are weekends/holidays
+                  </small>
+                )}
+              </div>
+
+              <div className="col-md-3 mb-3">
+                <label className="form-label">Approver <span className="required">*</span></label>
+                <input
+                  type="text"
+                  className="form-control"
+                  value={user.manager}
+                  readOnly
+                />
+              </div>
+
+              <div className="col-md-3 mb-3">
+                <label className="form-label">Contact Address <span className="required">*</span></label>
+                <textarea
+                  className="form-control"
+                  rows="2"
+                  maxLength={500}
+                  value={form.address}
+                  onChange={(e) => setForm({ ...form, address: e.target.value })}
+                />
+                <div className="char-count">
+                  <span className="max-label">Max 500 characters</span>
+                  {form.address.length}/500
+                </div>
+              </div>
+
+              <div className="col-md-3 mb-3">
+                <label className="form-label">Contact Number <span className="required">*</span></label>
+                <input
+                  type="tel"
+                  className="form-control"
+                  value={user.phone}
+                  readOnly
+                />
+              </div>
+
+              <div className="col-md-3 mb-3">
+                <label className="form-label">CC To</label>
+                <div className="search-box-area">
+                  <input
+                    type="text"
+                    className="form-control"
+                    placeholder="Type min 3 characters"
+                  />
+                  <i className="bi bi-search"></i>
+                </div>
+              </div>
+
+              <div className="col-md-3 mb-3">
+                <label className="form-label">Reason to Apply Leave <span className="required">*</span></label>
+                <textarea
+                  className="form-control"
+                  rows="2"
+                  value={form.reason}
+                  onChange={(e) => setForm({ ...form, reason: e.target.value })}
+                  maxLength={250}
+                  required
+                />
+                <div className="char-count">
+                  <span className="max-label">Max 250 characters</span>
+                  {form.reason.length}/250
+                </div>
+              </div>
+
+            </div>
+
+            <div className="btn-area">
+              <button
+                type="button"
+                className="reset-btn"
+                onClick={handleReset}
+              >
+                <FaUndo className="btn-icon" />
+                Reset
+              </button>
+
+              <button
+                type="submit"
+                className="submit-btn"
+              >
+                <FaPaperPlane className="btn-icon" />
+                Submit
+              </button>
+            </div>
+          </form>
+
+          <div className="history-title">
+            <i className="bi bi-calendar3"></i>
+            Leave History
+          </div>
+
+          <div className="applyLeavePaginator">
+            <div className="toolbar-left">
+              <button type="button" className="paginator-btn" aria-label="Previous page">
+                <i className="bi bi-chevron-left"></i>
+              </button>
+              <select className="form-select" defaultValue="100" style={{ width: '70px' }}>
+                <option value="10">10</option>
+                <option value="25">25</option>
+                <option value="50">50</option>
+                <option value="100">100</option>
+              </select>
+              <button type="button" className="paginator-btn" aria-label="Next page">
+                <i className="bi bi-chevron-right"></i>
+              </button>
+              <span className="page-indicator">Current Page: 1</span>
+            </div>
+          </div>
+
+          <div className="table-responsive">
+            <table className="table custom-table bizx-table">
+
+              <thead>
+                <tr>
+                  <th>Leave Type</th>
+                  <th>From Date</th>
+                  <th>To Date</th>
+                  <th>Status</th>
+                  <th>Request Type</th>
+                  <th>No. of Days</th>
+                  <th>Reason</th>
+                  <th>Approver Remarks</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+
+              <tbody>
+
+                {history.length === 0 ? (
+                  <tr>
+                    <td colSpan="9" className="text-center no-data">
+                      No data found...
+                    </td>
+                  </tr>
+                ) : (
+                  history.map((item) => (
+                    <tr key={item.id}>
+
+                      <td>{item.leaveType}</td>
+
+                      <td>{formatDate(item.fromDate)}</td>
+
+                      <td>{formatDate(item.toDate)}</td>
+
+                      <td>
+                        <span className={
+                          item.status === 'APPROVED' ? 'status-approved'
+                            : item.status === 'REJECTED' ? 'status-rejected'
+                              : item.status === 'CANCELLED' ? 'status-cancelled'
+                                : 'status-pending'
+                        }>
+                          {item.status}
+                        </span>
+                      </td>
+
+                      <td>{item.dayType || 'FULL'}</td>
+
+                      <td>{item.days}</td>
+
+                      <td>
+                        {item.reason}
+                        {item.reason && (
+                          <i className="bi bi-info-circle info-icon ms-1" title={item.reason}></i>
+                        )}
+                      </td>
+
+                      <td>
+                        {item.approverRemarks || '-'}
+                      </td>
+
+                      <td>
+                        {item.status === 'APPROVED' ? (
+                          <button
+                            type="button"
+                            className="action-cancel-btn"
+                            onClick={() => handleCancel(item.id)}
+                            title="Cancel leave"
+                          >
+                            <i className="bi bi-x-circle"></i>
+                          </button>
+                        ) : (
+                          '-'
+                        )}
+                      </td>
+
+                    </tr>
+                  ))
+                )}
+
+              </tbody>
+
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+    </Layout>
+  );
+}
+
+export default ApplyLeave;
+nd 
+import { useState, useEffect } from 'react';
+import Layout from '../components/Layout';
+import API from '../api/api';
+import '../styles/leave.css';
+import { DEFAULT_BALANCES } from '../config/leaveConfig';
+
+function LeaveBalance() {
+  const [year, setYear] = useState(String(new Date().getFullYear()));
+  const [history, setHistory] = useState([]);
+
+  useEffect(() => {
+    const username = localStorage.getItem('username');
+    if (!username) return;
+
+    const fetchHistory = async () => {
+      try {
+        const { data } = await API.get(`/leave/my/${username}`);
+        setHistory(data || []);
+      } catch (err) {
+        console.error(err);
+      }
+    };
+
+    fetchHistory();
+  }, []);
+
+  const getStats = (leaveType) => {
+    const filtered = (history || []).filter((l) => {
+      if (!l.fromDate) return false;
+      const leaveYear = new Date(l.fromDate).getFullYear();
+      return l.leaveType === leaveType && String(leaveYear) === String(year);
+    });
+
+    const getDays = (l) => Number(l.days || 0);
+
+    const approved = filtered
+      .filter((l) => l.status === 'APPROVED')
+      .reduce((sum, l) => sum + getDays(l), 0);
+
+    const applied = filtered
+      .filter((l) => ['PENDING', 'APPROVED'].includes(l.status))
+      .reduce((sum, l) => sum + getDays(l), 0);
+
+    const cancelled = filtered
+      .filter((l) => l.status === 'CANCELLED')
+      .reduce((sum, l) => sum + getDays(l), 0);
+
+    const opening = DEFAULT_BALANCES?.[leaveType] ?? 0;
+    const earned = opening;
+    const available =
+      leaveType === 'LOP' ? '∞' : Math.max(0, opening - approved);
+
+    return { opening, earned, applied, approved, cancelled, available };
+  };
+
+  const leaveTypes = Object.keys(DEFAULT_BALANCES);
+
+  return (
+    <Layout>
+      <div className="container-fluid projectAccounting leave-page">
+        <div className="leave-card">
+
+          <h2 className="page-title">Leave Balance Summary</h2>
+
+          <div className="year-select">
+            <label>Select Year</label>
+            <select
+              className="form-select year-dropdown"
+              value={year}
+              onChange={(e) => setYear(e.target.value)}
+            >
+              {[2026, 2025, 2024].map((y) => (
+                <option key={y} value={String(y)}>
+                  {y}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="table-responsive">
+            <table className="table custom-table leave-balance-table bizx-table">
+              <thead>
+                <tr>
+                  <th>Leave Type</th>
+                  <th>Opening Balance</th>
+                  <th>Earned</th>
+                  <th>Applied</th>
+                  <th>Approved</th>
+                  <th>Cancelled</th>
+                  <th>Available Leave Balance</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                {leaveTypes.map((type) => {
+                  const { opening, earned, applied, approved, cancelled, available } =
+                    getStats(type);
+
+                  return (
+                    <tr key={type}>
+                      <td><span className="leave-type-link">{type}</span></td>
+                      <td>{opening}</td>
+                      <td><span className="earned-value">{earned}</span></td>
+                      <td>{applied}</td>
+                      <td>{approved}</td>
+                      <td>{cancelled}</td>
+                      <td><strong>{available}</strong></td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+      </div>
+    </Layout>
+  );
+}
+
+export default LeaveBalance;
+
+give me correlty what i have to change nd where 
+give me correclty 
+according to this filow 
+BIXZ Leave Management Process Flow 
+
+Process Flow 
+
+ 
+Employee Applies for Leave 
+        | 
+        v 
+Manager Reviews Request 
+   /                             \ 
+Approve                 Reject 
+   |                                 | 
+Leave Approved    Leave Rejected 
+   |  
+Leave Balance Debited 
+   
+
+ 
+Employee Requests Cancellation? 
+      /        \ 
+    No         Yes 
+    |           | 
+   End    Cancellation Request Raised 
+                  | 
+            Manager Reviews 
+              /                   \ 
+          Approve       Reject 
+              |                       | 
+   Leave Cancelled   Leave Remains Approved 
+   Leave Balance     No Change in Balance 
+   Credited Back 
+              | 
+             End 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+Process Description 
+
+Process Step 
+
+Description 
+
+Apply Leave 
+
+Employee submits a leave request to the reporting manager. 
+
+Approve Leave 
+
+Manager approves the leave request and leave balance is deducted. 
+
+Reject Leave 
+
+Manager rejects the leave request and no leave balance is deducted. 
+
+Cancel Leave 
+
+Employee raises a leave cancellation request if leave is no longer required. 
+
+Cancel Approval 
+
+Manager approves the cancellation request and deducted leave balance is credited back. 
+
+Cancel Rejection 
+
+Manager rejects the cancellation request and the leave remains approved. 
+
+Business Rules 
+
+1. Leave balance is deducted only after manager approval. 
+2. Employees can request cancellation only for approved leave. 
+3. Leave balance is credited back only when the manager approves the cancellation request. 
+4. If the cancellation request is rejected, the leave remains approved and the leave balance remains deducted. 
+

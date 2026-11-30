@@ -1,0 +1,292 @@
+Here’s a **solid, practical set of Java interview questions** tailored for freshers and junior developers. I’ve grouped them into **coding**, **theory**, **differences**, and **frequently asked topics** so you can prepare comprehensively.
+
+---
+
+## 🧑‍💻 Coding Questions
+These test problem-solving and Java fundamentals:
+- Write a program to reverse a string without using `StringBuilder` or `StringBuffer`.
+- Find the factorial of a number using recursion and iteration.
+- Check if a given string is a palindrome.
+- Print Fibonacci series up to `n` terms.
+- Find the largest and smallest numbers in an array.
+- Write a program to remove duplicates from an array.
+- Implement binary search and linear search.
+- Count the number of vowels and consonants in a string.
+- Write a program to check if a number is prime.
+- Implement a simple `HashMap` using arrays.
+
+---
+
+## 📘 Theory Questions
+These test your understanding of Java concepts:
+- What are the main features of Java?
+- Explain JVM, JRE, and JDK.
+- What is the difference between `==` and `.equals()` in Java?
+- What are access modifiers in Java?
+- Explain the concept of OOP: Encapsulation, Inheritance, Polymorphism, Abstraction.
+- What is the difference between `final`, `finally`, and `finalize`?
+- What is garbage collection in Java?
+- Explain the difference between `throw` and `throws`.
+- What is the difference between `ArrayList` and `LinkedList`?
+- What are checked and unchecked exceptions?
+
+---
+
+## ⚖️ Differences Questions
+These are very common in interviews:
+- Difference between `String`, `StringBuilder`, and `StringBuffer`.
+- Difference between `HashMap` and `Hashtable`.
+- Difference between `ArrayList` and `Vector`.
+- Difference between `Abstract class` and `Interface`.
+- Difference between `==` and `.equals()`.
+- Difference between `Overloading` and `Overriding`.
+- Difference between `static` methods and instance methods.
+- Difference between `process` and `thread`.
+- Difference between `Collection` and `Collections`.
+
+---
+
+## 🔑 Frequently Asked Topics
+These are hot favorites for freshers:
+- Java memory model (stack vs heap).
+- Pass by value vs pass by reference in Java.
+- How `HashMap` works internally (hashing, buckets).
+- Multithreading basics: `Thread` class vs `Runnable` interface.
+- Synchronization and `volatile` keyword.
+- Difference between `compile-time` and `runtime` polymorphism.
+- Why Java is platform-independent.
+- Explain `default` methods in interfaces (Java 8+).
+- Lambda expressions and functional interfaces.
+- Streams API basics.
+
+---
+
+✅ **Tip for preparation**: Don’t just memorize answers. Practice writing small code snippets, and be ready to explain *why* something works the way it does. Interviewers often dig deeper once you answer the basics.
+
+Would you like me to also create a **mock interview sheet** with sample answers and coding solutions, so you can practice in a Q&A format?
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+
+
+
+
+
+
+
+
+
+
+
+
+Here’s a **solid, practical, interview-ready set of Java questions** tailored for **freshers / junior developers**. I’ve grouped them the way interviewers usually think: **coding + core theory + differences + frequently asked topics**—with just enough depth to prepare you for real interviews.
+
+---
+
+# 🔹 1. Coding Questions (Very Common)
+
+These are the kinds of problems you’ll almost certainly face:
+
+### Basic Level
+
+* Reverse a string (with and without using built-in methods)
+* Check if a string is a palindrome
+* Find the largest and smallest number in an array
+* Count frequency of characters in a string
+* Swap two numbers without using a third variable
+* Find factorial (iterative & recursive)
+* Generate Fibonacci series
+
+### Intermediate Level
+
+* Remove duplicates from an array
+* Sort an array without using built-in sort
+* Find second largest number in an array
+* Check if two strings are anagrams
+* Find missing number in an array (1 to N)
+* Move all zeros to the end of array
+* Find duplicate elements in an array
+
+### Java-Specific Coding
+
+* Write a program using **Streams API**
+* Convert List to Map
+* Count words in a sentence using `HashMap`
+* Implement custom comparator for sorting objects
+* Create an immutable class
+
+👉 Tip: Interviewers care more about **clean logic + edge cases** than fancy syntax.
+
+---
+
+# 🔹 2. Core Java Theory Questions
+
+### OOP Concepts (VERY IMPORTANT)
+
+* What are the 4 pillars of OOP?
+
+  * Encapsulation
+  * Inheritance
+  * Polymorphism
+  * Abstraction
+* Real-life examples of each
+* Difference between abstraction and encapsulation
+
+### JVM, JDK, JRE
+
+* What is JVM?
+* How Java is platform independent?
+* Difference between JDK, JRE, JVM
+
+### Memory Management
+
+* Stack vs Heap memory
+* What is Garbage Collection?
+* Can we force garbage collection?
+
+### Strings
+
+* Difference between `String`, `StringBuilder`, `StringBuffer`
+* Why is `String` immutable?
+* String pool concept
+
+### Exception Handling
+
+* Checked vs Unchecked exceptions
+* Difference between `throw` and `throws`
+* Final vs finally vs finalize
+
+---
+
+# 🔹 3. Collections Framework (Very Frequently Asked)
+
+* Difference between `ArrayList` and `LinkedList`
+* Difference between `HashMap` and `HashSet`
+* What is `HashMap` internal working?
+* What is load factor and capacity?
+* Difference between `HashMap` and `Hashtable`
+* What is `ConcurrentHashMap`?
+* Fail-fast vs fail-safe iterators
+
+---
+
+# 🔹 4. Multithreading & Concurrency
+
+* What is a thread?
+* Difference between `Thread` and `Runnable`
+* What is synchronization?
+* What is deadlock?
+* What is `volatile` keyword?
+* Difference between `sleep()` and `wait()`
+* What is thread lifecycle?
+
+---
+
+# 🔹 5. Important “Difference Between” Questions
+
+Interviewers LOVE these:
+
+* `==` vs `.equals()`
+* `ArrayList` vs `LinkedList`
+* `HashMap` vs `TreeMap`
+* `Abstract class` vs `Interface`
+* `String` vs `StringBuilder`
+* `final`, `finally`, `finalize`
+* Method overloading vs overriding
+* Compile-time vs runtime polymorphism
+
+👉 Be ready with **2–3 clear points + example**.
+
+---
+
+# 🔹 6. Java 8+ Questions (Must Know)
+
+* What is **Lambda expression**?
+* What is **Functional Interface**?
+* What is **Streams API**?
+* Difference between `map()` and `flatMap()`
+* What is `Optional`?
+* What are default methods in interfaces?
+
+---
+
+# 🔹 7. Scenario-Based Questions (Very Important)
+
+These test real understanding:
+
+* Why `HashMap` allows one null key but `Hashtable` doesn’t?
+* What happens if you override `equals()` but not `hashCode()`?
+* Why is `String` immutable?
+* How does Java handle memory leaks?
+* Can we override static methods?
+* What happens if `main()` is not static?
+
+---
+
+# 🔹 8. Practical / Real-World Questions
+
+* How would you design a login system?
+* How do you handle exceptions in a real project?
+* How do you optimize performance?
+* What is logging and why is it used?
+* Have you used collections in your project? Explain.
+
+---
+
+# 🔹 9. Mini Coding Tasks (Often Asked Live)
+
+* Write code on paper / whiteboard:
+
+  * Reverse words in a sentence
+  * Find first non-repeated character
+  * Count vowels and consonants
+  * Implement simple calculator
+  * Validate parentheses using stack
+
+---
+
+# 🔹 10. Quick Rapid-Fire (HR + Tech Mix)
+
+* Why Java?
+* What are your strengths in coding?
+* Difference between C++ and Java
+* What happens during compilation?
+* What is classloader?
+
+---
+
+# 🔥 How to Prepare Smartly
+
+Instead of memorizing everything:
+
+* Focus on **Collections + OOP + Strings + Multithreading**
+* Practice **10–15 coding problems deeply**
+* Be ready to **explain your code clearly**
+* Practice writing code **without IDE**
+
+---
+
+If you want, I can:
+
+* Give **answers for each question**
+* Conduct a **mock Java interview**
+* Provide a **30-day preparation roadmap**
+* Share **top company-specific Java questions (TCS, Infosys, etc.)**
+
+Just tell me 👍
+
+

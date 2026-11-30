@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>BizX Dashboard</title>
+
+<!-- ✅ Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- ✅ Custom CSS -->
+<style>
+
+body{
+    background: linear-gradient(#2e4a5f, #6f8ea3);
+    font-family: Arial, sans-serif;
+    color: #fff;
+}
+
+/* HEADER */
+.topbar{
+    background: #1c2a3b;
+    height: 70px;
+    display:flex;
+    justify-content: space-between;
+    align-items:center;
+    padding: 0 25px;
+}
+
+.logo{
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.search-box input{
+    background: transparent;
+    border:1px solid #ccc;
+    color:#fff;
+    padding:6px 10px;
+    width:250px;
+}
+
+.search-box input::placeholder{
+    color:#ccc;
+}
+
+/* SIDE CARDS */
+.card-custom{
+    background: rgba(255,255,255,0.15);
+    border: none;
+    margin-bottom:20px;
+}
+
+.card-header-custom{
+    background:#1c2a3b;
+    padding:10px;
+    font-size:18px;
+}
+
+.list-group-item{
+    background: rgba(255,255,255,0.2);
+    border:none;
+    border-bottom:1px solid rgba(255,255,255,0.2);
+    color:#fff;
+}
+
+/* GRID */
+.grid-container{
+    background: rgba(255,255,255,0.2);
+    padding:10px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap:4px;
+}
+
+.tile{
+    background:#344e6d;
+    border:1px solid rgba(255,255,255,0.5);
+    height:120px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    font-size:14px;
+    text-align:center;
+    cursor:pointer;
+}
+
+.tile:hover{
+    background:#4c6b8a;
+}
+
+/* RIGHT PANEL BUTTONS */
+.btn-custom{
+    background:#a6becd;
+    border:none;
+    width:100%;
+    margin-bottom:10px;
+    color:#000;
+}
+
+.btn-custom:hover{
+    background:#c0d4df;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- ✅ HEADER -->
+<div class="topbar">
+    <div class="logo">BizX</div>
+
+    <div class="search-box">
+        <input type="text" placeholder="Search Employee Profile">
+    </div>
+
+    <div>Kota Janaki Naga Prasanth</div>
+</div>
+
+<!-- ✅ MAIN -->
+<div class="container-fluid mt-3">
+<div class="row">
+
+    <!-- ✅ LEFT -->
+    <div class="col-md-2">
+
+        <div class="card card-custom">
+            <div class="card-header-custom">HR Partner</div>
+            <div class="p-3">
+                <p>HR Partner Name :</p>
+                <strong>Shiva Sharma (1029189)</strong>
+            </div>
+        </div>
+
+        <div class="card card-custom">
+            <div class="card-header-custom">Popular Links</div>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item">Holiday Lists</li>
+                <li class="list-group-item">Leave Policy</li>
+                <li class="list-group-item">Rootz</li>
+                <li class="list-group-item">Create RIN (BrassRing)</li>
+                <li class="list-group-item">Employee Referral Portal</li>
+                <li class="list-group-item">Employee Referral Process</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <!-- ✅ CENTER GRID -->
+    <div class="col-md-8">
+
+        <div class="grid-container">
+            <div class="grid">
+
+                <div class="tile">Asset Management</div>
+                <div class="tile">ELM</div>
+                <div class="tile">Brand Vault</div>
+                <div class="tile">Core HR</div>
+                <div class="tile">Covid Vaccination</div>
+                <div class="tile">Expense</div>
+
+                <div class="tile">Incident Management</div>
+                <div class="tile">Infinite Horizons</div>
+                <div class="tile">Information Security</div>
+                <div class="tile">Leave</div>
+                <div class="tile">MIS</div>
+                <div class="tile">Procurement</div>
+
+                <div class="tile">Project</div>
+                <div class="tile">Recruitment</div>
+                <div class="tile">Skill Pack</div>
+                <div class="tile">Rootz</div>
+                <div class="tile">Timesheet</div>
+                <div class="tile">Travel</div>
+
+                <div class="tile">Visa</div>
+                <div class="tile">Service Management</div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ✅ RIGHT -->
+    <div class="col-md-2">
+
+        <div class="card card-custom">
+            <div class="card-header-custom">Incident Management</div>
+            <div class="p-3">
+                <button class="btn btn-custom">Raise Incident</button>
+                <button class="btn btn-custom">My Incidents</button>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+</div>
+
+</body>
+</html>

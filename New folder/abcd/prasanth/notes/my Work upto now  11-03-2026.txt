@@ -1,0 +1,22 @@
+Hotel menu  with css nd html 
+
+registration , forgot password, login page with html nd css 
+
+resume with html 
+
+some tasks done in the BET team with  html nd css    
+
+A Hotel page with the menu nd cart details  done with the html ,css and js(javascript).
+
+A project of the Rock ,paper nd scissors  game done with the js  nd html 
+
+Apple web store   done with the Angular project
+ 
+web Hospital Portal  done with the Angular project
+ 
+in java done some tasks on the conditional statements in java ND  also  OOPs concepts problems
+ 
+i have done the small project of the  registration ,forgot password, login page   forms with the STS project  of java  nd MySql.
+ 
+present  learning  the advance topics of  java now  
+ 

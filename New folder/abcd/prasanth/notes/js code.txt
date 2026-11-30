@@ -1,0 +1,2209 @@
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import '../styles/home.css';
+
+
+function DashboardCards() {
+
+    const navigate = useNavigate();
+
+    const [selectedMenu, setSelectedMenu] = useState(null);
+
+    /* =========================================
+       MENU DATA
+    ========================================= */
+    
+    const menuOptions = {
+
+        Leave: [
+            { label: 'Apply Leave', path: '/applyleave' },
+            { label: 'Leave Balance', path: '/leavebalance' },
+            { label: 'My Team Leave', path: '/myteamleave' }
+        ],
+
+        'Service Management': [
+            { label: 'Raise Service Request', path: '/raiseservicerequest' },
+            { label: 'My Service Request', path: '/myservicerequest' },
+            { label: 'Pending Service Request', path: '/pendingservicerequest' }
+        ],
+
+        'Incident Management': [
+            { label: 'Raise Incident', path: '/raiseincident' },
+            { label: 'My Incidents', path: '/myincidents' }
+        ],
+
+        ELM: [
+            { label: 'Initiate Resignation', path: '/initiateresignation' },
+            { label: 'Approve Resignation', path: '/approveresignation' },
+            { label: 'Revoke Resignation Approval', path: '/revokeresignation' },
+            { label: 'My Team Project', path: '/myteamproject' },
+            { label: 'Pending Manager Approval', path: '/pendingmanagerapproval' },
+            { label: 'Movement Approval', path: '/movementapproval' }
+        ],
+
+        Timesheet: [
+            { label: 'My Timesheet', path: '/mytimesheet' },
+            { label: 'My Team Timesheet', path: '/myteamtimesheet' }
+        ],
+
+        'Core HR': [
+            { label: 'Employee Dashboard', path: '/employeedashboard' }
+        ],
+
+
+        'Asset Management': [
+            { label: 'My Asset', path: '/myasset' }
+        ],
+
+        Travel: [
+            { label: 'Travel Request', path: '/travelrequest' },
+            { label: 'Pending Request', path: '/pendingrequest' },
+            { label: 'My Travel Request', path: '/mytravelrequest' }
+        ],
+
+        Rootz: [
+            { label: 'My Rootz', path: '/myrootz' }
+        ],
+
+        'Skill Pack': [
+            { label: 'My Team Skills', path: '/myteamskills' },
+            { label: 'Update Skills', path: '/updateskills' },
+            { label: 'Upload Resume', path: '/uploadresume' }
+        ],
+
+        Recruitment: [
+            { label: 'My Pending Feedback', path: '/mypendingfeedback' }
+        ],
+
+        Visa: [
+            { label: 'Visa Request', path: '/visarequest' },
+            { label: 'Pending Visa', path: '/pendingvisa' },
+            { label: 'My Visa List', path: '/myvisalist' }
+        ],
+
+        Project: [
+            { label: 'Movement Approval', path: '/movementapproval' },
+            { label: 'My Project Approval', path: '/myprojectapproval' },
+            { label: 'Pending Bulk Movement List', path: '/pendingbulkmovementlist' },
+            { label: 'Pending Project Requests', path: '/pendingprojectrequests' }
+        ],
+
+        'Information Security': [
+            {
+                label: 'Security Awareness & Training',
+                path: '/securityawarenesstraining'
+            }
+        ],
+
+        MIS: [
+            { label: 'MIS View', path: '/misview' }
+        ],
+
+        Procurement: [
+            {
+                label: 'Purchase Request for Approvals',
+                path: '/purchaserequestforapprovals'
+            }
+        ],
+
+
+
+        Expense: [
+            { label: 'Create Expense', path: '/createexpense' },
+            { label: 'My Expense', path: '/myexpense' },
+            { label: 'Pending Expenses', path: '/pendingexpenses' }
+        ],
+
+        'Covid Vaccination': [
+            { label: 'Covid Vaccination', path: '/covidvaccination' }
+        ]
+
+
+    };
+
+
+    const menuIcons = {
+    Leave: '/Leave.png',
+    Timesheet: '/timesheet.png',
+    ELM: '/ELM.png',
+    Travel: '/Travel.png',
+    'Core HR': '/Core HR.png',
+    'Asset Management': '/Asset Management.png',
+    'Service Management': '/Service Management.png',
+    'Incident Management': '/Incident Management.png',
+    Expense: '/Expense.png',
+    Recruitment: '/Recruitment.png',
+    Visa: '/Visa.png',
+    Project: '/Project.png',
+    Rootz: '/Rootz.png',
+    MIS: '/MIS.png',
+    Procurement: '/Procurement.png',
+    'Skill Pack': '/Skill Pack.png',
+    'Information Security': '/Information Security.png',
+    'Covid Vaccination': '/Covid Vaccination.png'
+};
+
+    /* =========================================
+       TILE LIST
+       data-tile value MUST match home.css
+       Aqua color rules exactly
+    ========================================= */
+
+    const tiles = [
+        { key: 'asset-management', label: 'Asset Management', src: '/Asset Management.png', menu: 'Asset Management' },
+        { key: 'elm', label: 'ELM', src: '/ELM.png', menu: 'ELM' },
+        {
+            key: 'brand-vault',
+            label: 'Brand Vault',
+            src: '/Brand Vault.png',
+            externalLink: 'https://infics.sharepoint.com/sites/BrandVault/SitePages/Home.aspx'
+        },
+        { key: 'core-hr', label: 'Core HR', src: '/Core HR.png', menu: 'Core HR' },
+        { key: 'covid-vaccination', label: 'Covid Vaccination', src: '/Covid Vaccination.png', menu: 'Covid Vaccination' },
+        { key: 'expense', label: 'Expense', src: '/Expense.png', menu: 'Expense' },
+        { key: 'incident-management', label: 'Incident Management', src: '/Incident Management.png', menu: 'Incident Management' },
+
+        {
+            key: 'infinite-horizons',
+            label: 'Infinite Horizons',
+            src: '/Infinite Horizons.png',
+            externalLink: 'https://bizx.infinite.com/infinitehorizons/dashboard'
+        },
+        { key: 'information-security', label: 'Information Security', src: '/Information Security.png', menu: 'Information Security' },
+
+
+        { key: 'leave', label: 'Leave', src: '/Leave.png', menu: 'Leave' },
+        { key: 'mis', label: 'MIS', src: '/MIS.png', menu: 'MIS' },
+        { key: 'procurement', label: 'Procurement', src: '/Procurement.png', menu: 'Procurement' },
+        { key: 'project', label: 'Project', src: '/Project.png', menu: 'Project' },
+        { key: 'recruitment', label: 'Recruitment', src: '/Recruitment.png', menu: 'Recruitment' },
+        { key: 'skill-pack', label: 'Skill Pack', src: '/Skill Pack.png', menu: 'Skill Pack' },
+        { key: 'rootz', label: 'Rootz', src: '/Rootz.png', menu: 'Rootz' },
+
+        { key: 'timesheet', label: 'Timesheet', src: '/timesheet.png', menu: 'Timesheet' },
+        { key: 'travel', label: 'Travel', src: '/Travel.png', menu: 'Travel' },
+
+        { key: 'visa', label: 'Visa', src: '/Visa.png', menu: 'Visa' },
+
+        { key: 'service-management', label: 'Service Management', src: '/Service Management.png', menu: 'Service Management' },
+
+
+    ];
+
+    /* =========================================
+       OPEN / CLOSE PANEL
+    ========================================= */
+
+    const openPanel = (menuName) => {
+        /* clicking same tile closes panel */
+        setSelectedMenu(prev => prev === menuName ? null : menuName);
+    };
+
+    return (
+
+        <div className="main-container">
+
+            <div className={`dashboard-layout ${selectedMenu ? 'panel-open' : ''}`}>
+
+                {/* =========================================
+                    LEFT PANEL
+                ========================================= */}
+
+                <div className="left-panel">
+
+                    {/* HR PARTNER
+                    <div className="card-box">
+                        <div className="section-title">HR Partner</div>
+                        <div className="profile-content">
+                            <p>HR Partner Name :</p>
+                            <h5>Shiva Sharma (1029189)</h5>
+                        </div>
+                    </div> */}
+
+                    {/* HR Partner Title */}
+<div className="card-box hr-partner-title">
+    <div className="section-title">HR Partner</div>
+</div>
+
+{/* HR Partner Content */}
+<div className="card-box hr-partner-content">
+    <div className="profile-content">
+        <p>HR Partner Name :</p>
+        <h5>Shiva Sharma (1029189)</h5>
+    </div>
+</div>
+
+                    {/* POPULAR LINKS */}
+                    {/* <div className="card-box">
+                        <div className="section-title">Popular Links</div>
+                        <div className="link-item">Holiday Lists</div>
+                        <div className="link-item">Leave Policy</div>
+                        <div className="link-item">Rootz</div>
+                        <div className="link-item">Create RIN (BrassRing)</div>
+                        <div className="link-item">Create RIN (Zyter Employee)</div>
+                        <div className="link-item">Employee Referral Portal</div>
+                        <div className="link-item">Employee Referral Process</div>
+                    </div> */}
+
+
+                    {/* Popular Links Title */}
+                    <div className="card-box popular-links-title">
+                        <div className="section-title">Popular Links</div>
+                    </div>
+
+                    {/* Popular Links List */}
+                    <div className="card-box popular-links-list">
+                        <div className="link-item">Holiday Lists</div>
+                        <div className="link-item">Leave Policy</div>
+                        <div className="link-item">Rootz</div>
+                        <div className="link-item">Create RIN (BrassRing)</div>
+                        <div className="link-item">Create RIN (Zyter Employee)</div>
+                        <div className="link-item">Employee Referral Portal</div>
+                        <div className="link-item">Employee Referral Process</div>
+                    </div>
+
+
+                </div>
+
+                {/* =========================================
+                    CENTER AREA
+                ========================================= */}
+
+                <div className="home_cont_area">
+                    <div className="dashboard-grid">
+
+                        {tiles.map((tile) => (
+
+                            <div
+                                key={tile.key}
+
+                                className={`dashboard-tile ${selectedMenu === tile.menu
+                                    ? 'active-tile'
+                                    : ''
+                                    }`}
+
+                                data-tile={tile.key}
+
+                                onClick={() => {
+
+                                    /* =========================================
+                                       OPEN EXTERNAL LINKS
+                                    ========================================= */
+
+                                    if (tile.externalLink) {
+
+                                        window.open(
+                                            tile.externalLink,
+                                            '_blank'
+                                        );
+
+                                        return;
+                                    }
+
+                                    /* =========================================
+                                       OPEN RIGHT PANEL
+                                    ========================================= */
+
+                                    openPanel(tile.menu);
+
+                                }}
+                            >
+
+                                <img
+                                    src={tile.src}
+                                    alt={tile.label}
+                                    className="tile-img"
+                                />
+
+                                <span>{tile.label}</span>
+
+                            </div>
+
+                        ))}
+                    </div>
+                </div>
+
+                {/* =========================================
+                    RIGHT PANEL
+                ========================================= */}
+
+                <div className={`right-panel ${selectedMenu ? 'show-panel' : ''}`}>
+
+                    <div className="card-box right-card">
+
+                    <div className="section-title menu-title">
+
+    {selectedMenu && menuIcons[selectedMenu] && (
+        <img
+            src={menuIcons[selectedMenu]}
+            alt={selectedMenu}
+            className="option-icon"
+        />
+    )}
+
+    <span>{selectedMenu}</span>
+
+</div>
+
+                        <div className="right-panel-body">
+                            {selectedMenu &&
+                                menuOptions[selectedMenu]?.map((item, index) => (
+                                    <button
+                                        key={index}
+                                        className="option-link"
+                                        onClick={() => navigate(item.path)}
+                                    >
+                                        {item.label}
+                                    </button>
+                                ))
+                            }
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    );
+}
+
+export default DashboardCards;
+
+
+
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+function Footer() {
+  return (
+    <footer className='footer-section'>
+      <div>
+        Copyright © 2026 | All Rights Reserved |
+        Infinite Computer Solutions | Version 1.0.7
+      </div>
+    </footer>
+  );
+}
+
+export default Footer;
+
+
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+import Navbar from './Navbar';
+import Footer from './Footer';
+
+function Layout({ children }) {
+  return (
+    <>
+      <Navbar />
+
+      <div className='main-container'>
+        {children}
+      </div>
+
+      <Footer />
+    </>
+  );
+}
+
+export default Layout;
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+function LeftPanel() {
+  return (
+    <>
+
+      <div className='custom-box'>
+        <h4>HR Partner</h4>
+        <p>Shiva Sharma</p>
+      </div>
+
+      <div className='custom-box mt-3'>
+        <h4>Popular Links</h4>
+
+        <ul className='list-group'>
+          <li className='list-group-item'>CoreHR</li>
+          <li className='list-group-item'>Rootz</li>
+          <li className='list-group-item'>Holiday Lists</li>
+          <li className='list-group-item'>Employee Referral Portal</li>
+        </ul>
+      </div>
+
+    </>
+  );
+}
+
+export default LeftPanel;
+
+
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+import { Link, useNavigate } from 'react-router-dom';
+import {
+    useEffect,
+    useState,
+    useCallback
+} from 'react';
+
+import '../styles/navbar.css';
+
+/* =========================================
+   THEMES
+========================================= */
+
+const themes = {
+
+    aqua: 'Aqua Theme',
+
+    misty: 'Misty Mountains Theme',
+
+    mustang: 'Mustang Theme'
+};
+
+function Navbar() {
+
+    const navigate = useNavigate();
+
+    /* =========================================
+       STATES
+    ========================================= */
+
+    const [username, setUsername] =
+        useState('Account');
+
+    const [currentTheme, setCurrentTheme] =
+        useState('mustang');
+
+    /* =========================================
+       APPLY THEME
+    ========================================= */
+
+    const applyTheme = useCallback((theme) => {
+
+        const key =
+            (theme || 'mustang')
+                .trim()
+                .toLowerCase();
+
+        const validTheme =
+            themes[key]
+                ? key
+                : 'mustang';
+
+        /* SAVE STATE */
+
+        setCurrentTheme(validTheme);
+
+        /* REMOVE OLD THEMES */
+
+        document.body.classList.remove(
+            'aqua',
+            'misty',
+            'mustang'
+        );
+
+        /* ADD NEW THEME */
+
+        document.body.classList.add(
+            validTheme
+        );
+
+        /* SAVE TO HTML */
+
+        document.documentElement.setAttribute(
+            'data-theme',
+            validTheme
+        );
+
+        /* SAVE LOCAL STORAGE */
+
+        localStorage.setItem(
+            'theme',
+            validTheme
+        );
+
+    }, []);
+
+    /* =========================================
+       LOAD USER + THEME
+    ========================================= */
+
+    useEffect(() => {
+
+        /* USERNAME */
+
+        const storedUsername =
+            localStorage.getItem('username');
+
+       if (storedUsername) {
+    const formattedUsername = storedUsername
+        .split(/[\s_]+/)
+        .map(word =>
+            word.charAt(0).toUpperCase() +
+            word.slice(1).toLowerCase()
+        )
+        .join('');
+
+    setUsername(formattedUsername);
+}
+
+        /* LOAD SAVED THEME */
+
+        let savedTheme =
+            localStorage.getItem('theme');
+
+        if (!savedTheme) {
+
+            savedTheme = 'mustang';
+
+            localStorage.setItem(
+                'theme',
+                savedTheme
+            );
+        }
+
+        applyTheme(savedTheme);
+
+    }, [applyTheme]);
+
+    /* =========================================
+       LOGOUT
+    ========================================= */
+
+    const logout = () => {
+
+        localStorage.removeItem('username');
+
+        localStorage.removeItem('token');
+
+        navigate('/');
+    };
+
+    return (
+
+        <nav className="navbar navbar-expand-lg custom-navbar">
+
+            <div className="container-fluid px-3">
+
+                {/* =========================================
+                    LOGO
+                ========================================= */}
+
+                <Link
+                    className="navbar-brand d-flex align-items-center"
+                    to="/home"
+                >
+
+                    <img
+                        src="/Logo-white.png"
+                        alt="Logo"
+                        className="logo"
+                    />
+
+                </Link>
+
+                {/* =========================================
+                    RIGHT SECTION
+                ========================================= */}
+
+                <div className="navbar-right">
+
+                    {/* SEARCH */}
+
+                    <div className="search-wrapper">
+
+                        <input
+                            type="search"
+                            className="search-box"
+                            placeholder="Search Employee Profile"
+                        />
+
+                        <i className="bi bi-search search-icon"></i>
+
+                    </div>
+
+                    {/* USER */}
+
+                    <div className="dropdown">
+
+                        <button
+                            className="user-btn dropdown-toggle"
+                            type="button"
+                            data-bs-toggle="dropdown"
+                        >
+
+                            <i className="bi bi-person-fill"></i>
+
+                            <span className="username-text">
+
+                                {username}
+
+                            </span>
+
+                        </button>
+
+                        <ul className="dropdown-menu dropdown-menu-end">
+
+                            <li>
+
+                                <Link
+                                    className="dropdown-item"
+                                    to="/profile"
+                                >
+
+                                    <i className="bi bi-person-fill"></i>
+
+                                    <span>
+                                        Profile
+                                    </span>
+
+                                </Link>
+
+                            </li>
+
+                            <li>
+
+                                <Link
+                                    className="dropdown-item"
+                                    to="/reports"
+                                >
+
+                                    <i className="bi bi-file-earmark-bar-graph"></i>
+
+                                    <span>
+                                        BizX Reports
+                                    </span>
+
+                                </Link>
+
+                            </li>
+
+                            <li>
+
+                                <button
+                                    className="dropdown-item"
+                                    onClick={logout}
+                                >
+
+                                    <i className="bi bi-box-arrow-right"></i>
+
+                                    <span>
+                                        Logout
+                                    </span>
+
+                                </button>
+
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                    {/* =========================================
+                        THEME DROPDOWN
+                    ========================================= */}
+
+                    <div className="dropdown">
+
+                        <button
+                            className="icon-btn dropdown-toggle"
+                            type="button"
+                            data-bs-toggle="dropdown"
+                            title="Select Theme"
+                        >
+
+                            <i className="bi bi-palette-fill"></i>
+
+                        </button>
+
+                        <ul className="dropdown-menu dropdown-menu-end theme-dropdown">
+
+                            {/* AQUA */}
+
+                            <li>
+
+                                <button
+                                    className={`dropdown-item theme-item ${
+                                        currentTheme === 'aqua'
+                                            ? 'active-theme'
+                                            : ''
+                                    }`}
+                                    onClick={() =>
+                                        applyTheme('aqua')
+                                    }
+                                >
+
+                                    <span className="theme-dot aqua-dot"></span>
+
+                                    Aqua Theme
+
+                                </button>
+
+                            </li>
+
+                            {/* MISTY */}
+
+                            <li>
+
+                                <button
+                                    className={`dropdown-item theme-item ${
+                                        currentTheme === 'misty'
+                                            ? 'active-theme'
+                                            : ''
+                                    }`}
+                                    onClick={() =>
+                                        applyTheme('misty')
+                                    }
+                                >
+
+                                    <span className="theme-dot misty-dot"></span>
+
+                                    Misty Mountains Theme
+
+                                </button>
+
+                            </li>
+
+                            {/* MUSTANG */}
+
+                            <li>
+
+                                <button
+                                    className={`dropdown-item theme-item ${
+                                        currentTheme === 'mustang'
+                                            ? 'active-theme'
+                                            : ''
+                                    }`}
+                                    onClick={() =>
+                                        applyTheme('mustang')
+                                    }
+                                >
+
+                                    <span className="theme-dot mustang-dot"></span>
+
+                                    Mustang Theme
+
+                                </button>
+
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                    {/* SETTINGS */}
+
+                    <button className="icon-btn">
+
+                        <i className="bi bi-sliders"></i>
+
+                    </button>
+
+                    {/* MENU */}
+
+                    <button className="icon-btn">
+
+                        <i className="bi bi-list"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </nav>
+    );
+}
+
+export default Navbar;
+
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+import { Link } from 'react-router-dom';
+
+function RightPanel() {
+  return (
+    <div className='custom-box'>
+      <h4>Leave</h4>
+
+      <div className='list-group'>
+        <Link className='list-group-item list-group-item-action' to='/applyleave'>
+          Apply Leave
+        </Link>
+
+        <Link className='list-group-item list-group-item-action' to='/leavebalance'>
+          Leave Balance
+        </Link>
+
+        <Link className='list-group-item list-group-item-action' to='/myteamleave'>
+          My Team Leave
+        </Link>
+      </div>
+    </div>
+  );
+}
+
+export default RightPanel;
+
+
+
+
+
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+import { useState, useEffect } from 'react';
+import Layout from '../components/Layout';
+import API from '../api/api';
+import '../styles/leave.css';
+import { DEFAULT_BALANCES } from '../config/leaveConfig';
+import { FaUndo, FaPaperPlane } from "react-icons/fa";
+
+
+
+
+// ── Calculate working days skipping Sat & Sun ──────────────
+function calculateDays(from, to, session) {
+  if (!from || !to) return 0;
+
+  const start = new Date(from);
+  const end = new Date(to);
+
+  if (isNaN(start.getTime()) || isNaN(end.getTime())) return 0;
+  if (start > end) return 0;
+
+  let count = 0;
+  let cur = new Date(start);
+
+  while (cur <= end) {
+    const d = cur.getDay();
+    if (d !== 0 && d !== 6) count++; // skip Sunday(0) and Saturday(6)
+    cur.setDate(cur.getDate() + 1);
+  }
+
+  // ✅ Half day only when exactly 1 working day selected
+  if (count === 1 && (session === 'FIRST_HALF' || session === 'SECOND_HALF')) {
+    return 0.5;
+  }
+
+  return count;
+}
+
+function ApplyLeave() {
+  const [leaveType, setLeaveType] = useState('');
+  const [history, setHistory] = useState([]);
+  const [days, setDays] = useState(0);
+
+
+  const [form, setForm] = useState({
+    fromDate: '',
+    toDate: '',
+    address: '',
+    reason: '',
+    session: 'FULL',
+  });
+
+  const [user, setUser] = useState({
+    username: '',
+    manager: '',
+    phone: '',
+  });
+
+  const leaveTypes = Object.keys(DEFAULT_BALANCES);
+
+  // ── Load user + balances + history on mount ───────────────
+
+
+  useEffect(() => {
+    const username = localStorage.getItem('username');
+    if (!username) return;
+
+    const fetchData = async () => {
+      try {
+        const userRes = await API.get(`/users/username/${username}`);
+        const histRes = await API.get(`/leave/my/${username}`);
+
+        setUser(userRes.data);
+        // const historyData = histRes.data || [];
+        // setHistory(historyData);
+
+
+        const historyData = (histRes.data || []).sort(
+          (a, b) => b.id - a.id
+        );
+
+        setHistory(historyData);
+
+
+      } catch (err) {
+        console.error(err);
+      }
+    };
+
+    fetchData();
+  }, []);
+
+
+  // Helper to count working days
+  const getWorkingDaysCount = (from, to) => {
+    if (!from || !to) return 0;
+
+    const start = new Date(from);
+    const end = new Date(to);
+
+    if (start > end) return 0;
+
+    let count = 0;
+    let current = new Date(start);
+
+    while (current <= end) {
+      const day = current.getDay();
+
+      if (day !== 0 && day !== 6) {
+        count++;
+      }
+
+      current.setDate(current.getDate() + 1);
+    }
+
+    return count;
+  };
+
+
+  const getUsedLeaves = (type) => {
+    if (!type) return 0;
+
+    return history
+      .filter(l =>
+        l.leaveType === type &&
+        (l.status === 'APPROVED' || l.status === 'PENDING')
+      )
+      .reduce((sum, l) => sum + Number(l.days || 0), 0);
+  };
+  // Session enabled only for one working day
+  const isSingleWorkingDay =
+    getWorkingDaysCount(
+      form.fromDate,
+      form.toDate
+    ) === 1;
+
+  // Recalculate leave days
+  useEffect(() => {
+
+    const calculatedDays = calculateDays(
+      form.fromDate,
+      form.toDate,
+      form.session
+    );
+
+    setDays(calculatedDays);
+
+    const workingDays = getWorkingDaysCount(
+      form.fromDate,
+      form.toDate
+    );
+
+    // Reset session only if leave spans multiple working days
+    if (
+      workingDays !== 1 &&
+      form.session !== 'FULL'
+    ) {
+      setForm(prev => ({
+        ...prev,
+        session: 'FULL'
+      }));
+    }
+
+  }, [
+    form.fromDate,
+    form.toDate,
+    form.session
+  ]);
+
+
+  // ── Get leave balance to display ──────────────────────────
+  const getLeaveBalance = () => {
+    if (!leaveType) return 0;
+
+    const opening = DEFAULT_BALANCES[leaveType] ?? 0;
+
+    if (opening === 999) return Infinity;
+
+    return Math.max(0, opening - getUsedLeaves(leaveType));
+  };
+
+  // ── Submit ─────────────────────────────────────────────────
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    if (!leaveType || !form.fromDate || !form.toDate || !form.reason) {
+      alert('Please fill all required fields');
+      return;
+    }
+
+    // ❌ Prevent duplicate leave for same date range
+    const isDuplicate = history.some(item =>
+      item.leaveType === leaveType &&
+      item.fromDate === form.fromDate &&
+      item.toDate === form.toDate &&
+      ['PENDING', 'APPROVED'].includes(item.status)
+    );
+
+    if (isDuplicate) {
+      alert('You already applied leave for the same date range.');
+      return;
+    }
+
+    if (days === 0) {
+      alert('Selected dates fall on a weekend. Please choose working days.');
+      return;
+    }
+
+
+    const currentBal =
+      DEFAULT_BALANCES[leaveType] === 999
+        ? Infinity
+        : Math.max(0, DEFAULT_BALANCES[leaveType] - getUsedLeaves(leaveType));
+
+    if (leaveType !== 'LOP' && days > currentBal) {
+      alert(`Insufficient ${leaveType} balance. Available: ${currentBal}`);
+      return;
+    }
+
+    const confirmApply = window.confirm("Are you sure you want to apply leave?");
+
+    if (!confirmApply) return;
+
+
+    const isOverlap = history.some(item => {
+
+      if (!['PENDING', 'APPROVED'].includes(item.status)) {
+        return false;
+      }
+
+      if (!item.fromDate || !item.toDate) return false;
+
+      const existingStart = new Date(item.fromDate);
+      const existingEnd = new Date(item.toDate);
+      const newStart = new Date(form.fromDate);
+      const newEnd = new Date(form.toDate);
+
+      return (
+        item.leaveType === leaveType &&
+        newStart <= existingEnd &&
+        newEnd >= existingStart
+      );
+    });
+
+
+
+
+    if (isOverlap) {
+      alert('You already have a PENDING/APPROVED leave in this date range.');
+      return;
+    }
+
+
+    try {
+      await API.post('/leave/apply', {
+        username: user.username,
+        leaveType,
+        fromDate: form.fromDate,
+        toDate: form.toDate,
+        reason: form.reason,
+        dayType: form.session,
+      });
+
+
+
+      alert('Leave Applied Successfully');
+
+      setLeaveType('');
+      setForm({
+        fromDate: '',
+        toDate: '',
+        address: '',
+        reason: '',
+        session: 'FULL'
+      });
+      setDays(0);
+
+
+      // const res = await API.get(`/leave/my/${user.username}`);
+      // setHistory(res.data || []);
+
+      const res = await API.get(`/leave/my/${user.username}`);
+
+      const sortedHistory = (res.data || []).sort(
+        (a, b) => b.id - a.id
+      );
+
+      setHistory(sortedHistory);
+
+    } catch (err) {
+      console.error(err);
+      alert('Failed to apply leave');
+    }
+  };
+
+  // ── Reset ──────────────────────────────────────────────────
+  const handleReset = () => {
+    setLeaveType('');
+    setForm({ fromDate: '', toDate: '', address: '', reason: '', session: 'FULL' });
+    setDays(0);
+  };
+
+  const handleCancel = async (id) => {
+
+    if (!window.confirm('Are you sure you want to cancel this leave?')) {
+      return;
+    }
+
+    try {
+
+      await API.put(`/leave/cancel/${id}`);
+
+      setHistory(prev =>
+        prev.map(item =>
+          item.id === id
+            ? {
+              ...item,
+              status: 'CANCELLED',
+              approverRemarks: 'Cancelled by Employee'
+            }
+            : item
+        )
+      );
+
+      alert('Leave Cancelled Successfully');
+
+    } catch (err) {
+      console.error(err);
+      alert('Failed to cancel leave');
+    }
+  };
+
+  return (
+    <Layout>
+      <div className="leave-page">
+        <div className="leave-card">
+
+          <div className="page-header">
+            <h2>Apply Leave</h2>
+            <button type="button" className="back-btn" onClick={() => window.history.back()}>
+              <i className="bi bi-chevron-double-left"></i> Back
+            </button>
+          </div>
+
+          <form onSubmit={handleSubmit} className="form cust-from" >
+            <div className="row">
+
+              <div className="col-md-3 mb-4">
+                <label className="form-label">Employee Name *</label>
+                <input
+                  type="text"
+                  className="form-control"
+                  value={user.username}
+                  readOnly
+                />
+              </div>
+
+              <div className="col-md-3 mb-4">
+                <label className="form-label">Leave Type *</label>
+                <select
+                  className="form-select"
+                  value={leaveType}
+                  onChange={(e) => setLeaveType(e.target.value)}
+                  required
+                >
+                  <option value="">Select Leave Type</option>
+                  {leaveTypes.map((l) => (
+                    <option key={l} value={l}>{l}</option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="col-md-3 mb-4">
+                <label className="form-label">Leave Balance</label>
+                <input
+                  type="text"
+                  className="form-control"
+                  value={getLeaveBalance()}
+                  readOnly
+                />
+              </div>
+
+              <div className="col-md-3 mb-4">
+                <label className="form-label">From Date *</label>
+                <input
+                  type="date"
+                  className="form-control"
+                  value={form.fromDate}
+                  onChange={(e) => setForm({ ...form, fromDate: e.target.value })}
+                  required
+                />
+              </div>
+
+              <div className="col-md-3 mb-4">
+                <label className="form-label">To Date *</label>
+                <input
+                  type="date"
+                  className="form-control"
+                  value={form.toDate}
+                  onChange={(e) => setForm({ ...form, toDate: e.target.value })}
+                  required
+                />
+              </div>
+
+              {/* ✅ Session — only enabled when exactly 1 working day */}
+              <div className="col-md-3 mb-4">
+                <label className="form-label">
+                  Session
+                  {!isSingleWorkingDay && form.fromDate && form.toDate && (
+                    <small className="text-muted ms-2">(only for single day)</small>
+                  )}
+                </label>
+                <select
+                  className="form-select"
+                  value={form.session}
+                  disabled={!isSingleWorkingDay}
+                  onChange={(e) =>
+                    setForm({
+                      ...form,
+                      session: e.target.value
+                    })
+                  }
+                >
+                  <option value="FULL">Full Day</option>
+
+                  {isSingleWorkingDay && (
+                    <>
+                      <option value="FIRST_HALF">First Half</option>
+                      <option value="SECOND_HALF">Second Half</option>
+                    </>
+                  )}
+                </select>
+              </div>
+
+              {/* ✅ Days — shows 0 with warning if only weekends selected */}
+              <div className="col-md-3 mb-4">
+                <label className="form-label">Days of Leave *</label>
+                <input
+                  type="number"
+                  className="form-control"
+                  value={days}
+                  readOnly
+                />
+                {days === 0 && form.fromDate && form.toDate && (
+                  <small className="text-danger">
+                    Selected dates are weekends/holidays
+                  </small>
+                )}
+              </div>
+
+              <div className="col-md-3 mb-4">
+                <label className="form-label">Approver *</label>
+                <input
+                  type="text"
+                  className="form-control"
+                  value={user.manager}
+                  readOnly
+                />
+              </div>
+
+              <div className="col-md-3 mb-4">
+                <label className="form-label">Contact Address *</label>
+                <textarea
+                  className="form-control"
+                  rows="1"
+                  value={form.address}
+                  onChange={(e) => setForm({ ...form, address: e.target.value })}
+                />
+              </div>
+
+              <div className="col-md-3 mb-4">
+                <label className="form-label">Contact Number *</label>
+                <input
+                  type="tel"
+                  className="form-control"
+                  value={user.phone}
+                  readOnly
+                />
+              </div>
+
+              <div className="col-md-3 mb-4">
+                <label className="form-label">Reason for Leave *</label>
+                <textarea
+                  className="form-control"
+                  rows="1"
+                  value={form.reason}
+                  onChange={(e) => setForm({ ...form, reason: e.target.value })}
+                  maxLength={250}
+                  required
+                />
+                <small className="text-muted">{form.reason.length}/250</small>
+              </div>
+
+            </div>
+
+            <div className="btn-area">
+              <button
+                type="button"
+                className="reset-btn"
+                onClick={handleReset}
+              >
+                <FaUndo className="btn-icon" />
+                Reset
+              </button>
+
+              <button
+                type="submit"
+                className="submit-btn"
+              >
+                <FaPaperPlane className="btn-icon" />
+                Submit
+              </button>
+            </div>
+          </form>
+
+          <div className="history-title">Leave History</div>
+
+          <div className="table-responsive">
+            <table className="table custom-table">
+
+              <thead>
+                <tr>
+                  <th>Leave Type</th>
+                  <th>From Date</th>
+                  <th>To Date</th>
+                  <th>Status</th>
+                  <th>Request Type</th>
+                  <th>No. of Days</th>
+                  <th>Reason</th>
+                  <th>Approver Remarks</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+
+              <tbody>
+
+                {history.length === 0 ? (
+                  <tr>
+                    <td colSpan="9" className="text-center no-data">
+                      No data found...
+                    </td>
+                  </tr>
+                ) : (
+                  history.map((item) => (
+                    <tr key={item.id}>
+
+                      <td>{item.leaveType}</td>
+
+                      <td>{item.fromDate}</td>
+
+                      <td>{item.toDate}</td>
+
+                      <td>
+                        <span
+                          className={`badge ${item.status === 'APPROVED'
+                            ? 'bg-success p-2'
+                            : item.status === 'REJECTED'
+                              ? 'bg-danger p-2'
+                              : 'bg-warning text-dark p-2'
+                            }`}
+                        >
+                          {item.status}
+                        </span>
+                      </td>
+
+                      <td>{item.dayType}</td>
+
+                      <td>{item.days}</td>
+
+                      <td>{item.reason}</td>
+
+                      <td>
+                        {item.approverRemarks || '-'}
+                      </td>
+
+                      <td>
+                        {item.status === 'PENDING' ? (
+                          <button
+                            className="btn btn-sm btn-danger"
+                            onClick={() => handleCancel(item.id)}
+                          >
+                            Cancel
+                          </button>
+                        ) : (
+                          "-"
+                        )}
+                      </td>
+
+                    </tr>
+                  ))
+                )}
+
+              </tbody>
+
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+    </Layout>
+  );
+}
+
+export default ApplyLeave;
+
+
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+import Layout from '../components/Layout';
+import DashboardCards from '../components/DashboardCards';
+
+function Home() {
+
+    return (
+
+        <Layout>
+
+            <DashboardCards />
+
+        </Layout>
+
+    );
+}
+
+export default Home;
+
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+import { useState, useEffect } from 'react';
+import Layout from '../components/Layout';
+import API from '../api/api';
+import '../styles/leave.css';
+import { DEFAULT_BALANCES } from '../config/leaveConfig';
+
+
+
+
+function LeaveBalance() {
+  const [year, setYear] = useState(String(new Date().getFullYear()));
+  const [history, setHistory] = useState([]);
+
+  useEffect(() => {
+    const username = localStorage.getItem('username');
+    if (!username) return;
+
+    const fetchHistory = async () => {
+      try {
+        const { data } = await API.get(`/leave/my/${username}`);
+        setHistory(data || []);
+      } catch (err) {
+        console.error(err);
+      }
+    };
+
+    fetchHistory();
+  }, []);
+
+
+
+  const getStats = (leaveType) => {
+ const filtered = (history || []).filter((l) => {
+    if (!l.fromDate) return false;
+
+const leaveYear = l.fromDate ? new Date(l.fromDate).getFullYear() : null;
+ return (
+  l.leaveType === leaveType &&
+  leaveYear &&
+  String(leaveYear) === String(year)
+);
+  });
+
+  const getDays = (l) => Number(l.days || 0);
+
+  const approved = filtered
+    .filter(l => l.status === 'APPROVED')
+    .reduce((sum, l) => sum + getDays(l), 0);
+
+  const pending = filtered
+    .filter(l => l.status === 'PENDING')
+    .reduce((sum, l) => sum + getDays(l), 0);
+
+  const cancelled = filtered
+    .filter(l => l.status === 'CANCELLED')
+    .reduce((sum, l) => sum + getDays(l), 0);
+
+  const rejected = filtered
+    .filter(l => l.status === 'REJECTED')
+    .reduce((sum, l) => sum + getDays(l), 0);
+
+  const opening = DEFAULT_BALANCES?.[leaveType] ?? 0;
+
+  const used = approved;
+  
+
+  const available =
+    leaveType === 'LOP'
+      ? Infinity
+      : Math.max(0, opening - used);
+
+  return {
+    opening,
+    applied: used,
+    approved,
+    pending,
+    cancelled,
+    rejected,
+    available,
+  };
+};
+
+
+  const leaveTypes = Object.keys(DEFAULT_BALANCES);
+
+  return (
+    <Layout>
+      <div className="leave-page">
+        <div className="leave-card">
+
+          <h2 className="page-title">
+            LEAVE BALANCE SUMMARY
+          </h2>
+
+          <div className="year-select">
+            <label>Select Year</label>
+            <select
+              className="form-select year-dropdown"
+              value={year}
+              onChange={(e) => setYear(e.target.value)}
+            >
+              {[2026, 2025, 2024].map((y) => (
+                <option key={y} value={String(y)}>
+                  {y}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="table-responsive">
+            <table className="table custom-table leave-balance-table">
+              <thead>
+                <tr>
+                  <th>Leave Type</th>
+                  <th>Opening</th>
+                  <th>Applied</th>
+                  <th>Approved</th>
+                  <th>Pending</th>
+                  <th>Cancelled</th>
+                  <th>Available</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                {leaveTypes.map((type) => {
+                  const {
+                    opening,
+                    applied,
+                    approved,
+                    pending,
+                    cancelled,
+                    available,
+                  } = getStats(type);
+
+                  return (
+                    <tr key={type}>
+                      <td>{type}</td>
+                      <td>{opening}</td>
+                      <td>{applied}</td>
+                      <td>{approved}</td>
+                      <td>{pending}</td>
+                      <td>{cancelled}</td>
+                      <td>
+                        <strong
+                          style={{
+                            color:
+                              available === 0
+                                ? 'red'
+                                : 'green',
+                          }}
+                        >
+                          {available}
+                        </strong>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+
+            </table>
+          </div>
+
+        </div>
+      </div>
+    </Layout>
+  );
+}
+
+export default LeaveBalance;
+
+
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+import { useState, useEffect } from 'react';
+import Layout from '../components/Layout';
+import API from '../api/api';
+import '../styles/leave.css';
+
+function MyTeamLeave() {
+
+  const [leaves, setLeaves] = useState([]);
+  const [filtered, setFiltered] = useState([]);
+  const [statusFilter, setStatusFilter] = useState('');
+  const [search, setSearch] = useState('');
+  const [isManager, setIsManager] = useState(false);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+
+    const username = localStorage.getItem('username');
+
+    console.log("Logged Username:", username);
+
+    if (!username) {
+      setLoading(false);
+      return;
+    }
+
+    const fetchData = async () => {
+
+      try {
+
+        const userResponse =
+          await API.get(`/users/username/${username}`);
+
+        const user = userResponse.data;
+
+        console.log("User Details:", user);
+
+        if (!user) {
+          setLoading(false);
+          return;
+        }
+
+        if (
+          user.role &&
+          user.role.trim().toUpperCase() === 'MANAGER'
+        ) {
+
+          setIsManager(true);
+
+          console.log("Manager ID:", user.id);
+
+          const leaveResponse =
+            await API.get(`/leave/team/${user.id}`);
+
+          console.log("Team Leaves:", leaveResponse.data);
+
+          // setLeaves(leaveResponse.data || []);
+          // setFiltered(leaveResponse.data || []);
+
+          const sortedLeaves = (leaveResponse.data || []).sort(
+  (a, b) => b.id - a.id
+);
+
+setLeaves(sortedLeaves);
+setFiltered(sortedLeaves);
+
+        } else {
+
+          console.log("Logged user is not a manager");
+
+          setLeaves([]);
+          setFiltered([]);
+          setIsManager(false);
+        }
+
+      } catch (error) {
+
+        console.error("Error loading team leaves", error);
+
+      } finally {
+
+        setLoading(false);
+      }
+    };
+
+    fetchData();
+
+  }, []);
+
+  useEffect(() => {
+
+    let data = [...leaves];
+
+    if (statusFilter) {
+      data = data.filter(
+        (leave) => leave.status === statusFilter
+      );
+    }
+
+    if (search.trim().length >= 3) {
+
+      const q = search.toLowerCase();
+
+      data = data.filter(
+        (leave) =>
+         String(leave.userId ?? '').toLowerCase().includes(q)||
+          leave.leaveType?.toLowerCase().includes(q) ||
+          leave.reason?.toLowerCase().includes(q)
+      );
+    }
+
+    setFiltered(data);
+
+  }, [statusFilter, search, leaves]);
+
+  const handleApprove = async (id) => {
+
+    if (!window.confirm('Approve this leave?')) {
+      return;
+    }
+
+    try {
+
+      await API.put(`/leave/approve/${id}`);
+
+      setLeaves((prev) =>
+        prev.map((leave) =>
+          leave.id === id
+            ? { ...leave, status: 'APPROVED' }
+            : leave
+        )
+      );
+
+    } catch (error) {
+
+      console.error(error);
+      alert('Failed to approve leave');
+    }
+  };
+
+  const handleReject = async (id) => {
+
+    if (!window.confirm('Reject this leave?')) {
+      return;
+    }
+
+    try {
+
+      await API.put(`/leave/reject/${id}`);
+
+      setLeaves((prev) =>
+        prev.map((leave) =>
+          leave.id === id
+            ? { ...leave, status: 'REJECTED' }
+            : leave
+        )
+      );
+
+    } catch (error) {
+
+      console.error(error);
+      alert('Failed to reject leave');
+    }
+  };
+
+  return (
+    <Layout>
+
+      <div className="leave-page">
+        <div className="leave-card">
+
+          <h2 className="page-title">
+            MY TEAM LEAVE
+          </h2>
+
+          <div className="mb-3">
+            <strong>Total Records: {filtered.length}</strong>
+          </div>
+
+          <div className="table-header myteam-header">
+
+            <select
+              className="form-select status-select"
+              value={statusFilter}
+              onChange={(e) => setStatusFilter(e.target.value)}
+            >
+              <option value="">All Status</option>
+              <option value="PENDING">Pending</option>
+              <option value="APPROVED">Approved</option>
+              <option value="REJECTED">Rejected</option>
+            </select>
+
+            <div className="search-box-area search-width">
+              <input
+                type="text"
+                className="form-control"
+                placeholder="Type min 3 characters"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+              />
+            </div>
+
+          </div>
+
+          <div className="table-responsive">
+
+            <table className="table custom-table">
+
+              <thead>
+                <tr>
+                  <th>Employee ID</th>
+                  <th>Applied On</th>
+                  <th>Leave Type</th>
+                  <th>From</th>
+                  <th>To</th>
+                  <th>Days</th>
+                  <th>Session</th>
+                  <th>Reason</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+
+              <tbody>
+
+                {loading ? (
+
+                  <tr>
+                    <td colSpan="10" className="text-center">
+                      Loading...
+                    </td>
+                  </tr>
+
+                ) : filtered.length === 0 ? (
+
+                  <tr>
+                    <td colSpan="10" className="text-center no-data">
+                      No data found...
+                    </td>
+                  </tr>
+
+                ) : (
+
+                  filtered.map((item) => (
+
+                    <tr key={item.id}>
+
+                      <td>{item.userId}</td>
+                      <td>{item.appliedOn ? item.appliedOn.split('T')[0] : '-'}</td>
+                      <td>{item.leaveType}</td>
+                      <td>{item.fromDate}</td>
+                      <td>{item.toDate}</td>
+                      <td>{item.days}</td>
+                      <td>{item.dayType}</td>
+                      <td>{item.reason}</td>
+
+                      <td>
+                        <span
+                          className={`badge ${
+                            item.status === 'APPROVED'
+                              ? 'bg-success'
+                              : item.status === 'REJECTED'
+                              ? 'bg-danger'
+                              : 'bg-warning text-dark'
+                          }`}
+                        >
+                          {item.status}
+                        </span>
+                      </td>
+
+                      <td>
+
+                        {item.status === 'PENDING' &&
+                        isManager ? (
+
+                          <div className="d-flex gap-2">
+
+                            <button
+                              className="btn btn-sm btn-success"
+                              onClick={() =>
+                                handleApprove(item.id)
+                              }
+                            >
+                              Approve
+                            </button>
+
+                            <button
+                              className="btn btn-sm btn-danger"
+                              onClick={() =>
+                                handleReject(item.id)
+                              }
+                            >
+                              Reject
+                            </button>
+
+                          </div>
+
+                        ) : (
+
+                          <span>-</span>
+
+                        )}
+
+                      </td>
+
+                    </tr>
+
+                  ))
+
+                )}
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+        </div>
+      </div>
+
+    </Layout>
+  );
+}
+
+export default MyTeamLeave;
+
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+import { useEffect, useState } from 'react';
+import Layout from '../components/Layout';
+import API from '../api/api';
+import '../styles/profile.css';
+
+
+function Profile() {
+
+  const [user, setUser] = useState({
+    id: '',
+    firstname: '',
+    lastname: '',
+    email: '',
+    bu: '',
+    sbu: '',
+    buHead: '',
+    sbuHead: '',
+    manager: '',
+    phone: '',
+    extension: '',
+    location: '',
+    designation: '',
+    status: '',
+    cubical: ''
+  });
+
+  // ADD THIS HERE
+  const toTitleCase = (str) => {
+    if (!str) return '-';
+
+    return str
+      .toLowerCase()
+      .split(' ')
+      .map(
+        word => word.charAt(0).toUpperCase() + word.slice(1)
+      )
+      .join(' ');
+  };
+
+  useEffect(() => {
+
+    const username = localStorage.getItem('username');
+
+    if (!username) {
+      console.error('Username not found in localStorage');
+      return;
+    }
+
+    const fetchUser = async () => {
+
+      try {
+
+        const response = await API.get(
+          `/users/username/${username}`
+        );
+
+        console.log('Profile Data:', response.data);
+
+        setUser(response.data);
+
+      } catch (error) {
+
+        console.error(
+          'Error fetching profile:',
+          error.response?.data || error.message
+        );
+
+      }
+    };
+
+    fetchUser();
+
+  }, []);
+
+  return (
+    <Layout>
+
+      <div className="profile-page">
+
+        <div className="profile-container">
+
+          {/* HEADER */}
+          <div className="profile-header">
+            <h2>PROFILE</h2>
+          </div>
+
+          {/* PROFILE CARD */}
+          <div className="profile-card">
+
+            {/* LEFT */}
+            <div className="profile-left">
+
+              <div className="profile-image">
+                <i className="bi bi-person-fill"></i>
+              </div>
+
+              <h3>
+                {toTitleCase(user.firstname)} {toTitleCase(user.lastname)}
+              </h3>
+
+            </div>
+
+            {/* RIGHT */}
+            <div className="profile-right">
+
+              <div className="profile-grid">
+
+                <div className="profile-item">
+                  <label>Employee No</label>
+                  <p>{user.id || '-'}</p>
+                </div>
+
+                <div className="profile-item">
+                  <label>Full Name</label>
+                  <p>
+                    {toTitleCase(user.firstname)} {toTitleCase(user.lastname)}
+                  </p>
+                </div>
+
+                <div className="profile-item">
+                  <label>Office Email Id</label>
+                  <p>{user.email || '-'}</p>
+                </div>
+
+                <div className="profile-item">
+                  <label>BU</label>
+                  <p>{toTitleCase(user.bu)}</p>
+                </div>
+
+                <div className="profile-item">
+                  <label>SBU</label>
+                  <p>{toTitleCase(user.sbu)}</p>
+                </div>
+
+                <div className="profile-item">
+                  <label>BU Head Name</label>
+                  <p>{toTitleCase(user.buHead)}</p>
+                </div>
+
+                <div className="profile-item">
+                  <label>SBU Head Name</label>
+                  <p>{toTitleCase(user.sbuHead)}</p>
+                </div>
+
+                <div className="profile-item">
+                  <label>Reporting Manager</label>
+                  <p>{toTitleCase(user.manager)}</p>
+                </div>
+
+                <div className="profile-item">
+                  <label>Phone Number</label>
+                  <p>{user.phone || '-'}</p>
+                </div>
+
+                <div className="profile-item">
+                  <label>Extension Number</label>
+                  <p>{user.extension || '-'}</p>
+                </div>
+
+                <div className="profile-item">
+                  <label>Physical Location</label>
+                  <p>{toTitleCase(user.location)}</p>
+                </div>
+
+                <div className="profile-item">
+                  <label>Designation</label>
+                  <p>{toTitleCase(user.designation)}</p>
+                </div>
+
+                <div className="profile-item">
+                  <label>Employee Status</label>
+                  <p
+                    className={
+                      user.status?.trim().toLowerCase() === 'active'
+                        ? 'active-status'
+                        : ''
+                    }
+                  >
+                   {toTitleCase(user.status)}
+                  </p>
+                </div>
+
+                <div className="profile-item">
+                  <label>Cubical Number</label>
+                  <p>{user.cubical || '-'}</p>
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </Layout>
+  );
+}
+
+export default Profile;

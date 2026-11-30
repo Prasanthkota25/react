@@ -1,0 +1,403 @@
+package com.login.bizx.UserEntity;
+
+import java.time.LocalDate;
+import java.util.List;
+
+import jakarta.persistence.CollectionTable;
+import jakarta.persistence.Column;
+import jakarta.persistence.ElementCollection;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "leaveapplication")
+public class LeaveEntity {
+
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private Long id;
+
+	@Column(name = "employeename", nullable = false)
+	private String employeeName;
+
+	@Column(name = "leavetype", nullable = false)
+	private String leaveType;
+
+	@Column(name = "compoffdate")
+	private LocalDate compOffDate;
+
+	@Column(name = "leavebalance")
+	private Double leaveBalance;
+
+	@Column(name = "fromdate", nullable = false)
+	private LocalDate fromDate;
+
+	@Column(name = "todate", nullable = false)
+	private LocalDate toDate;
+
+	@Column(name = "sessiontype")
+	private String session;
+
+	@Column(name = "daysofleave")
+	private Double daysOfLeave;
+
+	@Column(name = "approver")
+	private String approver;
+
+	@Column(name = "contactaddress", length = 500)
+	private String contactAddress;
+
+	@Column(name = "contactnumber")
+	private String contactNumber;
+
+	@ElementCollection
+	@CollectionTable(name = "leaveccto", joinColumns = @JoinColumn(name = "leaveid"))
+	@Column(name = "ccemployee")
+	private List<String> ccTo;
+
+	@Column(name = "reason", length = 250)
+	private String reason;
+
+	@Column(name = "status")
+	private String status;
+
+	// Constructors
+
+	public LeaveEntity() {
+	}
+
+	// Getters and Setters
+
+	public Long getId() {
+		return id;
+	}
+
+	public void setId(Long id) {
+		this.id = id;
+	}
+
+	public String getEmployeeName() {
+		return employeeName;
+	}
+
+	public void setEmployeeName(String employeeName) {
+		this.employeeName = employeeName;
+	}
+
+	public String getLeaveType() {
+		return leaveType;
+	}
+
+	public void setLeaveType(String leaveType) {
+		this.leaveType = leaveType;
+	}
+
+	public LocalDate getCompOffDate() {
+		return compOffDate;
+	}
+
+	public void setCompOffDate(LocalDate compOffDate) {
+		this.compOffDate = compOffDate;
+	}
+
+	public Double getLeaveBalance() {
+		return leaveBalance;
+	}
+
+	public void setLeaveBalance(Double leaveBalance) {
+		this.leaveBalance = leaveBalance;
+	}
+
+	public LocalDate getFromDate() {
+		return fromDate;
+	}
+
+	public void setFromDate(LocalDate fromDate) {
+		this.fromDate = fromDate;
+	}
+
+	public LocalDate getToDate() {
+		return toDate;
+	}
+
+	public void setToDate(LocalDate toDate) {
+		this.toDate = toDate;
+	}
+
+	public String getSession() {
+		return session;
+	}
+
+	public void setSession(String session) {
+		this.session = session;
+	}
+
+	public Double getDaysOfLeave() {
+		return daysOfLeave;
+	}
+
+	public void setDaysOfLeave(Double daysOfLeave) {
+		this.daysOfLeave = daysOfLeave;
+	}
+
+	public String getApprover() {
+		return approver;
+	}
+
+	public void setApprover(String approver) {
+		this.approver = approver;
+	}
+
+	public String getContactAddress() {
+		return contactAddress;
+	}
+
+	public void setContactAddress(String contactAddress) {
+		this.contactAddress = contactAddress;
+	}
+
+	public String getContactNumber() {
+		return contactNumber;
+	}
+
+	public void setContactNumber(String contactNumber) {
+		this.contactNumber = contactNumber;
+	}
+
+	public List<String> getCcTo() {
+		return ccTo;
+	}
+
+	public void setCcTo(List<String> ccTo) {
+		this.ccTo = ccTo;
+	}
+
+	public String getReason() {
+		return reason;
+	}
+
+	public void setReason(String reason) {
+		this.reason = reason;
+	}
+
+	public String getStatus() {
+		return status;
+	}
+
+	public void setStatus(String status) {
+		this.status = status;
+	}
+}
+
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+package com.login.bizx.UserController;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.login.bizx.UserEntity.LeaveEntity;
+import com.login.bizx.UserService.LeaveService;
+
+@RestController
+@RequestMapping("/api/leaves")
+@CrossOrigin("*")
+public class LeaveController {
+
+	@Autowired
+	private LeaveService leaveService;
+
+	@PostMapping
+	public LeaveEntity applyLeave(@RequestBody LeaveEntity leaveEntity) {
+		return leaveService.applyLeave(leaveEntity);
+	}
+
+	@GetMapping
+	public List<LeaveEntity> getAllLeaves() {
+		return leaveService.getAllLeaves();
+	}
+
+	@GetMapping("/{id}")
+	public LeaveEntity getLeaveById(@PathVariable Long id) {
+		return leaveService.getLeaveById(id);
+	}
+
+	@PutMapping("/{id}")
+	public LeaveEntity updateLeave(@PathVariable Long id, @RequestBody LeaveEntity leaveEntity) {
+		return leaveService.updateLeave(id, leaveEntity);
+	}
+
+	@DeleteMapping("/{id}")
+	public String deleteLeave(@PathVariable Long id) {
+
+		leaveService.deleteLeave(id);
+
+		return "Leave deleted successfully";
+	}
+}
+
+
+
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+
+
+package com.login.bizx.UserRepository;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import com.login.bizx.UserEntity.LeaveEntity;
+
+@Repository
+public interface LeaveRepository extends JpaRepository<LeaveEntity, Long> {
+
+}
+
+
+
+
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+
+package com.login.bizx.UserService;
+
+import java.util.List;
+
+import com.login.bizx.UserEntity.LeaveEntity;
+
+public interface LeaveService {
+
+	LeaveEntity applyLeave(LeaveEntity leaveEntity);
+
+	List<LeaveEntity> getAllLeaves();
+
+	LeaveEntity getLeaveById(Long id);
+
+	LeaveEntity updateLeave(Long id, LeaveEntity leaveEntity);
+
+	void deleteLeave(Long id);
+}
+
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+package com.login.bizx.UserService;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.login.bizx.UserEntity.LeaveEntity;
+import com.login.bizx.UserRepository.LeaveRepository;
+
+@Service
+public class LeaveServiceImpl implements LeaveService {
+
+	@Autowired
+	private LeaveRepository leaveRepository;
+
+	@Override
+	public LeaveEntity applyLeave(LeaveEntity leaveEntity) {
+		return leaveRepository.save(leaveEntity);
+	}
+
+	@Override
+	public List<LeaveEntity> getAllLeaves() {
+		return leaveRepository.findAll();
+	}
+
+	@Override
+	public LeaveEntity getLeaveById(Long id) {
+		return leaveRepository.findById(id).orElseThrow(() -> new RuntimeException("Leave not found with id : " + id));
+	}
+
+	@Override
+	public LeaveEntity updateLeave(Long id, LeaveEntity leaveEntity) {
+
+		LeaveEntity existingLeave = getLeaveById(id);
+
+		existingLeave.setEmployeeName(leaveEntity.getEmployeeName());
+		existingLeave.setLeaveType(leaveEntity.getLeaveType());
+		existingLeave.setCompOffDate(leaveEntity.getCompOffDate());
+		existingLeave.setLeaveBalance(leaveEntity.getLeaveBalance());
+		existingLeave.setFromDate(leaveEntity.getFromDate());
+		existingLeave.setToDate(leaveEntity.getToDate());
+		existingLeave.setSession(leaveEntity.getSession());
+		existingLeave.setDaysOfLeave(leaveEntity.getDaysOfLeave());
+		existingLeave.setApprover(leaveEntity.getApprover());
+		existingLeave.setContactAddress(leaveEntity.getContactAddress());
+		existingLeave.setContactNumber(leaveEntity.getContactNumber());
+		existingLeave.setCcTo(leaveEntity.getCcTo());
+		existingLeave.setReason(leaveEntity.getReason());
+		existingLeave.setStatus(leaveEntity.getStatus());
+
+		return leaveRepository.save(existingLeave);
+	}
+
+	@Override
+	public void deleteLeave(Long id) {
+
+		LeaveEntity leaveEntity = getLeaveById(id);
+
+		leaveRepository.delete(leaveEntity);
+	}
+}
+
+
+
+
+
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+
+
+
+spring.application.name=logins
+
+
+
+
+
+
+spring.datasource.url=jdbc:mysql://localhost:3306/leavedb
+spring.datasource.username=root
+spring.datasource.password=Kota@252521
+
+spring.jpa.hibernate.ddl-auto=create
+spring.jpa.show-sql=true
+
+server.port=2121
+
+
+
+
+
+
+
+
+

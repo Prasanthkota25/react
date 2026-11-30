@@ -1,0 +1,154 @@
+/* =========================
+   DATEPICKER ICON FIX (safer)
+========================= */
+.mat-datepicker-toggle {
+  position: absolute;
+  right: 6px;   /* slightly safer than 1px */
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+/* =========================
+   MATERIAL FORM FIELD FIXES
+========================= */
+
+/* safer override instead of deep nesting */
+::ng-deep .leave-form-field .mat-mdc-text-field-wrapper {
+  padding-top: 6px !important;
+  padding-bottom: 6px !important;
+}
+
+/* avoid breaking layout */
+::ng-deep .leave-form-field .mat-mdc-form-field-infix {
+  min-height: 36px !important; /* FIX: 13px was too small */
+}
+
+/* CC field cleanup */
+::ng-deep .cc-field .mat-mdc-form-field-subscript-wrapper {
+  height: 0 !important;
+  overflow: hidden;
+}
+
+/* width */
+.leave-form-field {
+  width: 100% !important;
+}
+
+/* outline color */
+::ng-deep .leave-form-field .mdc-text-field--outlined {
+  --mdc-outlined-text-field-outline-color: rgb(223, 219, 219) !important;
+}
+
+/* hint spacing fix */
+::ng-deep .mat-mdc-form-field-hint-wrapper {
+  padding: 0 !important;
+}
+
+/* =========================
+   CHIP / SELECTED USERS FIX
+========================= */
+
+.selected-employees {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 5px;
+}
+
+/* FIX: removed float (causes layout issues) */
+.selected {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #c0c1c0;
+  margin: 4px 6px 4px 0;
+  padding: 3px 6px;
+  border-radius: 6px;
+  background: #f3f3f3;
+}
+
+/* remove button alignment fix */
+.selected button {
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  line-height: 12px;
+}
+
+/* =========================
+   HOVER STATE
+========================= */
+.cancel-hover:hover {
+  color: red;
+}
+
+/* =========================
+   PAGINATION FIX (flex-safe)
+========================= */
+
+.LftPaginationArea .pagination {
+  margin: 12px 0;
+  display: flex;
+  gap: 4px;
+  padding-left: 0;
+}
+
+.LftPaginationArea .pagination > li {
+  display: flex;
+}
+
+/* icon fix */
+.LftPaginationArea .pagination li.page-item mat-icon {
+  color: #fff;
+  font-size: 2em;
+  height: 25px;
+  width: 20px;
+}
+
+/* button nav */
+button.repNav {
+  height: 25px;
+}
+
+/* =========================
+   RIGHT FILTER AREA
+========================= */
+.RitFilterArea {
+  float: right;
+  margin-top: 12px;
+}
+
+/* =========================
+   FORM CONTROL
+========================= */
+.form-control {
+  appearance: auto;
+  font-size: 12px;
+}
+
+/* dropdown */
+.selectFYR {
+  width: 25%;
+  margin-right: 12px;
+  background: #fff;
+  text-align: left;
+  padding: 1px 8px;
+  height: 29px;
+  border-radius: 2px;
+}
+
+/* select arrow fix */
+::ng-deep .selectFYR .mat-mdc-select-arrow svg {
+  color: black !important;
+}
+
+/* =========================
+   HEADER
+========================= */
+.login-heading {
+  background-color: #dedede;
+  padding: 7px;
+  font-size: 14px;
+  margin-bottom: 10px;
+  text-align: center;
+}

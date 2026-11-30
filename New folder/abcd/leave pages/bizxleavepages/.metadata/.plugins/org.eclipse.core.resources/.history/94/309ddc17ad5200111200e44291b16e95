@@ -1,0 +1,27 @@
+//package com.example.bizx.ics.UserRepository;
+//
+//import org.springframework.data.jpa.repository.JpaRepository;
+//
+//import com.example.bizx.ics.UserEntity.LoginEntity;
+//
+//public interface LoginRepository extends JpaRepository<LoginEntity, Integer> {
+//
+//	LoginEntity findByUsername(String username);
+//
+//}
+
+*
+package com.example.bizx.ics.UserRepository;
+
+**
+
+import org.springframework.data.jpa.repository.JpaRepository;**
+import com.example.bizx.ics.UserEntity.LoginEntity;**
+
+public interface LoginRepository extends JpaRepository<LoginEntity, Integer>*
+{
+ * 
+ *
+
+	LoginEntity findByUsername(String username);**
+}

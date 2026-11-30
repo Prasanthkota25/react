@@ -1,0 +1,73 @@
+package com.sp.RestApi.Userentity;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "Student")
+public class Student {
+
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private int Rollnumber;
+	@Column
+	private String Name;
+	@Column
+	private float Percentage;
+	@Column
+	private String Branch;
+
+	public Student() {
+
+	}
+
+	public Student(String name, float percentage, String branch) {
+		super();
+		Name = name;
+		Percentage = percentage;
+		Branch = branch;
+	}
+
+	public int getRollnumber() {
+		return Rollnumber;
+	}
+
+	public void setRollnumber(int rollnumber) {
+		Rollnumber = rollnumber;
+	}
+
+	public String getName() {
+		return Name;
+	}
+
+	public void setName(String name) {
+		Name = name;
+	}
+
+	public float getPercentage() {
+		return Percentage;
+	}
+
+	public void setPercentage(float percentage) {
+		Percentage = percentage;
+	}
+
+	public String getBranch() {
+		return Branch;
+	}
+
+	public void setBranch(String branch) {
+		Branch = branch;
+	}
+
+	@Override
+	public String toString() {
+		return "Student [Rollnumber=" + Rollnumber + ", Name=" + Name + ", Percentage=" + Percentage + ", Branch="
+				+ Branch + "]";
+	}
+
+}

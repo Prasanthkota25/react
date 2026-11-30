@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Menu Cart</title>
+</head>
+<body>
+    <h2>Welcome to Tiffin Center 🍽️</h2>
+    <div id="menu"></div>
+    <h3>Total Bill: <span id="total">0 Rs</span></h3>
+
+    <script>
+        // Store user name
+        var names = [];
+        names[0] = prompt("New member name?");
+        localStorage.setItem("names", JSON.stringify(names));
+
+        // Item list
+        const items = [
+            { category: "Tiffins", name: "Idly", price: 30 },
+            { category: "Tiffins", name: "Dosa", price: 40 },
+            { category: "Tiffins", name: "Bonda", price: 30 },
+            { category: "Tiffins", name: "Upma", price: 30 },
+            { category: "Tiffins", name: "Vada", price: 30 },
+            { category: "Tiffins", name: "Pongal", price: 50 }
+        ];
+
+        // Display menu with buttons
+        const menuDiv = document.getElementById("menu");
+        items.forEach((item, index) => {
+            menuDiv.innerHTML += `
+                <div>
+                    <strong>${item.name}</strong> - Rs ${item.price}
+                    <input type="number" id="qty${index}" value="1" min="1" style="width:50px;">
+                    <button onclick="addToCart(${index})">Add to Cart</button>
+                </div>
+                <hr>
+            `;
+        });
+
+        // Initialize cart
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+        function addToCart(index) {
+            const qty = parseInt(document.getElementById(`qty${index}`).value);
+            const item = items[index];
+
+            // Check if already in cart
+            const existing = cart.find(i => i.name === item.name);
+            if (existing) {
+                existing.count += qty; // increase quantity
+            } else {
+                cart.push({ name: item.name, price: item.price, count: qty });
+            }
+
+            // Save to localStorage
+            localStorage.setItem("cart", JSON.stringify(cart));
+
+            // Update total bill
+            calculateTotal();
+        }
+
+        function calculateTotal() {
+            let total = 0;
+            cart.forEach(i => {
+                total += i.price * i.count;
+            });
+            document.getElementById("total").innerText = total + " Rs";
+        }
+
+        // Load total if cart already exists
+        calculateTotal();
+    </script>
+</body>
+</html>

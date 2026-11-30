@@ -1,0 +1,123 @@
+Yes — [Microsoft AI Skills Fest / AI Skills Yatra](https://aiskillsfest.event.microsoft.com/?utm_source=chatgpt.com) is useful for a Java developer with 1 year experience, especially for:
+
+* Resume improvement
+* Company switch
+* AI basics understanding
+* Interview discussions
+* Learning AI integration with applications
+
+But understand its real value correctly.
+
+## What AI Skills Yatra Actually Is
+
+It is a Microsoft learning program that teaches:
+
+* Generative AI basics
+* Azure AI services
+* Copilot
+* Prompt engineering
+* AI app concepts
+
+You get:
+
+* Free learning modules
+* Completion badges/certificates
+* Sometimes free exam vouchers
+
+---
+
+# Is It Useful for Java Developers?
+
+## YES — if you combine it with projects.
+
+Because companies now want:
+
+* Backend developers
+* Who can integrate AI APIs
+
+Example:
+Java + Spring Boot + OpenAI API
+
+That combination is in demand.
+
+AI Skills Yatra helps you understand:
+
+* How AI APIs work
+* AI concepts
+* Azure AI ecosystem
+
+---
+
+# But Important:
+
+Only the certificate alone is NOT enough.
+
+For interviews, this is stronger:
+
+## BEST COMBINATION
+
+* AI Skills Yatra certificate
+* One Spring Boot AI project
+* GitHub upload
+
+That gives much better impact.
+
+---
+
+# Example Interview Answer
+
+If interviewer asks:
+
+“Do you have AI experience?”
+
+You can say:
+
+> “I completed Microsoft AI Skills Yatra and built a Spring Boot chatbot using OpenAI APIs.”
+
+That sounds much stronger than only saying:
+“I completed an AI course.”
+
+---
+
+# Best AI + Java Project After Yatra
+
+Build:
+
+## AI Chatbot using Spring Boot
+
+Tech:
+
+* Java
+* Spring Boot
+* OpenAI API
+* REST API
+
+This is enough to impress many 1–2 year experience interviews.
+
+---
+
+# Should You Do It?
+
+## YES if:
+
+* It is free
+* You are planning company change
+* You want AI exposure
+* You are backend/Java developer
+
+## NO if:
+
+* You expect it alone to get jobs
+
+Projects + skills matter more.
+
+---
+
+# Recommended Next Step
+
+1. Complete AI Skills Yatra
+2. Learn OpenAI API in Java
+3. Build one AI project
+4. Add it in resume + GitHub
+
+That is one of the best low-cost career upgrades for a Java fresher/junior developer right now.

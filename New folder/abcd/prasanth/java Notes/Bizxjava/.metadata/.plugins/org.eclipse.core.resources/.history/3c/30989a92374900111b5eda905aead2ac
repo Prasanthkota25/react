@@ -1,0 +1,8 @@
+package com.infinte.bizx.UserEntity;
+
+import jakarta.persistence.Entity;
+
+@Entity
+public class LeaveEntity {
+
+}

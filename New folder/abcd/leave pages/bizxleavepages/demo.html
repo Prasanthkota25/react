@@ -1,0 +1,451 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BizX Portal</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<style>
+    :root {
+  --bizx-nav: #1a1a1a;
+  --bizx-header: #23395d;
+  --bizx-sidebar-bg: #d1dce5;
+  --bizx-sidebar-link: #c0c8d1;
+  --bizx-text-on-dark: #ffffff;
+  --bizx-border: rgba(255, 255, 255, 0.9);
+  --bizx-navbar-height: 52px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body.bizx-page {
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--bizx-text-on-dark);
+  background-color: #5a6f85;
+  background-image:
+    repeating-linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.06) 0,
+      rgba(255, 255, 255, 0.06) 1px,
+      transparent 1px,
+      transparent 6px
+    ),
+    linear-gradient(180deg, #6b8098 0%, #4a6178 45%, #5a7088 100%);
+  background-attachment: fixed;
+}
+
+/* Navbar */
+.bizx-navbar {
+  background-color: var(--bizx-nav) !important;
+  min-height: var(--bizx-navbar-height);
+  padding-top: 0.35rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.bizx-navbar .container-fluid {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.bizx-logo {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--bizx-text-on-dark);
+  text-decoration: none;
+  line-height: 1;
+}
+
+.bizx-logo-x {
+  font-style: italic;
+  font-weight: 800;
+}
+
+.bizx-search-wrap {
+  position: relative;
+  width: min(100%, 320px);
+}
+
+.bizx-search {
+  background-color: #2a2a2a;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+  color: var(--bizx-text-on-dark);
+  padding: 0.45rem 2.5rem 0.45rem 1rem;
+  font-size: 0.875rem;
+}
+
+.bizx-search::placeholder {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.bizx-search:focus {
+  background-color: #2a2a2a;
+  border-color: rgba(255, 255, 255, 0.65);
+  color: var(--bizx-text-on-dark);
+  box-shadow: none;
+}
+
+.bizx-search-icon {
+  position: absolute;
+  right: 0.85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(255, 255, 255, 0.75);
+  pointer-events: none;
+}
+
+.bizx-user-block {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--bizx-text-on-dark);
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+.bizx-nav-icons {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.bizx-nav-icons .nav-icon-btn {
+  color: var(--bizx-text-on-dark);
+  font-size: 1.15rem;
+  line-height: 1;
+  text-decoration: none;
+  opacity: 0.95;
+}
+
+.bizx-nav-icons .nav-icon-btn:hover {
+  color: var(--bizx-text-on-dark);
+  opacity: 1;
+}
+
+/* Main layout */
+.bizx-body {
+  padding-top: calc(var(--bizx-navbar-height) + 0.75rem);
+  padding-bottom: 1.5rem;
+}
+
+.bizx-sidebar {
+  padding: 0 0.75rem 0 1rem;
+}
+
+.bizx-panel {
+  margin-bottom: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.bizx-panel-header {
+  background-color: var(--bizx-header);
+  color: var(--bizx-text-on-dark);
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 0.45rem 0.75rem;
+}
+
+.bizx-panel-body {
+  background-color: var(--bizx-sidebar-bg);
+  color: #1a1a1a;
+  padding: 0.65rem 0.75rem;
+}
+
+.bizx-hr-label {
+  font-size: 0.75rem;
+  margin-bottom: 0.15rem;
+}
+
+.bizx-hr-name {
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.bizx-link-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.bizx-link-item {
+  display: block;
+  background-color: var(--bizx-sidebar-link);
+  color: #1a1a1a;
+  text-decoration: none;
+  font-size: 0.8rem;
+  padding: 0.45rem 0.65rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.85);
+}
+
+.bizx-link-item:last-child {
+  border-bottom: none;
+}
+
+.bizx-link-item:hover {
+  background-color: #b5bec8;
+  color: #1a1a1a;
+}
+
+/* Tile grid */
+.bizx-main {
+  padding: 0 1rem 0 0.25rem;
+}
+
+.bizx-tile-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  border: 2px solid var(--bizx-border);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.bizx-tile {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  background-color: var(--bizx-header);
+  border: 1px solid var(--bizx-border);
+  color: var(--bizx-text-on-dark);
+  text-decoration: none;
+  padding: 0.5rem;
+  text-align: center;
+  transition: background-color 0.15s ease;
+}
+
+.bizx-tile:hover {
+  background-color: #2f4f73;
+  color: var(--bizx-text-on-dark);
+}
+
+.bizx-tile-icon {
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+  line-height: 1;
+}
+
+.bizx-tile-label {
+  font-size: clamp(0.65rem, 1vw, 0.78rem);
+  line-height: 1.15;
+  max-width: 95%;
+}
+
+.bizx-tile--empty {
+  background: transparent;
+  pointer-events: none;
+  border-color: var(--bizx-border);
+}
+
+/* Responsive */
+@media (max-width: 991.98px) {
+  .bizx-sidebar {
+    padding: 0 1rem 0.75rem;
+  }
+
+  .bizx-main {
+    padding: 0 1rem;
+  }
+
+  .bizx-tile-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .bizx-tile--empty {
+    display: none;
+  }
+
+  .bizx-user-block span {
+    max-width: 140px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .bizx-tile-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .bizx-search-wrap {
+    width: 100%;
+    max-width: 220px;
+  }
+
+  .bizx-nav-icons {
+    gap: 0.5rem;
+  }
+}
+
+
+</style>
+</head>
+<body class="bizx-page">
+
+
+
+  <nav class="navbar navbar-expand-lg navbar-dark bizx-navbar fixed-top">
+    <div class="container-fluid px-3">
+      <a class="bizx-logo navbar-brand me-3" href="#">Biz<span class="bizx-logo-x">X</span></a>
+
+      <div class="d-flex flex-grow-1 align-items-center justify-content-end justify-content-lg-center gap-3">
+        <div class="bizx-search-wrap">
+          <input type="search" class="form-control bizx-search" placeholder="Search Employee Profile" aria-label="Search Employee Profile">
+          <i class="bi bi-search bizx-search-icon" aria-hidden="true"></i>
+        </div>
+      </div>
+
+      <div class="d-flex align-items-center gap-3 ms-3">
+        <div class="bizx-user-block">
+          <i class="bi bi-person-circle" aria-hidden="true"></i>
+          <span>Kota Janaki Naga Prasanth</span>
+          <i class="bi bi-chevron-down small" aria-hidden="true"></i>
+        </div>
+        <div class="bizx-nav-icons">
+          <a href="#" class="nav-icon-btn" aria-label="Help"><i class="bi bi-life-preserver"></i></a>
+          <a href="#" class="nav-icon-btn" aria-label="Notifications"><i class="bi bi-megaphone"></i></a>
+          <a href="#" class="nav-icon-btn" aria-label="Menu"><i class="bi bi-list"></i></a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container-fluid bizx-body">
+    <div class="row g-0">
+      <aside class="col-lg-2 bizx-sidebar">
+        <section class="bizx-panel">
+          <div class="bizx-panel-header">HR Partner</div>
+          <div class="bizx-panel-body">
+            <div class="bizx-hr-label">HR Partner Name:</div>
+            <div class="bizx-hr-name">Shiva Sharma (1029189)</div>
+          </div>
+        </section>
+
+        <section class="bizx-panel">
+          <div class="bizx-panel-header">Popular Links</div>
+          <div class="bizx-panel-body p-0">
+            <ul class="bizx-link-list">
+              <li><a href="#" class="bizx-link-item">Holiday Lists</a></li>
+              <li><a href="#" class="bizx-link-item">Leave Policy</a></li>
+              <li><a href="#" class="bizx-link-item">Rootz</a></li>
+              <li><a href="#" class="bizx-link-item">Create RIN (BrassRing)</a></li>
+              <li><a href="#" class="bizx-link-item">Create RIN (BrassRing - Zyter Employee)</a></li>
+              <li><a href="#" class="bizx-link-item">Employee Referral Portal</a></li>
+              <li><a href="#" class="bizx-link-item">Employee Referral Process</a></li>
+            </ul>
+          </div>
+        </section>
+      </aside>
+
+      <div class="col-lg-10 bizx-main">
+        <div class="bizx-tile-grid">
+          <a href="#" class="bizx-tile">
+            <i class="bi bi-cash-coin bizx-tile-icon" aria-hidden="true"></i>
+            <span class="bizx-tile-label">Asset Management</span>
+          </a>
+          <a href="#" class="bizx-tile">
+            <i class="bi bi-person-badge bizx-tile-icon" aria-hidden="true"></i>
+            <span class="bizx-tile-label">ELM</span>
+          </a>
+          <a href="#" class="bizx-tile">
+            <i class="bi bi-award bizx-tile-icon" aria-hidden="true"></i>
+            <span class="bizx-tile-label">Brand Vault</span>
+          </a>
+          <a href="#" class="bizx-tile">
+            <i class="bi bi-people-fill bizx-tile-icon" aria-hidden="true"></i>
+            <span class="bizx-tile-label">Core HR</span>
+          </a>
+          <a href="#" class="bizx-tile">
+            <i class="bi bi-heart-pulse bizx-tile-icon" aria-hidden="true"></i>
+            <span class="bizx-tile-label">Covid Vaccination</span>
+          </a>
+          <a href="#" class="bizx-tile">
+            <i class="bi bi-wallet2 bizx-tile-icon" aria-hidden="true"></i>
+            <span class="bizx-tile-label">Expense</span>
+          </a>
+          <a href="#" class="bizx-tile">
+            <i class="bi bi-exclamation-triangle bizx-tile-icon" aria-hidden="true"></i>
+            <span class="bizx-tile-label">Incident Management</span>
+          </a>
+          <a href="#" class="bizx-tile">
+            <i class="bi bi-display bizx-tile-icon" aria-hidden="true"></i>
+            <span class="bizx-tile-label">Infinite Horizons</span>
+          </a>
+          <a href="#" class="bizx-tile">
+            <i class="bi bi-shield-lock bizx-tile-icon" aria-hidden="true"></i>
+            <span class="bizx-tile-label">Information Security</span>
+          </a>
+          <a href="#" class="bizx-tile">
+            <i class="bi bi-calendar3 bizx-tile-icon" aria-hidden="true"></i>
+            <span class="bizx-tile-label">Leave</span>
+          </a>
+          <a href="#" class="bizx-tile">
+            <i class="bi bi-bar-chart bizx-tile-icon" aria-hidden="true"></i>
+            <span class="bizx-tile-label">MIS</span>
+          </a>
+          <a href="#" class="bizx-tile">
+            <i class="bi bi-cart3 bizx-tile-icon" aria-hidden="true"></i>
+            <span class="bizx-tile-label">Procurement</span>
+          </a>
+          <a href="#" class="bizx-tile">
+            <i class="bi bi-pie-chart bizx-tile-icon" aria-hidden="true"></i>
+            <span class="bizx-tile-label">Project</span>
+          </a>
+          <a href="#" class="bizx-tile">
+            <i class="bi bi-person-plus bizx-tile-icon" aria-hidden="true"></i>
+            <span class="bizx-tile-label">Recruitment</span>
+          </a>
+          <a href="#" class="bizx-tile">
+            <i class="bi bi-lightbulb bizx-tile-icon" aria-hidden="true"></i>
+            <span class="bizx-tile-label">Skill Pack</span>
+          </a>
+          <a href="#" class="bizx-tile">
+            <i class="bi bi-person-vcard bizx-tile-icon" aria-hidden="true"></i>
+            <span class="bizx-tile-label">Rootz</span>
+          </a>
+          <a href="#" class="bizx-tile">
+            <i class="bi bi-clock-history bizx-tile-icon" aria-hidden="true"></i>
+            <span class="bizx-tile-label">Timesheet</span>
+          </a>
+          <a href="#" class="bizx-tile">
+            <i class="bi bi-airplane bizx-tile-icon" aria-hidden="true"></i>
+            <span class="bizx-tile-label">Travel</span>
+          </a>
+          <a href="#" class="bizx-tile">
+            <i class="bi bi-tag bizx-tile-icon" aria-hidden="true"></i>
+            <span class="bizx-tile-label">Visa</span>
+          </a>
+          <a href="#" class="bizx-tile">
+            <i class="bi bi-gear bizx-tile-icon" aria-hidden="true"></i>
+            <span class="bizx-tile-label">Service Management</span>
+          </a>
+          <div class="bizx-tile bizx-tile--empty" aria-hidden="true"></div>
+          <div class="bizx-tile bizx-tile--empty" aria-hidden="true"></div>
+          <div class="bizx-tile bizx-tile--empty" aria-hidden="true"></div>
+          <div class="bizx-tile bizx-tile--empty" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+

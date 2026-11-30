@@ -1,0 +1,12 @@
+package com.infinte.bizx.UserEntity;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "LeaveMasterDetail")
+public class LeaveEntity {
+
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+}

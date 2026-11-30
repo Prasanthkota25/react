@@ -1,0 +1,49 @@
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Mulish:wght@300;400;500;600&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy-darkest:  #0d1b2a;
+  --navy-dark:     #152232;
+  --navy-mid:      #1c2e42;
+  --navy-card:     #1e3048;
+  --navy-card-hover: #243a57;
+  --navy-border:   #2a4060;
+  --navy-sidebar:  #16293d;
+
+  --accent-blue:   #4a9eda;
+  --accent-glow:   rgba(74,158,218,0.18);
+  --accent-light:  #7bbfe8;
+
+  --text-primary:  #e8f0f8;
+  --text-secondary:#8faec8;
+  --text-muted:    #5a7a96;
+
+  --white:         #ffffff;
+  --selected-tile: #0f1e2d;
+
+  --font-display:  'Rajdhani', sans-serif;
+  --font-body:     'Mulish', sans-serif;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  --shadow-card: 0 4px 20px rgba(0,0,0,0.35);
+  --shadow-hover: 0 8px 32px rgba(0,0,0,0.5);
+  --transition: 0.22s cubic-bezier(0.4,0,0.2,1);
+}
+
+html, body, #root {
+  height: 100%;
+  background: var(--navy-darkest);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--navy-dark); }
+::-webkit-scrollbar-thumb { background: var(--navy-border); border-radius: 3px; }

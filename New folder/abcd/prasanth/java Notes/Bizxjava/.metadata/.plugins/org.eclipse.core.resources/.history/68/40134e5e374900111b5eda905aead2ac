@@ -1,0 +1,12 @@
+spring.application.name=bizxjava
+
+
+
+spring.datasource.url=jdbc:mysql://localhost:3306/bizxjava
+spring.datasource.username=root
+spring.datasource.password=Kota@252521
+
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+
+server.port=2121

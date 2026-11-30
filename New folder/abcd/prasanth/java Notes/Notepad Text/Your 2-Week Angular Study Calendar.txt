@@ -1,0 +1,269 @@
+Your **2-Week Angular Study Calendar PDF** is ready!
+👉 **Download here:**
+[📄 Download angular_2_week_study_calendar.pdf](sandbox:/mnt/data/angular_2_week_study_calendar.pdf)
+
+---
+
+# ✅ Now here is the **Step-by-Step Angular Project Guide**
+
+Below is a complete beginner-friendly guide to build a resume-level Angular project in **1 week**.
+
+---
+
+# ⭐ **Project: Product Inventory Management App (Beginner Friendly)**
+
+Features included:
+
+* Standalone Components
+* Routing
+* Services
+* Forms (Reactive)
+* API Integration (JSONPlaceholder or your own mock API)
+* Angular Material UI
+* Deployment
+
+You can easily showcase this in your portfolio.
+
+---
+
+# 🎯 **Project Structure**
+
+```
+src/
+ ├── app/
+ │    ├── app.routes.ts
+ │    ├── app.component.ts
+ │    ├── components/
+ │    │      ├── product-list/
+ │    │      ├── product-add/
+ │    │      └── product-edit/
+ │    ├── services/
+ │    │      └── product.service.ts
+ │    └── models/
+ │           └── product.model.ts
+```
+
+---
+
+# 🧱 **Step 1 — Create Project**
+
+```
+ng new product-app --standalone
+cd product-app
+```
+
+---
+
+# 🧱 **Step 2 — Create Routes**
+
+Create `app.routes.ts`:
+
+```ts
+import { Routes } from '@angular/router';
+import { ProductListComponent } from './components/product-list/product-list.component';
+import { ProductAddComponent } from './components/product-add/product-add.component';
+import { ProductEditComponent } from './components/product-edit/product-edit.component';
+
+export const routes: Routes = [
+  { path: '', component: ProductListComponent },
+  { path: 'add', component: ProductAddComponent },
+  { path: 'edit/:id', component: ProductEditComponent }
+];
+```
+
+---
+
+# 🧱 **Step 3 — Create Model**
+
+`product.model.ts`:
+
+```ts
+export interface Product {
+  id?: number;
+  name: string;
+  price: number;
+  quantity: number;
+}
+```
+
+---
+
+# 🧱 **Step 4 — Create Service (API Integration)**
+
+`product.service.ts`:
+
+```ts
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Product } from '../models/product.model';
+import { Observable } from 'rxjs';
+
+@Injectable({ providedIn: 'root' })
+export class ProductService {
+  private api = "https://jsonplaceholder.typicode.com/posts"; // Replace with real API
+
+  constructor(private http: HttpClient) {}
+
+  getProducts(): Observable<Product[]> {
+    return this.http.get<Product[]>(this.api);
+  }
+
+  addProduct(data: Product) {
+    return this.http.post(this.api, data);
+  }
+
+  updateProduct(id: number, data: Product) {
+    return this.http.put(`${this.api}/${id}`, data);
+  }
+
+  deleteProduct(id: number) {
+    return this.http.delete(`${this.api}/${id}`);
+  }
+}
+```
+
+---
+
+# 🧱 **Step 5 — Install Angular Material**
+
+```
+ng add @angular/material
+```
+
+Use components like:
+
+* MatCard
+* MatButton
+* MatInput
+* MatTable
+
+---
+
+# 🧱 **Step 6 — Create Components**
+
+```
+ng g c components/product-list --standalone
+ng g c components/product-add --standalone
+ng g c components/product-edit --standalone
+```
+
+---
+
+# 🧱 **Step 7 — Product List Page**
+
+Features:
+
+* Fetch products
+* Display in Material Table
+* Buttons to Edit / Delete
+
+```ts
+import { Component, OnInit } from '@angular/core';
+import { ProductService } from '../../services/product.service';
+import { Product } from '../../models/product.model';
+
+@Component({
+  selector: 'app-product-list',
+  standalone: true,
+  templateUrl: './product-list.component.html'
+})
+export class ProductListComponent implements OnInit {
+  products: Product[] = [];
+  
+  constructor(private productService: ProductService) {}
+
+  ngOnInit() {
+    this.load();
+  }
+
+  load() {
+    this.productService.getProducts().subscribe(res => {
+      this.products = res;
+    });
+  }
+
+  delete(id: number) {
+    if (confirm("Delete product?")) {
+      this.productService.deleteProduct(id).subscribe(() => this.load());
+    }
+  }
+}
+```
+
+---
+
+# 🧱 **Step 8 — Product Add Form (Reactive Forms)**
+
+```ts
+import { Component } from '@angular/core';
+import { FormGroup, FormControl, Validators, ReactiveFormsModule } from '@angular/forms';
+import { ProductService } from '../../services/product.service';
+
+@Component({
+  selector: 'app-product-add',
+  standalone: true,
+  imports: [ReactiveFormsModule],
+  templateUrl: './product-add.component.html'
+})
+export class ProductAddComponent {
+  form = new FormGroup({
+    name: new FormControl('', Validators.required),
+    price: new FormControl(0, Validators.required),
+    quantity: new FormControl(1, Validators.required)
+  });
+
+  constructor(private productService: ProductService) {}
+
+  save() {
+    this.productService.addProduct(this.form.value).subscribe(() => {
+      alert("Product added!");
+    });
+  }
+}
+```
+
+---
+
+# 🧱 **Step 9 — Product Edit Form**
+
+Similar to Add, but load data by ID.
+
+---
+
+# 🧱 **Step 10 — Final Step: Deploy**
+
+### Option 1 — **Netlify**
+
+```
+ng build
+netlify deploy --prod --dir=dist/product-app/browser
+```
+
+### Option 2 — **Vercel**
+
+```
+npm i -g vercel
+vercel
+```
+
+### Option 3 — **Firebase**
+
+```
+npm install -g firebase-tools
+firebase login
+firebase init
+firebase deploy
+```
+
+---
+
+# 🎉 Your Project Is Ready for Resume!
+
+If you want, I can also generate:
+
+✅ Full downloadable **project documentation PDF**
+✅ **Resume bullet points** for this project
+✅ GitHub README.md
+✅ Source code templates
+
+Just tell me **what you want next**!

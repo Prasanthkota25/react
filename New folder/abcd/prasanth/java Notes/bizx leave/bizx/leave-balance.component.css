@@ -1,0 +1,75 @@
+.search-header-div {
+  display: flex;
+  justify-content: flex-end;
+  padding-right: 0px;
+}
+
+.SubHead {
+  margin: 0px;
+}
+
+.title-div {
+  align-content: flex-end;
+  padding-left: 0px;
+}
+
+::ng-deep .leave-form-field .mat-mdc-text-field-wrapper.mdc-text-field--outlined .mat-mdc-form-field-infix {
+  padding-top: 6px !important;
+  padding-bottom: 6px !important;
+}
+
+::ng-deep .search-field .mat-mdc-text-field-wrapper.mdc-text-field--outlined .mat-mdc-form-field-infix {
+  padding-top: 3px !important;
+  padding-bottom: 3px !important;
+}
+
+::ng-deep .search-field .mdc-text-field--outlined {
+  height: 31px !important;
+}
+
+::ng-deep .leave-form-field .mat-mdc-form-field-infix {
+  min-height: 13px !important;
+}
+
+.leave-form-field {
+  width: 100%;
+}
+
+::ng-deep .leave-form-field .mdc-text-field--outlined {
+  --mdc-outlined-text-field-outline-color: rgb(223, 219, 219) !important;
+}
+
+::ng-deep .search-field .mat-mdc-form-field-subscript-wrapper{
+    height: 0px !important;
+}
+
+.suggestions{
+    border-radius: 6px;
+}
+
+.suggestions a:hover{
+    background-color: #f2f2f2;
+}
+
+.suggestions a{
+    text-decoration: none;
+}
+
+.suggestions ul {
+    padding: 0px;
+}
+
+.user-button{
+    background: none;
+    border: none;
+    cursor: default;
+}
+
+.link-text {
+  color: #0086cb;
+  text-decoration: none;
+}
+
+  .link-text:hover {
+    color: #102d70;
+  }

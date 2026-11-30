@@ -1,0 +1,83 @@
+Here is a simple **login form with validation in HTML + JavaScript**.
+You can copy-paste and use it directly.
+
+---
+
+## ✅ **HTML Login Form With Validation**
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login Form Validation</title>
+
+<style>
+    body { font-family: Arial; }
+    .container { width: 300px; margin: 80px auto; }
+    input { width: 100%; padding: 10px; margin: 8px 0; }
+    button { width: 100%; padding: 10px; background: blue; color: white; border: none; }
+    .error { color: red; font-size: 14px; }
+</style>
+
+<script>
+function validateForm() {
+    let email = document.forms["loginForm"]["email"].value;
+    let password = document.forms["loginForm"]["password"].value;
+    let errorMsg = "";
+
+    // Email validation
+    let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+    if (!email.match(emailPattern)) {
+        errorMsg += "Enter a valid email address.<br>";
+    }
+
+    // Password validation
+    if (password.length < 6) {
+        errorMsg += "Password must be at least 6 characters.<br>";
+    }
+
+    // Show errors
+    document.getElementById("error").innerHTML = errorMsg;
+
+    // If error exists, stop form submission
+    return errorMsg === "";
+}
+</script>
+
+</head>
+<body>
+
+<div class="container">
+    <h2>Login</h2>
+
+    <form name="loginForm" onsubmit="return validateForm()">
+        <input type="text" name="email" placeholder="Email">
+        <input type="password" name="password" placeholder="Password">
+
+        <div id="error" class="error"></div>
+
+        <button type="submit">Login</button>
+    </form>
+</div>
+
+</body>
+</html>
+```
+
+---
+
+## ✔ What this form validates:
+
+* Email format (example: [user@example.com](mailto:user@example.com))
+* Password must be at least **6 characters**
+* Shows error messages without reloading the page
+
+---
+
+If you want:
+✅ validation using **HTML only**
+✅ a **stronger password checker**
+✅ Bootstrap / Tailwind form
+just tell me!

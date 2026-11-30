@@ -1,0 +1,137 @@
+items name 
+items count 
+items price 
+total price 
+
+
+
+ let items = "Tiffins";
+        let itemsname = "Idly";
+        let itemcount = 1;
+        let itemprice = 40;
+
+        console.log(items);
+        console.log(itemsname);
+        console.log(itemcount);
+        console.log(itemprice);
+
+
+
+
+
+
+
+
+
+
+
+
+To write this code in a **static way for all items**, you can use an **array of objects** to represent multiple items, each with its name, count, and price. Here's how you can structure it:
+
+```html
+<script>
+    // Static list of items
+    const items = [
+        { category: "Tiffins", name: "Idly", count: 1, price: 40 },
+        { category: "Tiffins", name: "Dosa", count: 2, price: 50 },
+        { category: "Tiffins", name: "Vada", count: 3, price: 30 },
+        { category: "Tiffins", name: "Upma", count: 1, price: 35 }
+    ];
+
+    // Display each item
+    items.forEach(item => {
+        console.log("Category:", item.category);
+        console.log("Item Name:", item.name);
+        console.log("Item Count:", item.count);
+        console.log("Item Price:", item.price);
+        console.log("----------------------");
+    });
+</script>
+```
+
+### 🧾 Explanation:
+- `items` is an array containing multiple objects.
+- Each object represents a food item with its `category`, `name`, `count`, and `price`.
+- `forEach` is used to loop through and print each item's details.
+
+Would you like to make this dynamic later using user input or a form?
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+After logging each item's details using `forEach`, you might want to perform additional operations depending on your goal. Here are a few useful next steps you could consider:
+
+---
+
+### 🧮 1. Calculate the Total Price
+```js
+const totalPrice = items.reduce((sum, item) => sum + item.price * item.count, 0);
+console.log("Total Price:", totalPrice);
+```
+
+---
+
+### 📊 2. Group Items by Category
+```js
+const groupedItems = items.reduce((acc, item) => {
+    const category = item.category.trim();
+    if (!acc[category]) acc[category] = [];
+    acc[category].push(item);
+    return acc;
+}, {});
+console.log("Grouped Items:", groupedItems);
+```
+
+---
+
+### 🧾 3. Generate a Bill Summary
+```js
+console.log("🧾 Bill Summary:");
+items.forEach(item => {
+    console.log(`${item.name.trim()} x${item.count} = ₹${item.price * item.count}`);
+});
+console.log("Total: ₹" + totalPrice);
+```
+
+---
+
+### 🧹 4. Clean Up Whitespace
+If you want to tidy up the strings:
+```js
+items.forEach(item => {
+    item.category = item.category.trim();
+    item.name = item.name.trim();
+});
+```
+
+---
+
+### 🔍 5. Filter Items (e.g., Veg Only)
+```js
+const vegItems = items.filter(item => item.category.trim() === "Veg");
+console.log("Veg Items:", vegItems);
+```
+
+---
+
+Would you like to format this into a printable bill, sort by price, or maybe export it to a file?
+

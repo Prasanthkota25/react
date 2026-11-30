@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Leave Balance Summary</title>
+
+<style>
+/* ===== BODY BACKGROUND ===== */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom, #1d2b3a, #4b6b80);
+}
+
+/* ===== HEADER ===== */
+.header {
+    background: #1b2735;
+    color: #fff;
+    padding: 12px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header .logo {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.header .right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.search-box {
+    padding: 6px 10px;
+    border: 1px solid #aaa;
+    border-radius: 3px;
+    width: 220px;
+}
+
+/* ===== MAIN CONTAINER ===== */
+.main-box {
+    background: #efefef;
+    margin: 25px;
+    padding: 25px;
+    border-radius: 6px;
+}
+
+/* ===== TITLE ===== */
+.title {
+    font-size: 20px;
+    font-weight: bold;
+    color: #222;
+}
+
+.divider {
+    margin-top: 10px;
+    margin-bottom: 20px;
+    height: 1px;
+    background: #999;
+}
+
+/* ===== DROPDOWN ===== */
+.year-section label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.year-section select {
+    padding: 8px;
+    width: 220px;
+    border-radius: 4px;
+    border: 1px solid #bbb;
+}
+
+/* ===== TABLE ===== */
+.table-container {
+    margin-top: 25px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead {
+    background: #3f4f67;
+    color: white;
+}
+
+th {
+    padding: 12px;
+    text-align: center;
+    font-weight: bold;
+}
+
+td {
+    padding: 10px;
+    text-align: center;
+}
+
+tbody tr:nth-child(even) {
+    background: #e3e3e3;
+}
+
+/* ===== LINKS ===== */
+.link {
+    color: #0073e6;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.link:hover {
+    text-decoration: underline;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background: #1b2735;
+    color: white;
+    padding: 8px 15px;
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== HEADER ===== -->
+<div class="header">
+    <div class="logo">BizX</div>
+
+    <div class="right">
+        <input type="text" class="search-box" placeholder="Search Employee Profile">
+        <div>Kota Janaki Naga Prasanth ▼</div>
+        <div>⚙</div>
+        <div>☰</div>
+    </div>
+</div>
+
+<!-- ===== MAIN CONTENT ===== -->
+<div class="main-box">
+
+    <div class="title">LEAVE BALANCE SUMMARY</div>
+    <div class="divider"></div>
+
+    <div class="year-section">
+        <label>Select Year</label>
+        <select>
+            <option selected>2026</option>
+            <option>2025</option>
+            <option>2024</option>
+        </select>
+    </div>
+
+    <!-- TABLE -->
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Leave Type</th>
+                    <th>Opening Balance</th>
+                    <th>Earned</th>
+                    <th>Applied</th>
+                    <th>Approved</th>
+                    <th>Cancelled</th>
+                    <th>Available Leave Balance</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td><span class="link">Privilege Leave</span></td>
+                    <td>6.5</td>
+                    <td><span class="link">4.25</span></td>
+                    <td>0</td>
+                    <td>0</td>
+                    <td>0</td>
+                    <td>10.75</td>
+                </tr>
+
+                <tr>
+                    <td><span class="link">Casual / Sick Leave</span></td>
+                    <td>0</td>
+                    <td><span class="link">4</span></td>
+                    <td>0</td>
+                    <td>1</td>
+                    <td>0</td>
+                    <td>3</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<!-- ===== FOOTER ===== -->
+<div class="footer">
+    <div>Version 1.0.7</div>
+    <div>Copyright © 2026 | All Rights Reserved | Infinite Computer Solutions</div>
+</div>
+
+</body>
+</html>
