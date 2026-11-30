@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+    <style>
+         body {
+            background-color: darkorange;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        form {
+            max-width: 500px;
+            margin: auto;
+            margin-top: 100px;
+            margin-bottom: 50px;
+            background: #fff;
+            padding: 40px;
+            border-radius: 40px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .button {
+            cursor: pointer;
+        }
+    </style>
+
+    <form id="form">
+        <h1>Registration Form</h1>
+        <label >  last Name :</label>
+         <br> 
+        <input  type="text" pattern="[A-Za-z]+" title="Please enter only letters." > 
+        <br>
+        <label > First Name :</label>
+        <br> 
+        <input  type="text" pattern="[A-Za-z]+" title="Please enter only letters." >
+        <br>
+        <label > User Name :</label> 
+        <br>
+        <input   type="text" pattern="[A-Za-z]+" title="Please enter only letters." >
+        <br>
+        <label> Phone number :</label>
+        <br>
+        <input type="text" pattern="[0-9]*" title="Please enter numbers only" >
+        <br>
+        <label> Gmail ID :</label>
+        <br>
+        <input >
+        <br>
+        <label> Create Password :</label>
+        <br>
+        <input type="Password" min="8" max="12" >
+        <br>
+        <label> Conform Password :</label>
+        <br>
+        <input type="Password"min="8" max="12"   required>
+        <br>
+        <label> Age :</label>
+        <br>
+        <input type="number" min="10" max="40" required>
+        <br>
+        <label>Gender :</label>
+        <br>
+        <input type="radio" id="male" name="Gender" value="male" required>
+        <label for="male"> Male</label> 
+        <input type="radio" id="Female" name="Gender" value="Female" required>
+        <label for="Female">Female</label>
+        <input type="radio" id="other" name="Gender" value="other" required>
+        <label for="other">other</label>
+        <Br>
+        <label></label>
+        <input type="checkbox" required> if details are correct click on the box 
+        <br>
+        <br>
+        <button>
+            Registration
+        </button>
+        <button>
+            <a href="jsform.html"> Login</a>
+           
+        </button>
+        <div id="error" style="color:black; text-align: center; margin-top: 20px;"></div>
+
+
+        <script>
+            const UserName  = document.getElementById('User Name');
+            const Password = document.getElementById('password');
+            const errorElement = document.getElementById('error');
+            const form = document.getElementById('form');
+
+            
+        form.addEventListener('Login', (e) => {
+            let messages = [];
+
+            if (Uname.value.trim() === '') {
+                messages.push('Name is required');
+            }
+
+            if (password.value.length <= 6) {
+                messages.push('Password must be longer than 6 characters');
+            }
+
+            if (password.value.length >= 20) {
+                messages.push('Password must be less than 20 characters');
+            }
+
+            if (messages.length > 0) {
+                e.preventDefault();
+                errorElement.innerText = messages.join(', ');
+            } else {
+                errorElement.innerText = '';
+                alert('Form submitted successfully!');
+            }
+        });
+
+        </script>
+
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+
+</body>
+</html>

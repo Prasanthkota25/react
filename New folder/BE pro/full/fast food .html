@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fast Food</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <div class="container-fluid bg-light sticky-top">
+          <div class="logo-left">
+            <img width="105" src="hotel-prasanth-international2.png">
+        </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="nav nav-underline">
+              <li class="nav-item">
+                <a class="nav-link active" href="mainhotel.html">Home</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="ms-auto cart-area">
+            <i class="fa fa-shopping-cart cart-icon"></i>
+            <a href="cart.html"> <span id="count">0</span></a>
+          </div>
+        </div>
+      </nav>
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+ <style>
+
+    *{
+        margin: 0;
+        padding: 0;
+    }
+        body {
+            background-color: darkorange;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        footer {
+        background-color: black;
+        color: whitesmoke;
+        padding: 5px;
+      }
+        nav {
+            background-color: #fff;
+            padding: 10px;
+            text-align: left;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: black;
+            font-weight: bold;
+           
+        }
+
+        .btn {
+            background-color: #ccc;
+            padding: 5px 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        h2, h3 {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .row {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            padding: 40px;
+        }
+
+        .column {
+            background-color: white;
+            padding: 5px;
+            border-radius: 10px;
+            text-align: center;
+            width: 250px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .column img {
+            width: 100%;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        .money {
+            font-weight: bold;
+            color: green;
+            cursor: pointer;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            font-size: 1.1em;
+        }
+        .total-price {
+            text-align: center;
+            font-size: 1.5em;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        .cart{
+            display: flex;
+
+            justify-content: space-between;
+            align-items: center;
+            padding: 0px 5px;
+            width: 50px;
+        }
+        .logo-left {
+        display: inline-block;
+        width: 150px;
+        float: left;
+        padding: 12px;
+        }
+        .menu {
+    display: flexbox;
+    width: 75%;
+    margin-top: 50px;
+    margin-left: -30px;
+    float: left;
+    padding: 10px;
+    margin: 15px;
+}
+
+
+#count {
+    position: absolute;
+      top: -8px;
+      right: -10px;
+      background-color: red;
+      color: white;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      font-size: 12px;
+      text-align: center;
+      line-height: 20px;
+      font-weight: bold;
+    }
+    
+    .cart-area {
+      position: relative;
+      margin-right: 30px;
+      cursor: pointer;
+    }
+
+    
+    .cart-icon {
+      font-size: 28px;
+      color: black;
+    }
+    #viewCart {
+      display: none;
+      margin-left: 10px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    #viewCart:hover {
+      text-decoration: underline;
+    }
+
+    </style>
+</head>
+<body>
+
+    <h2>Fast Food Menu</h2>
+
+    <h3>Veg</h3>
+    <div class="row">
+        <div class="column">
+            <img id="ff1" src="veg fried rice.jpg" alt="Veg Fried Rice">
+            <label>Veg Fried Rice</label>
+            <p class="money">₹110</p>
+           
+            <button  type="button" class="btn btn-success addBtn"  data-price="110" value="110" onchange="myFunction(this.value)"  onclick="myFunction()">  Add to Cart
+             </button>
+        </div>
+        <div class="column">
+            <img id="ff2" src="Veg Briyani.jpg" alt="Veg Biryani">
+            <label>Veg Biryani</label>
+            <p class="money">₹200</p>
+            <button  type="button" class="btn btn-success addBtn" data-price="200" value="200" onchange="myFunction(this.value)"  onclick="myFunction()"> Add to Cart 
+            </button>
+        </div>
+        <div class="column">
+            <img id="ff3" src="hyd briyani.jpg" alt="Hyderabadi Veg Biryani">
+            <label>HYD Veg Biryani</label>
+            <p class="money">₹230</p>
+             <button type="button" class="btn btn-success addBtn" data-price="230" value="230" onchange="myFunction(this.value)" >Add to Cart </button>
+        </div>
+    </div>
+
+    <h3>Non-Veg</h3>
+    <div class="row">
+        <div class="column">
+            <img id="ff4" src="chicken Fried rice.jpg" alt="Chicken Fried Rice">
+            <label>Chicken Fried Rice</label>
+            <p class="money">₹150</p>
+            <button type="button" class="btn btn-success  addBtn" data-price="150" value="150" onchange="myFunction(this.value)">Add to Cart </button>
+        </div>
+        <div class="column">
+            <img id="ff5" src="chicken Biryani.jpg" alt="Chicken Biryani">
+            <label>Chicken Biryani</label>
+            <p class="money">₹340</p>
+            <button type="button" class="btn btn-success addBtn" data-price="340" value="340" onchange="myFunction(this.value)"> Add to Cart </button>
+        </div>
+        <div class="column">
+            <img id="ff6" src="hyd briyani.jpg" alt="Hyderabadi Chicken Biryani">
+            <label>HYD Biryani</label>
+            <p class="money">₹270</p>
+            <button type="button" class="btn btn-success  addBtn" data-price="270" value="270" onchange="myFunction(this.value)"> Add to Cart </button>
+        </div>
+    </div>
+    <br>
+    <br>
+    <br>
+    <br>
+    <div class="total-price">
+        <p>Total Price: <span id="total">0Rs</span></p>
+        <a id="viewCart" href="cart.html" style="display:none; margin-left:10px;">View Cart</a>
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+
+
+   <script>
+    const addButtons = document.querySelectorAll(".addBtn");
+    const totalDisplay = document.getElementById("total");
+    const viewCart = document.getElementById("viewCart");
+    const countDisplay = document.getElementById("count");
+
+    let cart = JSON.parse(localStorage.getItem("cartData")) || [];
+let total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+let count = cart.reduce((sum, item) => sum + item.qty, 0);
+
+totalDisplay.textContent = total + " Rs";
+countDisplay.textContent = count;
+if (count > 0) viewCart.style.display = "inline";
+
+addButtons.forEach(button => {
+  button.addEventListener("click", function () {
+    const price = parseInt(this.getAttribute("data-price"));
+    const name = this.previousElementSibling.previousElementSibling.innerText.trim();
+
+    const existingItem = cart.find(item => item.name === name);
+    if (existingItem) {
+      existingItem.qty += 1;
+    } else {
+      cart.push({ name, price, qty: 1 });
+    }
+
+    localStorage.setItem("cartData", JSON.stringify(cart));
+
+  
+    total += price;
+    count++;
+    totalDisplay.textContent = total + " Rs";
+    countDisplay.textContent = count;
+    viewCart.style.display = "inline";
+  });
+});
+
+
+
+
+
+    </script>
+    <footer class="mt-5">
+        <div class="text-center">
+          <h5>Contact Us</h5>
+          <ul class="footer-list">
+            <li>📞 Phone: 1234565432</li>
+            <li>📧 Email: hotelpk@gmail.com</li>
+            <li>📍 Location: XYZ Area, Bangalore, 560028</li>
+          </ul>
+        </div>
+      </footer>
+</body>
+</html>

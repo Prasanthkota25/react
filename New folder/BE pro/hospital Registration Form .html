@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+</head>
+<body>
+    <style>
+        body{
+            height: 900px;
+            
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: azure;
+        }
+       
+        button{
+            color: green;
+            cursor: pointer;
+        }
+    </style>
+    <form>
+        <h1>Registration Form</h1>
+        <label >  last Name :</label>
+         <br> 
+        <input  type="text" pattern="[A-Za-z]+" title="Please enter only letters." required> 
+        <br>
+        <label > First Name :</label>
+        <br> 
+        <input  type="text" pattern="[A-Za-z]+" title="Please enter only letters." required>
+        <br>
+        <label > Full Name :</label> 
+        <br>
+        <input   type="text" pattern="[A-Za-z]+" title="Please enter only letters." required>
+        <br>
+        <label> Phone number :</label>
+        <br>
+        <input type="text" pattern="[0-9]*" title="Please enter numbers only" required>
+        <br>
+        <label> Gmail ID :</label>
+        <br>
+        <input required>
+        <br>
+        <label> Create Password :</label>
+        <br>
+        <input type="Password" min="8" max="12"required >
+        <br>
+        <label> Conform Password :</label>
+        <br>
+        <input type="Password"min="8" max="12" required >
+        <br>
+        <label> Government proof :</label>
+        <br>
+        <input required >
+        <br>
+        <label> Reason :</label>
+        <br>
+        <input>
+        <br>
+        <label> Specialization  :</label>
+        <br>
+        <input>
+        <br>
+        <label> Age :</label>
+        <br>
+        <input type="number" min="10" max="40">
+        <br>
+        <label>Gender :</label>
+        <br>
+        <input type="radio" id="male" name="Gender" value="male">
+        <label for="male"> Male</label> 
+        <input type="radio" id="Female" name="Gender" value="Female">
+        <label for="Female">Female</label>
+        <input type="radio" id="other" name="Gender" value="other">
+        <label for="other">other</label>
+        <Br>
+        <label></label>
+        <input type="checkbox" required> if details are correct click on the box 
+        <br>
+        <br>
+        <button>
+            Registration
+        </button>
+        
+        <button>
+            <a href="hospital loginform.html">Submit</a>
+           
+        </button>
+        
+    </form>
+</body>
+</html>

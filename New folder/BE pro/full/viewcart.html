@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    
+    
+    <div class="cart-area">
+        <div class="cart"><i class="fa fa-shopping-cart" aria-hidden="true"></i><p id="count">0</p></div>
+        <br>
+    </div>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+</head>
+<body>
+    <style>
+        
+        *{
+            margin: 0;
+            padding: 0;
+        }
+        .cart{
+            display: flex;
+
+            justify-content: space-between;
+            align-items: center;
+            padding: 0px 5px;
+            width: 50px;
+        }
+        
+        .menu {
+    display: flexbox;
+    width: 75%;
+    margin-top: 50px;
+    margin-left: -30px;
+    float: left;
+    padding: 10px;
+    margin: 15px;
+}
+.cart-area {
+    display: inline-block;
+    float: right;
+    margin-top: 3%;
+}
+
+.container{
+    display: flex;
+    width: 70%;
+    margin-bottom: 30px;
+
+}
+#root{
+    width: 60%;
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    grid-gap: 20px;
+
+
+}
+.sidebar{
+    width: 40%;
+    border-radius: 5px;
+    margin-right: 20px;
+    padding: 15px;
+    text-align: center ;
+    background-color:whitesmoke;
+
+}
+
+.head{
+    background-color: orange;
+    border-radius: 3px;
+    height: 40px;
+    padding: 10px;
+    margin-bottom: 20px;
+    color: white;
+    display: flex;
+    align-items: center;
+
+}
+.foot{
+    display: flex;
+    justify-content: space-between;
+    margin: 20px 0px;
+    padding: 10px 0px;
+    border-top: 1px solid ;
+}
+    </style>
+    <div class="container">
+    <div id="root"></div>
+    <div class="sidebar" >
+    <div class="head"><p>my cart </p></div>
+    <div id="cartitem"> your is empty </div>
+    <div class="foot">
+        <h3>Total</h3>
+        <h2 id="total"> 0.00-/Rs </h2>
+    </div>
+
+</body>
+</html>

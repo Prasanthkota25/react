@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registration Form</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+  <style>
+    body {
+      background-color: darkorange;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    form {
+      max-width: 400px;
+      margin: 100px auto 50px auto;
+      background: #fff;
+      padding: 40px;
+      border-radius: 40px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    }
+  </style>
+</head>
+
+<body>
+  <form id="form" novalidate>
+    <h1 class="text-center mb-4">Registration Form</h1>
+
+    <label for="lname">Last Name:</label>
+    <input id="lname" type="text" class="form-control mb-3" pattern="[A-Za-z]+" title="Please enter only letters." required>
+
+    <label for="fname">First Name:</label>
+    <input id="fname" type="text" class="form-control mb-3" pattern="[A-Za-z]+" title="Please enter only letters." required>
+
+    <label for="username">User Name:</label>
+    <input id="username" type="text" class="form-control mb-3" pattern="[A-Za-z]+" title="Please enter only letters." required>
+
+    <label for="phone">Phone number:</label>
+    <input id="phone" type="text" class="form-control mb-3" pattern="[0-9]{10}" title="Please enter a valid 10-digit number" required>
+
+    <label for="email">Gmail ID:</label>
+    <input id="email" type="email" class="form-control mb-3" placeholder="example@gmail.com" required>
+
+    <label for="password">Create Password:</label>
+    <input id="password" type="password" class="form-control mb-3" minlength="8" maxlength="12" required>
+
+    <label for="confirmPassword">Confirm Password:</label>
+    <input id="confirmPassword" type="password" class="form-control mb-3" minlength="8" maxlength="12" required>
+
+    <label for="age">Age:</label>
+    <input id="age" type="number" class="form-control mb-3" min="10" max="40" required>
+
+    <label>Gender:</label><br>
+    <div class="mb-3">
+      <input type="radio" id="male" name="gender" value="male" required>
+      <label for="male">Male</label>
+      <input type="radio" id="female" name="gender" value="female">
+      <label for="female">Female</label>
+      <input type="radio" id="other" name="gender" value="other">
+      <label for="other">Other</label>
+    </div>
+
+    <div class="mb-3">
+      <input type="checkbox" id="confirmCheck" required>
+      <label for="confirmCheck">If details are correct, click on the box</label>
+    </div>
+
+    <button type="submit" class="btn btn-success w-100 mb-2">Register</button>
+    <a href="jsform.html" class="btn btn-primary w-100">Login</a>
+
+    <div id="error" style="color:red; text-align:center; margin-top:20px;"></div>
+  </form>
+
+  <script>
+    const form = document.getElementById('form');
+    const username = document.getElementById('username');
+    const password = document.getElementById('password');
+    const confirmPassword = document.getElementById('confirmPassword');
+    const errorElement = document.getElementById('error');
+
+    form.addEventListener('submit', (e) => {
+      let messages = [];
+
+      if (username.value.trim() === '') {
+        messages.push('Username is required');
+      }
+
+      if (password.value.length < 8) {
+        messages.push('Password must be at least 8 characters');
+      }
+
+      if (password.value !== confirmPassword.value) {
+        messages.push('Passwords do not match');
+      }
+
+      if (messages.length > 0) {
+        e.preventDefault();
+        errorElement.innerText = messages.join(', ');
+      } else {
+        errorElement.innerText = '';
+        alert('Form submitted successfully!');
+      }
+    });
+  </script>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
+</body>
+</html>

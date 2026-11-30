@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <style>
+        body{
+            transition: width  2s, height  2s, background-color 2s, transform 1s ;
+        }
+        .column{
+            padding: 5px;
+           
+        }
+
+        .row {
+               
+                display: flex;
+            
+            }
+            img {
+            transition: transform 2s ease-out 1s; 
+        }
+        img:hover{
+                transform: rotate(60deg) scale(1.2)  ;
+
+                
+
+            }
+    </style>
+    <main>
+        <div class="row">
+            <div class="column">
+                <img src="Veg Briyani.jpg" alt="veg" height="200" width="200">
+
+            </div>
+            <div class="column">
+                <img src="hyd briyani.jpg" alt="hyd" height="200" width="200">
+
+            </div>
+            <div class="column">
+                <img src="chicken Biryani.jpg" alt="chicken" height="200" width="200">
+            </div>
+        </div>
+    </main>
+</body>
+</html>

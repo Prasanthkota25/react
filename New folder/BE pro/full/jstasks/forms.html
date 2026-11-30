@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forms</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+</head>
+<body>
+    <style>
+        div{
+            padding-left: 20px;
+            padding-top: 30px;
+        }
+
+    </style>
+    <div id="form">
+    <input  id="myInput"  placeholder="..." >
+    <button class="btn btn-success" onclick="enter()">Enter</button>
+    <p id="demo"></p>
+    </div>
+
+    <script>
+        function enter(){
+            let x = document.getElementById("myInput").value;
+            let Text;
+            if (isNaN(x) || x < 1 || x > 10){
+                Text  = " input is not valid ";
+            }else {
+                Text = " input is valid " ;
+            }
+            document.getElementById("demo") .innerHTML = Text;
+        }
+    </script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+</body>
+</html>

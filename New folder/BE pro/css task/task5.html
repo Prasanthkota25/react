@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        div {
+            position: absolute;
+            padding: 10px;
+            border-radius: 5px;
+            text-decoration: transparent;
+            background-color: darkblue;
+            color: blue;
+            box-sizing: border-box;
+            border-color: black;
+            box-shadow: 10px 10px 20px 10px black;
+            border: 2px solid green;
+            animation: myAnimation 10s infinite; /* Apply myAnimation here */
+        }
+
+        @keyframes myAnimation {
+            0% {
+                left: 0px;
+                top: 0px;
+            }
+            25% {
+                left: 400px;
+                top: 0px;
+            }
+            50% {
+                left: 400px;
+                top: 400px;
+            }
+            75% {
+                left: 0px;
+                top: 400px;
+            }
+            100% {
+                left: 0px;
+                top: 0px;
+            }
+        }
+
+    </style>
+    <div>
+        Welcome to World of Web
+    </div>
+</body>
+</html>

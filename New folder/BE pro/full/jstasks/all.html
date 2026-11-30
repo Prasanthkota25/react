@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <style>
+        .subscribe-button {
+            border: none;
+            background-color: black;
+            color: white;
+            padding-top:10px ;
+            padding-bottom: 10px;
+            padding-left: 15px;
+            padding-right: 15px;
+            font-weight: 15px;
+            border-radius: 50px;
+            cursor: pointer;
+        }
+        .subscribe-button :hover{
+
+            background-color: green;
+        }
+        
+    </style>
+
+
+    <p>YouTube Subscribe Button </p>
+    <button onclick="subscribe();" class="subscribe-button ">Subscribe</button>
+
+
+    <p>Rock Paper Scissors</p>
+    <a href="r-p-s-project.html">Click Here</a>
+
+    <script>
+        function subscribe() {
+            const buttonElement = document.querySelector('.subscribe-button');
+
+            if (buttonElement.innerHTML === 'Subscribe') {
+                buttonElement.innerHTML = 'Subscribed';
+
+            } else {
+                buttonElement.innerHTML = 'Subscribe';
+            }
+        }
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,179 @@
+Here is your **Components Deep Dive (2 hrs) – Clean, Structured Notes + Mini Tasks**
+You can use this as a **2-hour learning plan**.
+
+---
+
+# ✅ **1. Standalone Components (20 mins)**
+
+### **What they are**
+
+* Angular 15+ allows creating components **without NgModule**.
+* Each component manages its own imports.
+
+### **How to create**
+
+```bash
+ng generate component demo --standalone
+```
+
+### **Key points**
+
+* `standalone: true`
+* Use `imports: [...]` inside the component to import needed modules.
+
+### **Mini Task**
+
+Create a standalone component called `user-card` and display a simple "Hello User".
+
+---
+
+# ✅ **2. @Component Decorator (15 mins)**
+
+### **Purpose**
+
+Defines metadata for the component:
+
+* selector
+* templateUrl / template
+* styleUrls / styles
+* imports (for standalone)
+
+### **Example**
+
+```ts
+@Component({
+  selector: 'app-user',
+  standalone: true,
+  templateUrl: './user.component.html',
+  styleUrls: ['./user.component.css']
+})
+export class UserComponent {}
+```
+
+### **Mini Task**
+
+Create a component with inline template & styles.
+
+---
+
+# ✅ **3. Template, Styles, Selector (15 mins)**
+
+### **Selector**
+
+Used to include the component in HTML:
+
+```html
+<app-user></app-user>
+```
+
+### **Template**
+
+Creates the UI using HTML + Angular bindings.
+
+### **Styles**
+
+Component styles are **scoped** (ViewEncapsulation by default).
+
+### **Mini Task**
+
+Add a button and style it with a blue background only inside the component.
+
+---
+
+# 🔥 **4. Data Binding Deep Dive (1 hr)**
+
+Angular has **4 types of bindings**. Below is a simple explanation + example for each.
+
+---
+
+## **A. Interpolation — {{ }} (10 mins)**
+
+Displays data from TS → HTML.
+
+```ts
+name = "Prasanth";
+```
+
+```html
+<h2>Hello {{ name }}</h2>
+```
+
+---
+
+## **B. Property Binding — [ ] (10 mins)**
+
+Binds a value to an HTML property.
+
+```ts
+imageUrl = "assets/pic.jpg";
+```
+
+```html
+<img [src]="imageUrl" />
+```
+
+Used for:
+
+* `[disabled]`
+* `[value]`
+* `[class]`
+* `[style]`
+
+---
+
+## **C. Event Binding — ( ) (15 mins)**
+
+Listens to events in HTML → Calls TS method.
+
+```ts
+count = 0;
+increment() {
+  this.count++;
+}
+```
+
+```html
+<button (click)="increment()">Click</button>
+<p>{{ count }}</p>
+```
+
+---
+
+## **D. Two-way Binding — [(ngModel)] (25 mins)**
+
+Used for **forms**. Syncs data both ways.
+
+### **Step 1**: Import FormsModule in a standalone component:
+
+```ts
+imports: [FormsModule]
+```
+
+### **Usage**
+
+```ts
+username = "";
+```
+
+```html
+<input [(ngModel)]="username" placeholder="Enter name">
+<p>You typed: {{ username }}</p>
+```
+
+---
+
+# 🧪 **Practice Task (30 mins)**
+
+Build a small standalone component:
+
+### **Component name:** `student-info`
+
+### **Requirements**
+
+✔ Show a student name using **interpolation**
+✔ A button to change the student name using **event binding**
+✔ A textbox bound using **two-way binding**
+✔ A styled card with template & style section
+✔ Add an image using **property binding**
+
+If you want, I can **write the full code** for this practice task too.

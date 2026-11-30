@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Form </title>
+</head>
+<body >
+    <style>
+        body{
+           
+            height: 500px;
+            
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: azure;
+        }
+      
+        h1{
+            text-align: center;
+        }
+        button{
+            color: green;
+            cursor: pointer;
+            padding: 3px;
+        }
+    </style>
+    <form>
+        <h1>Login Form</h1>
+        <label for="Username"> Username : </label>
+        <br>
+        <input type="text" pattern="[A-Za-z]+" title="Please enter only letters." required>
+    </br>
+
+        <label for="passwords"> Enter password :</label>
+        <br>
+        <input type="password" id="passwords"  min="8" max="12" required>
+    </br>
+        <label> </label>
+        <input type="checkbox" required > if details are correct click on the box 
+        <br>
+        <br>
+        <button type="button" > <a href="hospital Registration Form .html">New Registration</a></button>
+        <button  >
+            Login
+        </button>
+        
+       
+        <button type="button" class="btn btn-light" > <a href="forgot Password.html"> Forget password</a></button>
+    </form>
+    
+</body>
+</html>
